@@ -1,0 +1,173 @@
+/* ═════════════════════════════════ AGENTES — VISUALIZAR PIPELINE ══
+   Todo o `.vp-*` mora aqui. Saiu de `agentes-execucao.css` porque aquele
+   arquivo já estava em 410 linhas — a faixa em que a AMF manda dividir — e
+   metade dele era esta tela, que não tem nada a ver com Fila nem com Rotinas.
+
+   As CINCO leituras (Trilho numerado, Sequência, Cadeias, Quadro por fase,
+   Markdown) são desenhos do que a rotina Pipeline já gravou, montados pelo
+   programa. A cor identifica a CADEIA. Aqui fica a casca; o que é de cada
+   leitura mora em `mapas-pipeline-leituras.css`.
+
+   ⚠️ Nada de hex solto e nada de token inventado. Esta tela já teve o bug de
+   `var(--bg-2, …)` — um token que nunca existiu — caindo no fallback roxo do
+   Designer. Cor só sai do `:root` do tema. */
+
+/* ══════════════════════════════════════════════════════ Casca da tela ══ */
+.vp-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 16px;
+  /* `flex: 1` é o idioma da casa; `height: 100%` dependia de o pai ter altura
+     resolvida, o que é mais frágil e divergia do resto do programa. */
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Cabeçalho: uma linha de identificação + a faixa de números ──
+   As duas linhas de texto solto (`.vp-hint` e `.vp-status`) viraram uma só. Do
+   `cabecalho` que o backend manda ("199 passos · 9 cadeias · gerado em …") só
+   se aproveita a data: os números são recontados no navegador, porque agora
+   existe um que o arquivo não traz — o de LIGAÇÕES. */
+.vp-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.vp-cabecalho-texto { flex: 1; min-width: 0; }
+.vp-titulo {
+  font-size: 13px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vp-titulo-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+.vp-titulo-sub .vp-sem-modelo { color: var(--teal); }
+
+.vp-metricas {
+  display: flex;
+  background: rgba(var(--black-rgb),0.2);
+  border-radius: var(--radius);
+  padding: 6px 2px;
+  flex-shrink: 0;
+}
+/* `cursor: help` porque cada número tem um `title` dizendo o que ele conta —
+   "ligação" e "travessia" não são palavras que se adivinhem olhando. */
+.vp-metrica {
+  display: flex; align-items: baseline; gap: 7px;
+  padding: 1px 13px; cursor: help;
+}
+.vp-metrica + .vp-metrica { border-left: 1px solid rgba(var(--white-rgb),0.08); }
+.vp-metrica b {
+  font-size: 19px; font-weight: 700; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.vp-metrica span {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--text-muted); white-space: nowrap;
+}
+.vp-m-cadeias b   { color: var(--teal); }
+.vp-m-passos b    { color: var(--blue); }
+.vp-m-ligacoes b  { color: var(--green); }
+.vp-m-fases b     { color: var(--purple); }
+
+/* ── Barra de controles ── */
+.vp-barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(var(--white-rgb),0.08);
+  padding-bottom: 8px;
+}
+.vp-barra-espaco { text-align: right; align-self: center; padding-right: 10px; font-size: 11.5px; color: var(--text-muted); white-space: nowrap; flex: 1; }
+.vp-barra-sep { width: 1px; height: 20px; background: rgba(var(--white-rgb),0.12); margin: 0 2px; }
+
+/* O toggle das leituras é o `.mapa-toggle` do projeto; daqui sai só o aperto.
+   São CINCO opções, acima das 2–3 que o componente prevê — exceção registrada
+   em `Padrões de interface/Exceções.md`, porque a leitura é o eixo inteiro da
+   tela. O pictograma vem junto para dar para escolher olhando, não lendo. */
+.vp-leituras { flex-wrap: wrap; }
+.vp-leituras .mapa-toggle-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 9px; font-size: 11px;
+}
+.vp-leituras .mapa-toggle-btn svg { flex-shrink: 0; opacity: 0.65; }
+.vp-leituras .mapa-toggle-btn.active svg { opacity: 1; }
+
+.vp-busca {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface);
+  border: 1px solid rgba(var(--white-rgb),0.12);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+.vp-busca svg { opacity: 0.5; flex-shrink: 0; }
+.vp-busca input {
+  background: transparent; border: none; outline: none;
+  color: var(--text); font-family: inherit; font-size: 12px; width: 130px;
+}
+.vp-busca:focus-within { border-color: var(--blue); }
+
+/* Convenção da casa, e ela nasceu nesta tela: texto de tamanho variável não
+   fica ENTRE controles, senão os botões dançam de lugar a cada mensagem. Fica
+   embaixo, com a altura já reservada. */
+.vp-status {
+  font-size: 12px; color: var(--text-muted);
+  min-height: 17px; margin: 0; flex-shrink: 0;
+}
+
+
+
+/* ══════════════════════════════════════ Palco: trilha + viewport ══ */
+.vp-palco { display: flex; gap: 12px; flex: 1; min-height: 0; }
+
+/* ── Trilha de cadeias ──
+   Mesmo par da aba Documentação (`.doc-tree-panel` + `.doc-right`): lista de
+   itens de DADO à esquerda, conteúdo à direita. Não é `.config-trilho`, que é
+   navegação entre áreas do programa.
+
+   Ela existe porque as 9 cadeias desenhadas de uma vez são 199 passos numa
+   rolagem só. E, de quebra, é a legenda permanente das cores: a premissa
+   antiga ("as cores só aparecem juntas na leitura Fases, que tem legenda")
+   caiu no instante em que a trilha passou a mostrar as nove lado a lado. */
+.vp-trilha {
+  width: 224px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 3px;
+}
+.vp-trilha-titulo {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 2px 4px 4px;
+  flex-shrink: 0;
+}
+/* As leituras são listas e desenhos: quem lê, ROLA. O `overflow: hidden`
+   que morava aqui era herança do tempo em que o conteúdo era um SVG do Mermaid
+   com pan — e como todos os ancestrais também eram `hidden`, ninguém rolava
+   por ele e o conteúdo longo simplesmente sumia. */
+.vp-viewport {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface-dark);
+  border: 1px solid rgba(var(--white-rgb),0.08);
+  border-radius: var(--radius);
+  overflow: auto;
+  padding: 14px 18px;
+}
+.vp-vazio { color: var(--text-muted); font-size: 13px; }
+
+/* Filtro por arquivo: acende o que casa e apaga o resto. Apagar em vez de
+   esconder mantém o desenho no lugar — some o nó e as setas viram nada. */
+.vp-apagado { opacity: 0.14; }
+.vp-aceso { outline: 1px solid rgba(var(--amber-rgb),0.9); outline-offset: 1px; border-radius: 6px; }
+
+.vp-titulo:empty, .vp-titulo-sub:empty { display: none; }
+.vp-barra .vp-gerado { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+.vp-barra .vp-metricas { flex-shrink: 0; }

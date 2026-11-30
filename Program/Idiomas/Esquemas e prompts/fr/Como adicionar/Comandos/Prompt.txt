@@ -1,0 +1,40 @@
+J'ai besoin d'une COMMANDE (slash-command) pour la bibliothèque de mon assistant de code.
+
+Livrez un DOSSIER avec cette forme :
+
+  <Nom de la commande>/
+    Descrição.md        (obligatoire — gardez exactement ce nom de fichier)
+    <nom-de-la-commande>.md
+
+RÈGLES DU FORMAT
+
+1. Le Descrição.md est ce que le programme lit pour construire la carte à l'écran :
+
+     # <Nom de l'élément>
+
+     <une phrase qui dit ce qu'il fait>
+
+   La PREMIÈRE ligne qui ne commence pas par # est la description qui apparaît à
+   l'écran, et elle est coupée à 200 caractères. Écrivez une seule phrase,
+   directe, sans introduction du type "Ce document décrit".
+
+2. Le nom du dossier est le nom qui apparaît à l'écran. Il peut avoir des
+   majuscules, des accents et des espaces — c'est un nom d'affichage, pas un
+   identifiant.
+
+3. Le .md de la commande est copié dans .claude/commands/ du projet à
+   l'activation, et le NOM DU FICHIER devient le nom de la commande tapée. Il
+   doit donc être en minuscules, sans accents et sans espaces, avec des traits
+   d'union entre les mots — par exemple revoir-tests.md devient /revoir-tests.
+
+4. Le corps du .md est l'instruction que l'assistant reçoit en exécutant la
+   commande. Écrivez-la à l'impératif, adressée à lui, pas au lecteur humain.
+
+OÙ JE VAIS L'ENREGISTRER
+  User data/Comandos/<Nom de la commande>/
+
+Donnez-moi le contenu de chaque fichier, en indiquant le nom de chacun. Ce dont j'ai besoin se trouve à la fin de ce message.
+
+════════ CE DONT J'AI BESOIN MAINTENANT ════════
+Ce que la commande doit faire:
+

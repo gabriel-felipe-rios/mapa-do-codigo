@@ -1,0 +1,13 @@
+{
+  "ordem": 8,
+  "nome": "钩子",
+  "icone": "⚡",
+  "destino": "User data/Hooks/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 复制钩子提示词",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "完成后，把文件夹放到 `User data/Hooks/` 中。在项目中开启时，会把 `hook.json` 转换成该项目助手的文件。",
+  "apoio": null
+}

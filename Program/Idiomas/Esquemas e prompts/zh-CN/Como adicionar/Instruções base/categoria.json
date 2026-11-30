@@ -1,0 +1,13 @@
+{
+  "ordem": 6,
+  "nome": "基础指令",
+  "icone": "📘",
+  "destino": "User data/Instruções base/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 复制基础指令提示词",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "完成后，把它放到 `User data/Instruções base/` 中。",
+  "apoio": null
+}

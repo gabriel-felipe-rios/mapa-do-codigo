@@ -1,0 +1,89 @@
+Necesito un MCP LOCAL, CON EL CÓDIGO EN LA CARPETA, para la biblioteca de mi asistente de código.
+
+En este tipo (local), el código del servidor vive DENTRO de la carpeta del
+elemento. Activar el MCP en un proyecto copia la carpeta entera dentro de él y
+registra el servidor; desactivarlo quita el registro y borra la copia.
+
+Entregue una CARPETA con esta forma:
+
+  <Nombre del MCP>/
+    mcp.json         (obligatorio, en la raíz — es lo que hace que la carpeta sea un MCP)
+    Descrição.md     (mantenga exactamente este nombre de archivo — lo que muestra la biblioteca: qué hace y qué NO hace)
+    servidor.py      (y lo que más necesite el servidor)
+
+REGLAS DEL FORMATO
+
+1. El mcp.json tiene estos campos. Los nombres de los campos y el valor de
+   "tipo" son fijos y se mantienen exactamente como abajo:
+
+     "nome"               igual al nombre de la carpeta, letra por letra
+     "versao"             texto libre
+     "descricao"          una frase, mostrada en la biblioteca
+     "tipo"               "local"
+     "comando"            el ejecutable que lanza el servidor (python, node…)
+     "args"               la línea de comandos — al menos un elemento con ${PASTA}
+     "env"                variables de entorno del proceso (opcional)
+     "pasta_do_programa"  "" — lo rellena el programa, en la copia
+
+   Ejemplo mínimo:
+
+     {
+       "nome": "Mi MCP",
+       "versao": "1",
+       "descricao": "Una frase que diga qué responde.",
+       "tipo": "local",
+       "comando": "python",
+       "args": ["${PASTA}/servidor.py"],
+       "env": {},
+       "pasta_do_programa": ""
+     }
+
+2. Nunca escriba "command", "url" ni "type" en el manifiesto: el formato del
+   registro se deriva del "tipo", y quien lo monta es el programa.
+
+3. ${PASTA} se convierte en la ruta absoluta de la COPIA dentro del proyecto.
+   Nunca escriba una ruta de máquina en el manifiesto: el destino de la copia es
+   configurable, y el molde tiene que funcionar en cualquier carpeta del
+   programa.
+
+4. Contraseñas y tokens NUNCA van en el manifiesto. Escriba ${NOMBRE_DE_LA_VARIABLE}
+   y diga, en el Descrição.md, qué variable de entorno necesito crear — el
+   programa la resuelve con la variable del mismo nombre al activarlo, y se
+   niega si falta.
+
+5. El bloque "configuracao" es opcional — sin él el MCP está completo. Si
+   declara "ferramentas", la pantalla solo las LISTA. Declare
+   "lista_de_ligadas" (el --enabled) solo si SU servidor sabe leer ese
+   argumento: es un invento de este programa, no del protocolo, y un servidor
+   que no lo entiende muere al recibirlo.
+
+6. El servidor es MCP stdio: lee JSON-RPC de stdin, un mensaje por línea, y
+   responde por stdout. Trata initialize (con "protocolVersion": "2024-11-05"),
+   notifications/initialized, ping, tools/list y tools/call.
+
+7. El servidor reconfigura stdout y stdin a utf-8 al principio
+   (flujo.reconfigure(encoding='utf-8', errors='replace')). Sin eso, en
+   Windows, el tools/list mata el proceso sin ningún mensaje.
+
+8. Un error de herramienta vuelve como TEXTO en la respuesta; ninguna excepción
+   escapa del bucle principal.
+
+9. La descripción de cada herramienta empieza diciendo SOBRE QUÉ responde — es
+   lo que lee el modelo para decidir si la llama.
+
+10. La clave del registro es el nombre de la carpeta en minúsculas, con guion y
+    sin tildes, y entra en la dirección de cada herramienta
+    (mcp__<clave>__<herramienta>). Elija el nombre antes: renombrar la carpeta
+    después cambia todas las direcciones.
+
+11. __pycache__, .git, node_modules y .venv no van junto en la copia — no cuente
+    con ellos del otro lado.
+
+DÓNDE LO VOY A GUARDAR
+  User data/MCPs/<Nombre del MCP>/
+
+Entrégueme el contenido de cada archivo, diciendo el nombre de cada uno. Lo que necesito está al final de este mensaje.
+
+════════ LO QUE NECESITO AHORA ════════
+Qué debe hacer el servidor — las herramientas que expone y qué responde cada una:
+

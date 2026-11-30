@@ -1,0 +1,76 @@
+/* Tokens que não mudam com o tema (raio, transição, terminal embutido).
+   Vem ANTES da estrutura e do tema: assim um tema pode sobrescrever qualquer
+   coisa daqui se um dia precisar, e não o contrário. */
+@import 'estilos/tema/tokens-fixos.css';
+/* A estrutura, já SEM o :root — os 99 tokens que moravam aqui foram para
+   estilos/tema/. O arquivo de tema em si NÃO entra por @import: @import é fixo
+   e não troca em execução, e o tema precisa trocar. Ele entra por um <link>
+   próprio em index.html, cujo href o JavaScript reescreve. */
+@import 'estilos/tema/base.css';
+@import 'estilos/projetos.css';
+@import 'estilos/projetos-kanban.css';
+@import 'estilos/navegacao.css';
+@import 'estilos/arvore-pastas.css';
+@import 'estilos/busca-arvore.css';
+@import 'estilos/workspace.css';
+@import 'estilos/arquivos.css';
+@import 'estilos/arquivos-hooks.css';
+@import 'estilos/explicacoes.css';
+@import 'estilos/explicacoes-como-adicionar.css';
+@import 'estilos/modais.css';
+@import 'estilos/treesitter.css';
+@import 'estilos/lsp.css';
+@import 'estilos/simbolos.css';
+@import 'estilos/agentes-base.css';
+@import 'estilos/agentes-base-cache.css';
+@import 'estilos/agentes-base-preview.css';
+@import 'estilos/agentes-base-config.css';
+@import 'estilos/agentes-automacao.css';
+@import 'estilos/agentes-automacao-visualizar.css';
+@import 'estilos/agentes-execucao.css';
+@import 'estilos/mapas-pipeline.css';
+@import 'estilos/mapas-pipeline-leituras.css';
+@import 'estilos/mapas-pipeline-niveis.css';
+@import 'estilos/projeto-caminhos.css';
+@import 'estilos/utils.css';
+@import 'estilos/configuracoes.css';
+@import 'estilos/configuracoes-extensoes.css';
+@import 'estilos/configuracoes-busca.css';
+@import 'estilos/configuracoes-preparar.css';
+@import 'estilos/configuracoes-comuns.css';
+@import 'estilos/configuracoes-arquivos.css';
+/* Configurações › Arquivos (chave `biblioteca`): o cartão de opção. */
+@import 'estilos/configuracoes-biblioteca.css';
+/* Arquivo próprio, e não mais um bloco no de cima: `configuracoes.css` já
+   passa das 500 linhas do teto da AMF. */
+@import 'estilos/configuracoes-notificacoes.css';
+/* Depois do de Notificações, de quem esta categoria reusa a grade 3x3: em CSS a
+   ordem é a regra de desempate, e o que vem depois é quem ajusta. */
+@import 'estilos/configuracoes-acesso-rapido.css';
+/* Depois do de cima, e não antes: a grade `.tecla-*` saiu de lá para cá, e em
+   CSS a ordem é a regra de desempate. */
+@import 'estilos/configuracoes-teclado.css';
+@import 'estilos/configuracoes-achados.css';
+@import 'estilos/configuracoes-icones.css';
+@import 'estilos/configuracoes-idioma.css';
+@import 'estilos/mapas.css';
+@import 'estilos/mapas-matriz-io.css';
+@import 'estilos/mapas-matrizes.css';
+@import 'estilos/mapas-dados.css';
+@import 'estilos/ajuda-aba.css';
+@import 'estilos/documentacao.css';
+@import 'estilos/mapaio.css';
+@import 'estilos/subagentes.css';
+@import 'estilos/relacoes.css';
+@import 'estilos/agentes-erros-pendencias.css';
+@import 'estilos/agentes-referencia.css';
+@import 'estilos/agentes-historico.css';
+@import 'estilos/log-chamadas.css';
+@import 'estilos/mcp-explica.css';
+
+@import 'estilos/divisoria.css';
+@import 'estilos/menu-contexto.css';
+@import 'estilos/acesso-rapido.css';
+@import 'estilos/analise-codigo.css';
+@import 'estilos/analise-codigo-raio-x.css';
+@import 'estilos/busca-resultados.css';

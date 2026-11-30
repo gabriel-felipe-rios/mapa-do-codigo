@@ -1,0 +1,13 @@
+{
+  "ordem": 8,
+  "nome": "Hooks",
+  "icone": "⚡",
+  "destino": "User data/Hooks/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 Copy hook prompt",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "When it is ready, put the folder in `User data/Hooks/`. Turning it on in a project translates the `hook.json` into that project's assistant file.",
+  "apoio": null
+}

@@ -1,0 +1,13 @@
+{
+  "ordem": 7,
+  "nome": "代理",
+  "icone": "🤖",
+  "destino": "User data/Agentes/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 复制代理提示词",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "完成后，把它放到 `User data/Agentes/` 中。",
+  "apoio": null
+}

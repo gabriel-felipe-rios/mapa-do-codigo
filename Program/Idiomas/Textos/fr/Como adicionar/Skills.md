@@ -1,0 +1,1 @@
+Un document qui apprend à l'assistant externe à faire un **type de travail**. Chaque skill est un **dossier** ; l'activer dans un projet copie le dossier entier, avec le **principal** renommé en `SKILL.md`. Le principal porte la **description** dans son en-tête — c'est grâce à elle que l'assistant décide quand l'utiliser.

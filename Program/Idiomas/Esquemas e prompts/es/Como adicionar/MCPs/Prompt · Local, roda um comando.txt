@@ -1,0 +1,83 @@
+Necesito un MCP LOCAL QUE EJECUTA UN COMANDO para la biblioteca de mi asistente de código.
+
+En este tipo (comando), la carpeta del elemento NO tiene ningún servidor: solo
+el manifiesto y la descripción. El servidor es un paquete de internet,
+descargado y ejecutado en el momento por npx, uvx, bunx o docker. Activarlo
+copia la carpeta y registra el servidor; desactivarlo quita el registro y borra
+la copia.
+
+Entregue una CARPETA con esta forma:
+
+  <Nombre del MCP>/
+    mcp.json         (obligatorio, en la raíz)
+    Descrição.md     (mantenga exactamente este nombre de archivo — de quién es el paquete, qué hace y a qué accede)
+
+REGLAS DEL FORMATO
+
+1. Traer aquí un MCP de internet es TRADUCIR, no copiar. El mcp.json tiene estos
+   campos. Los nombres de los campos y el valor de "tipo" son fijos y se
+   mantienen exactamente como abajo:
+
+     "nome"               igual al nombre de la carpeta, letra por letra
+     "versao"             use la versión del paquete que fijó
+     "descricao"          una frase, mostrada en la biblioteca
+     "tipo"               "comando"
+     "comando"            el ejecutable: npx, uvx, bunx, docker, node…
+     "args"               los argumentos, en orden (opcional)
+     "env"                variables de entorno del proceso (opcional)
+     "pasta_do_programa"  "" — lo rellena el programa, en la copia
+
+   Ejemplo:
+
+     {
+       "nome": "Filesystem",
+       "versao": "1",
+       "descricao": "Lee y escribe archivos en una carpeta que usted elige.",
+       "tipo": "comando",
+       "comando": "npx",
+       "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.8.21", "${PASTA}"],
+       "env": {},
+       "pasta_do_programa": ""
+     }
+
+2. Nunca escriba "command", "url" ni "type" en el manifiesto — son los nombres
+   del formato de destino, y quien los escribe es el programa, a partir del
+   "tipo".
+
+3. FIJE LA VERSIÓN del paquete en los args. Sin ella, "npx -y" descarga la más
+   nueva en cada sesión, y el MCP cambia de comportamiento solo.
+
+4. El "comando" tiene que estar en el PATH de esta máquina — al activarlo, el
+   programa lo comprueba y dice qué instalar. No escriba la ruta completa del
+   ejecutable: eso ata el manifiesto a una sola máquina.
+
+5. ${PASTA} se convierte en la ruta absoluta de la copia dentro del proyecto.
+   Aquí sirve para decirle al servidor en qué carpeta puede trabajar. Nunca
+   escriba una ruta de máquina en su lugar.
+
+6. Contraseñas y tokens NUNCA van en el manifiesto, aunque la documentación del
+   paquete muestre la clave escrita por extenso. Escriba ${NOMBRE_DE_LA_VARIABLE}
+   y diga, en el Descrição.md, qué variable de entorno necesito crear.
+
+7. NO declare "lista_de_ligadas" (el --enabled): es un invento de este
+   programa, y un servidor de terceros que lo recibe muere en el argumento
+   desconocido. Solo si el paquete tiene un argumento propio para eso, ponga su
+   nombre en "nome". Declarar solo "ferramentas" es lo correcto: la pantalla las
+   lista, sin casillas.
+
+8. La clave del registro es el nombre de la carpeta en minúsculas, con guion y
+   sin tildes, y entra en la dirección de cada herramienta
+   (mcp__<clave>__<herramienta>). Renombrar la carpeta después cambia todas las
+   direcciones.
+
+9. En el Descrição.md, diga de quién es el paquete y qué lee: es código de
+   terceros que se ejecuta con mis privilegios, sin sandbox.
+
+DÓNDE LO VOY A GUARDAR
+  User data/MCPs/<Nombre del MCP>/
+
+Entrégueme el contenido de cada archivo, diciendo el nombre de cada uno. Lo que necesito está al final de este mensaje.
+
+════════ LO QUE NECESITO AHORA ════════
+Qué servidor — el paquete (npx, uvx, docker…), de quién es y qué hace; si lo hay, pegue el fragmento de configuración de su documentación:
+

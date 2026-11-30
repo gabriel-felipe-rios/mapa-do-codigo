@@ -1,0 +1,13 @@
+{
+  "ordem": 7,
+  "nome": "에이전트",
+  "icone": "🤖",
+  "destino": "User data/Agentes/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 에이전트 프롬프트 복사",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "준비되면 `User data/Agentes/`에 넣으세요.",
+  "apoio": null
+}

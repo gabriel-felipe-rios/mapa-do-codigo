@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "definicao": {
+      "type": "string",
+      "description": "一句话，最多 60 个字，说明该术语在「本」项目中的含义。不加引号，不加标题，不单独重复术语。 无论依据是什么语言，都用简体中文书写。"
+    },
+    "topico": {
+      "type": "string",
+      "enum": [
+        "Tela",
+        "Processo",
+        "Peça do código",
+        "Dado",
+        "Estado",
+        "Configuração",
+        "Integração",
+        "Conceito"
+      ],
+      "description": "术语的主题，取自固定列表。"
+    }
+  },
+  "required": [
+    "definicao",
+    "topico"
+  ],
+  "additionalProperties": false
+}

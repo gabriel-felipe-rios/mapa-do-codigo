@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "properties": {
+    "sintese": {
+      "type": "string",
+      "description": "Qué es el archivo y por qué, 2 a 3 frases, sin markdown. Escríbalo en español, sea cual sea el idioma de la evidencia."
+    },
+    "atribuicoes": {
+      "type": "array",
+      "description": "Las responsabilidades del archivo, una por elemento, en frase corta.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "autenticacao",
+        "banco-de-dados",
+        "interface",
+        "configuracao",
+        "utilitarios",
+        "rotas",
+        "pagamento",
+        "armazenamento",
+        "comunicacao",
+        "outro"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "servico",
+        "controlador",
+        "utilitario",
+        "configuracao",
+        "modelo",
+        "interface",
+        "rota",
+        "inicializador",
+        "outro"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "De tres a cinco palabras clave.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "termos": {
+      "type": "array",
+      "description": "Los nombres que el proyecto da a sus cosas (pantallas, procesos, conceptos), nunca identificadores del código ni palabras comunes del idioma; vacío es normal.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "frases": {
+      "type": "array",
+      "description": "Una entrada para CADA número de la lista de símbolos, sin saltar ninguno y sin inventar un número que no está en la lista.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "El número del símbolo, exactamente como vino en la lista."
+          },
+          "nome": {
+            "type": "string",
+            "description": "El nombre del símbolo, exactamente como vino en la lista, al lado del número. Escríbalo en español, sea cual sea el idioma de la evidencia."
+          },
+          "frase": {
+            "type": "string",
+            "description": "Descripción del símbolo, como máximo 12 palabras. No repite el nombre del símbolo. Escríbalo en español, sea cual sea el idioma de la evidencia."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sintese",
+    "atribuicoes",
+    "categoria",
+    "tipo",
+    "tags",
+    "termos",
+    "frases"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "properties": {
+    "passos": {
+      "type": "array",
+      "description": "Una entrada para CADA paso numerado sin «já descrito», sin saltar ninguno y sin inventar.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "frase": {
+            "type": "string",
+            "description": "Qué ocurre en ese punto del flujo, como máximo 15 palabras. No repite nombres de archivo. Escríbalo en español, sea cual sea el idioma de la evidencia."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cadeias": {
+      "type": "array",
+      "description": "Una entrada, con el número 1 — o vacía, si la etiqueta dice que el nombre y el resumen ya existen.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "nome": {
+            "type": "string",
+            "description": "Qué dispara la cadena, como máximo 4 palabras. Escríbalo en español, sea cual sea el idioma de la evidencia."
+          },
+          "resumo": {
+            "type": "string",
+            "description": "Qué hace la cadena de punta a punta, en una o dos frases. No repite nombres de archivo. Escríbalo en español, sea cual sea el idioma de la evidencia."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "resumo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "passos",
+    "cadeias"
+  ],
+  "additionalProperties": false
+}

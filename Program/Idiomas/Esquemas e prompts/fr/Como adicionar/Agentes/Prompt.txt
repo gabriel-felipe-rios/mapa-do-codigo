@@ -1,0 +1,48 @@
+J'ai besoin d'un AGENT (sous-agent) pour la bibliothèque de mon assistant de code.
+
+Livrez UN fichier .md, isolé, avec cette forme :
+
+  <nom-de-l-agent>.md
+
+    ---
+    name: <nom-de-l-agent>
+    description: <ce qu'il fait et QUAND l'utiliser>
+    tools: <les outils qu'il peut utiliser, séparés par des virgules>
+    model: <inherit, ou le modèle>
+    ---
+
+    <le prompt de l'agent>
+
+RÈGLES DU FORMAT
+
+1. C'est UN fichier, pas un dossier. Dans cette catégorie, l'élément est le .md
+   lui-même ; un sous-dossier de User data/Agentes/ n'est qu'un tiroir pour
+   ranger, et ne devient jamais un élément.
+
+2. Il n'y a PAS de Descrição.md, et il ne doit pas y en avoir. La description vit
+   dans le "description:" de l'en-tête — c'est ce champ que l'assistant externe
+   lit pour décider tout seul s'il déclenche le sous-agent. Dites ce qu'il fait
+   et QUAND l'utiliser (et, si cela vaut la peine, quand NE PAS l'utiliser).
+
+3. "tools:" vide ne veut PAS dire "aucun" : cela veut dire que l'agent hérite de
+   tous les outils. Pour le limiter, listez seulement ceux dont il a besoin.
+
+4. "name:" est le même nom que le fichier, sans le .md, en minuscules et avec
+   des traits d'union — comme dans l'exemple fourni avec le programme,
+   User data/Agentes/subagente-1.md.
+
+5. Le sous-dossier où je range le fichier (Agentes/Claude/, par exemple) est de
+   l'organisation, pas une destination : là où va l'agent quand on l'active dans
+   un projet, c'est l'assistant du projet qui le décide.
+
+6. Le corps, après l'en-tête, est le prompt que l'agent reçoit : adressé à lui,
+   à l'impératif — le rôle, comment travailler et comment rendre le résultat.
+
+OÙ JE VAIS L'ENREGISTRER
+  User data/Agentes/<nom-de-l-agent>.md
+
+Donnez-moi le contenu de chaque fichier, en indiquant le nom de chacun. Ce dont j'ai besoin se trouve à la fin de ce message.
+
+════════ CE DONT J'AI BESOIN MAINTENANT ════════
+Ce que l'agent doit faire — son rôle, et quand l'orchestrateur doit l'appeler:
+

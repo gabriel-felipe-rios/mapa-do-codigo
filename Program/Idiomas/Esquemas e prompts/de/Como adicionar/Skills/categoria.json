@@ -1,0 +1,27 @@
+{
+  "ordem": 1,
+  "nome": "Skills",
+  "icone": "📄",
+  "destino": "User data/Skills/",
+  "tabela": {
+    "colunas": [
+      "Form",
+      "Wie es aussieht"
+    ],
+    "linhas": [
+      {
+        "nome": "Eine einzige Datei",
+        "texto": "der Ordner hat nur die Hauptdatei",
+        "prompt": "Prompt · Um arquivo só.txt"
+      },
+      {
+        "nome": "Haupt- und Hilfsdateien",
+        "texto": "die Hauptdatei ist der Index: sie sagt, wann jede Hilfsdatei im Ordner zu öffnen ist",
+        "prompt": "Prompt · Principal e apoio.txt"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "Die Hauptdatei ist die `.md` mit demselben Namen wie der Ordner (Regel unter Einstellungen › Dateien). Wenn sie fertig ist, legen Sie den Ordner in `User data/Skills/`.",
+  "apoio": null
+}

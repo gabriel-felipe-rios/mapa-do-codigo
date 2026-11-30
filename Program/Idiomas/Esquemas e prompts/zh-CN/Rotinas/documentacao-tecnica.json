@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "properties": {
+    "sintese": {
+      "type": "string",
+      "description": "文件是什么、为什么存在，2 到 3 句话，不用 markdown。 无论依据是什么语言，都用简体中文书写。"
+    },
+    "atribuicoes": {
+      "type": "array",
+      "description": "文件的职责，每项一条，用简短的句子。",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "autenticacao",
+        "banco-de-dados",
+        "interface",
+        "configuracao",
+        "utilitarios",
+        "rotas",
+        "pagamento",
+        "armazenamento",
+        "comunicacao",
+        "outro"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "servico",
+        "controlador",
+        "utilitario",
+        "configuracao",
+        "modelo",
+        "interface",
+        "rota",
+        "inicializador",
+        "outro"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "三到五个关键词。",
+      "items": {
+        "type": "string"
+      }
+    },
+    "termos": {
+      "type": "array",
+      "description": "项目给自己的东西（界面、流程、概念）起的名称，绝不是代码标识符，也不是该语言的常用词; 为空也正常。",
+      "items": {
+        "type": "string"
+      }
+    },
+    "frases": {
+      "type": "array",
+      "description": "符号列表中的「每个」编号一条，不跳过任何一个，也不编造列表中没有的编号。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "符号的编号，与列表中完全一致。"
+          },
+          "nome": {
+            "type": "string",
+            "description": "符号的名称，与列表中编号旁边的完全一致。 无论依据是什么语言，都用简体中文书写。"
+          },
+          "frase": {
+            "type": "string",
+            "description": "符号的描述，最多 30 个字。不重复符号的名称。 无论依据是什么语言，都用简体中文书写。"
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sintese",
+    "atribuicoes",
+    "categoria",
+    "tipo",
+    "tags",
+    "termos",
+    "frases"
+  ],
+  "additionalProperties": false
+}

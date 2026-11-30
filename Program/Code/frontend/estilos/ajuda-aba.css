@@ -1,0 +1,19 @@
+/* ⓘ — o botão de ajuda de uma aba e o balão que ele abre (modulos/ajuda-aba.js). */
+.ajuda-btn {
+  display: inline-flex; align-items: center; justify-content: center; line-height: 0;
+  width: 32px; height: 32px; flex-shrink: 0; padding: 0; border-radius: 50%; cursor: pointer;
+  background: transparent; border: 1px solid transparent; color: var(--text-muted);
+  transition: background var(--t), border-color var(--t);
+}
+.ajuda-btn:hover { background: rgba(var(--white-rgb),0.10); border-color: rgba(var(--white-rgb),0.15); }
+.ajuda-btn svg { display: block; }
+.ajuda-btn.com-aviso { border-color: rgba(var(--amber-rgb),0.6); background: rgba(var(--amber-rgb),0.12); }
+.ajuda-pop {
+  position: fixed; z-index: 450; max-width: min(520px, calc(100vw - 24px));
+  padding: 10px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.5; white-space: pre-line;
+  background: var(--surface-dark); color: var(--text);
+  border: 1px solid rgba(var(--white-rgb),0.15); box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.ajuda-pop-aviso { margin-top: 8px; color: var(--yellow); }
+.ajuda-pop > div + div:not(.ajuda-pop-aviso) { margin-top: 8px; }
+.ajuda-direita { margin-left: auto; }

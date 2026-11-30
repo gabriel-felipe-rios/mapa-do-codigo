@@ -1,0 +1,64 @@
+Mi serve un HOOK per la libreria del mio assistente di programmazione — un comando che si esegue da solo al momento giusto.
+
+Consegna una CARTELLA con questa forma:
+
+  <Nome dell'hook>/
+    Descrição.md        (obbligatorio — mantieni esattamente questo nome di file)
+    hook.json           (obbligatorio)
+    <script>            (facoltativo: ciò che il comando esegue, se non è un comando già pronto)
+
+REGOLE DI FORMATO
+
+1. Descrição.md è ciò che il programma legge per costruire la scheda sullo
+   schermo:
+
+     # <Nome dell'elemento>
+
+     <una frase che dice cosa fa>
+
+   La PRIMA riga che non inizia con # è la descrizione che appare sullo schermo,
+   ed è tagliata a 200 caratteri. Scrivi una sola frase diretta.
+
+2. hook.json dice QUANDO si esegue e COSA esegue, in un formato neutro che il
+   programma traduce per ogni assistente. I nomi delle chiavi sono fissi e
+   restano esattamente come sotto:
+
+     {
+       "evento": "PostToolUse",
+       "ferramentas": "Edit|Write",
+       "comando": "sh formattare.sh",
+       "tempo_limite": 30
+     }
+
+   - "evento" (evento) è uno di questi (scegli quello giusto):
+       PreToolUse        prima di usare uno strumento (può rifiutare l'uso)
+       PostToolUse       dopo aver usato uno strumento
+       UserPromptSubmit  all'invio di un messaggio (può rifiutare)
+       Stop              quando la risposta finisce
+       SessionStart      quando la sessione si apre
+       Notification      quando chiede attenzione
+   - "ferramentas" (strumenti) è facoltativo: i nomi degli strumenti separati da |
+     (Read, Edit, Write, Bash…). Senza, vale per tutti.
+   - "comando" (comando) è ciò che si esegue. Se chiama uno script della
+     cartella, scrivi solo il NOME del file (es.: "python bloccare-env.py"):
+     all'attivazione, il programma copia lo script nel progetto e sostituisce il
+     nome con il percorso giusto.
+   - "tempo_limite" (tempo limite) è facoltativo, in secondi.
+
+3. Il comando riceve, sull'input standard, un JSON con ciò che l'assistente
+   stava per fare (per esempio tool_input.file_path). Per RIFIUTARE l'uso in un
+   PreToolUse, lo script esce con codice 2 e scrive il motivo sull'errore
+   standard.
+
+4. Il nome della cartella è il nome che appare sullo schermo. Può avere
+   maiuscole, accenti e spazi. Il nome dello script deve essere minuscolo,
+   senza accenti e senza spazi.
+
+DOVE LO SALVERÒ
+  User data/Hooks/<Nome dell'hook>/
+
+Dammi il contenuto di ogni file, dicendo il nome di ciascuno. Ciò di cui ho bisogno è alla fine di questo messaggio.
+
+════════ CIÒ DI CUI HO BISOGNO ORA ════════
+Cosa deve fare l'hook:
+

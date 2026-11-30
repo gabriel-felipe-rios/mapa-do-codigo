@@ -1,0 +1,13 @@
+{
+  "ordem": 7,
+  "nome": "Agenten",
+  "icone": "🤖",
+  "destino": "User data/Agentes/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 Agenten-Prompt kopieren",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "Wenn er fertig ist, legen Sie ihn in `User data/Agentes/`.",
+  "apoio": null
+}

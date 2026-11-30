@@ -1,0 +1,106 @@
+{
+  "nome": "Outros projetos",
+  "versao": "2",
+  "descricao": "Consulta o código e a documentação de outro projeto cadastrado, sem sair deste.",
+  "tipo": "local",
+  "comando": "python",
+  "args": [
+    "${PASTA}/servidor.py"
+  ],
+  "env": {},
+  "configuracao": {
+    "lista_de_ligadas": {
+      "como": "argumento",
+      "nome": "--enabled"
+    },
+    "campos": [
+      {
+        "chave": "projetos",
+        "tipo": "varios",
+        "argumento": "--projetos",
+        "rotulo": "Projetos que este MCP pode consultar",
+        "opcoes_de": "projetos",
+        "ajuda": "Nada marcado libera NADA — e é o padrão certo: liberar tudo por omissão daria ao assistente externo acesso a projetos que você nunca pensou em abrir. A escolha vale só neste projeto; em outro você marca outros."
+      }
+    ],
+    "ferramentas": [
+      {
+        "nome": "projetos",
+        "descricao": "Os projetos que este servidor pode consultar. Chame esta primeiro."
+      },
+      {
+        "nome": "indice_navegacao",
+        "descricao": "O mapa do projeto, em partes por pasta."
+      },
+      {
+        "nome": "resumo_pastas",
+        "descricao": "O que cada pasta faz, lido por seção."
+      },
+      {
+        "nome": "pipeline",
+        "descricao": "A ordem em que roda: Visão geral → área → bloco → cadeia."
+      },
+      {
+        "nome": "onde_esta",
+        "descricao": "Onde um símbolo é definido: arquivo + linha."
+      },
+      {
+        "nome": "busca_semantica",
+        "descricao": "Acha candidatos por descrição (busca literal aqui)."
+      },
+      {
+        "nome": "glossario",
+        "descricao": "Os termos próprios do projeto: um termo, um tópico ou a lista de tópicos."
+      },
+      {
+        "nome": "doc_tecnica",
+        "descricao": "A documentação de arquivos, lida por seção."
+      },
+      {
+        "nome": "comentarios",
+        "descricao": "A prosa que o autor escreveu dentro do arquivo."
+      },
+      {
+        "nome": "io",
+        "descricao": "O que um arquivo lê e escreve em disco (le / grava)."
+      },
+      {
+        "nome": "me_usam",
+        "descricao": "Quem quebra se você mudar a interface dele."
+      },
+      {
+        "nome": "relacoes_uso",
+        "descricao": "A cascata de impacto: só o que quebra de fato (nivel, pagina)."
+      },
+      {
+        "nome": "eu_uso",
+        "descricao": "De quem um arquivo depende — o que tem de vir junto."
+      },
+      {
+        "nome": "grafo_imports",
+        "descricao": "Quem importa quem, por pasta."
+      },
+      {
+        "nome": "bibliotecas",
+        "descricao": "O que o projeto já tem de terceiros."
+      },
+      {
+        "nome": "arquivos_grandes",
+        "descricao": "O teto de tokens e os arquivos que mais pesam."
+      },
+      {
+        "nome": "grep",
+        "descricao": "Busca no código daquele projeto (a|b, contagem), dentro do escopo dele."
+      },
+      {
+        "nome": "ler_arquivo",
+        "descricao": "Lê um arquivo daquele projeto, numerado."
+      },
+      {
+        "nome": "listar_pasta",
+        "descricao": "Lista uma pasta daquele projeto, sem recursão."
+      }
+    ]
+  },
+  "no_programa": "server/outros_projetos"
+}

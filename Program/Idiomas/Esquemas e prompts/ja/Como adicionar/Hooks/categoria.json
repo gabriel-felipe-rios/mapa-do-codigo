@@ -1,0 +1,13 @@
+{
+  "ordem": 8,
+  "nome": "フック",
+  "icone": "⚡",
+  "destino": "User data/Hooks/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 フックのプロンプトをコピー",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "できあがったらフォルダーを `User data/Hooks/` に置いてください。プロジェクトでオンにすると、`hook.json` がそのプロジェクトのアシスタントのファイルに翻訳されます。",
+  "apoio": null
+}

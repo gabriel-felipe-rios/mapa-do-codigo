@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "properties": {
+    "sintese": {
+      "type": "string",
+      "description": "What the file is and why, 2 to 3 sentences, no markdown. Write it in English, whatever the language of the evidence."
+    },
+    "atribuicoes": {
+      "type": "array",
+      "description": "The file's responsibilities, one per item, in a short sentence.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "autenticacao",
+        "banco-de-dados",
+        "interface",
+        "configuracao",
+        "utilitarios",
+        "rotas",
+        "pagamento",
+        "armazenamento",
+        "comunicacao",
+        "outro"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "servico",
+        "controlador",
+        "utilitario",
+        "configuracao",
+        "modelo",
+        "interface",
+        "rota",
+        "inicializador",
+        "outro"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "Three to five keywords.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "termos": {
+      "type": "array",
+      "description": "The names the project gives to its things (screens, processes, concepts), never code identifiers or common words of the language; empty is normal.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "frases": {
+      "type": "array",
+      "description": "One entry for EACH number in the symbol list, without skipping any and without inventing a number that is not on the list.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "The symbol's number, exactly as it came in the list."
+          },
+          "nome": {
+            "type": "string",
+            "description": "The symbol's name, exactly as it came in the list, next to the number. Write it in English, whatever the language of the evidence."
+          },
+          "frase": {
+            "type": "string",
+            "description": "Description of the symbol, at most 12 words. Does not repeat the symbol's name. Write it in English, whatever the language of the evidence."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sintese",
+    "atribuicoes",
+    "categoria",
+    "tipo",
+    "tags",
+    "termos",
+    "frases"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,82 @@
+J'ai besoin d'un MCP DISTANT (adresse seulement) pour la bibliothèque de mon assistant de code.
+
+Dans ce type (distant), AUCUN processus ne tourne sur ma machine : l'assistant
+externe parle directement à une adresse HTTP, et le serveur est sur
+l'ordinateur de quelqu'un d'autre. C'est le seul des trois types où mes données
+quittent la machine.
+
+Livrez un DOSSIER avec cette forme :
+
+  <Nom du MCP>/
+    mcp.json         (obligatoire, à la racine)
+    Descrição.md     (gardez exactement ce nom de fichier — à qui appartient l'adresse, ce qu'elle reçoit, ce qu'elle renvoie)
+
+RÈGLES DU FORMAT
+
+1. Le mcp.json a ces champs. Les noms des champs et la valeur de "tipo" sont
+   fixes et restent exactement comme ci-dessous :
+
+     "nome"        identique au nom du dossier, lettre par lettre
+     "versao"      texte libre
+     "descricao"   une phrase, affichée dans la bibliothèque
+     "tipo"        "remoto"
+     "transporte"  "http" ou "sse" — et seulement ces deux-là
+     "url"         l'adresse, en https
+     "headers"     en-têtes envoyés à chaque appel (facultatif)
+
+   Exemple :
+
+     {
+       "nome": "Service distant",
+       "versao": "1",
+       "descricao": "Consulte le catalogue de l'entreprise. Les données quittent cette machine.",
+       "tipo": "remoto",
+       "transporte": "http",
+       "url": "https://mcp.exemple.com/v1",
+       "headers": { "Authorization": "Bearer ${MON_TOKEN_DU_SERVICE}" }
+     }
+
+2. N'écrivez jamais "command", "args", "type" ni "env" dans le manifeste. Le
+   format du registre est dérivé du "tipo". Et "transporte" n'est pas "type" :
+   c'est le programme qui écrit le "type" du registre.
+
+3. Utilisez https. Une adresse http envoie l'en-tête d'authentification en
+   clair.
+
+4. Mots de passe et tokens ne s'écrivent JAMAIS en clair : le programme REFUSE
+   d'activer un manifeste distant avec la valeur écrite dans un en-tête
+   d'authentification (Authorization, X-Api-Key, tout nom avec token, secret,
+   password, api-key…). Écrivez "Bearer ${NOM_DE_LA_VARIABLE}" ou
+   "${NOM_DE_LA_VARIABLE}", et indiquez, dans le Descrição.md, quelle variable
+   d'environnement je dois créer.
+
+5. N'utilisez pas ${PASTA} : un serveur distant n'a aucun moyen d'utiliser un
+   chemin de ma machine. Et n'écrivez jamais de chemin de machine dans le
+   manifeste.
+
+6. Ne déclarez ni "campos" ni "lista_de_ligadas" : un serveur distant ne reçoit
+   pas d'argument de ligne de commande, et le choix n'irait nulle part.
+   "ferramentas" peut y être, seulement pour que l'écran liste ce que l'adresse
+   expose. Une option du service va dans l'"url" ou dans les "headers", fixe dans
+   le manifeste.
+
+7. Un service qui propose les deux formes (paquet npx et adresse hébergée) fait
+   deux éléments ici : un "comando" et un "remoto". Ne mélangez pas les champs
+   des deux.
+
+8. La clé du registre est le nom du dossier en minuscules, avec des traits
+   d'union et sans accents, et elle entre dans l'adresse de chaque outil
+   (mcp__<clé>__<outil>). Renommer le dossier ensuite change toutes les
+   adresses.
+
+9. Dans le Descrição.md, dites à qui appartient l'adresse et ce qui quitte cette
+   machine.
+
+OÙ JE VAIS L'ENREGISTRER
+  User data/MCPs/<Nom du MCP>/
+
+Donnez-moi le contenu de chaque fichier, en indiquant le nom de chacun. Ce dont j'ai besoin se trouve à la fin de ce message.
+
+════════ CE DONT J'AI BESOIN MAINTENANT ════════
+Quel service — l'adresse, à qui elle appartient, ce qu'elle reçoit et ce qu'elle renvoie:
+

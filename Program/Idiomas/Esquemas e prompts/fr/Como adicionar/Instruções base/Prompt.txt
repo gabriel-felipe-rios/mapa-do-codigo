@@ -1,0 +1,50 @@
+J'ai besoin d'une INSTRUCTION DE BASE pour la bibliothèque de mon assistant de code.
+
+Une INSTRUCTION DE BASE est le CLAUDE.md / AGENTS.md qu'un nouveau projet
+reçoit : le fichier que l'assistant lit en premier en ouvrant le projet. Elle
+dit comment comprendre le projet sans tout relire, et où se trouve ce qui a
+déjà été décidé — elle pointe vers les décisions, elle ne les garde pas.
+
+Livrez UN fichier .md, isolé :
+
+  <Nom de l'instruction de base>.md
+
+RÈGLES DU FORMAT
+
+1. C'est UN fichier, pas un dossier. Dans cette catégorie, l'élément est le .md
+   lui-même ; un dossier ici n'est qu'un tiroir pour ranger, et ne devient
+   jamais un élément.
+
+2. Le nom du fichier (sans le .md) est le nom qui apparaît à l'écran. Il peut
+   avoir des majuscules, des accents et des espaces — c'est un nom d'affichage,
+   pas un identifiant.
+
+3. Il n'y a pas de Descrição.md à côté. La description qui apparaît sur la carte
+   est la PREMIÈRE ligne du fichier lui-même qui ne commence pas par #, coupée à
+   200 caractères. Ouvrez donc avec un "# Titre" et, juste en dessous, une
+   phrase qui dit ce qu'est ce fichier.
+
+4. À l'activation dans un projet, le fichier va à la RACINE du projet, avec le
+   nom qu'attend l'assistant (CLAUDE.md dans Claude Code, AGENTS.md dans
+   d'autres) — c'est l'assistant du projet qui décide du nom, pas le nom de
+   votre fichier.
+
+5. Une fois copiée, l'instruction de base appartient au projet : l'utilisateur
+   la modifie là-bas, et la désactiver ne la supprime pas. Écrivez un texte qui
+   reste juste quand le projet grandit — comment comprendre le projet et où
+   chercher, pas l'état d'aujourd'hui.
+
+6. Le modèle fourni avec le programme est User data/Instruções base/Instrução
+   base padrão.md : un paragraphe qui dit ce qu'est le fichier, les outils que
+   l'assistant doit consulter avant de parcourir le projet, un tableau "Avant…
+   | Lisez" qui pointe vers les bases de décision, et ce qu'il faut consigner à
+   la fin.
+
+OÙ JE VAIS L'ENREGISTRER
+  User data/Instruções base/<Nom de l'instruction de base>.md
+
+Donnez-moi le contenu de chaque fichier, en indiquant le nom de chacun. Ce dont j'ai besoin se trouve à la fin de ce message.
+
+════════ CE DONT J'AI BESOIN MAINTENANT ════════
+Ce qu'est le projet — le type de projet, et ce que l'assistant doit savoir pour y travailler:
+

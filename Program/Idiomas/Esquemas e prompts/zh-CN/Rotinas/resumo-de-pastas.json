@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "papel_da_pasta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "关于此文件夹用途的一两句话。不提文件夹的路径。 无论依据是什么语言，都用简体中文书写。"
+    },
+    "arquivos": {
+      "type": "array",
+      "description": "此文件夹中每个直接文件一项。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "responsabilidade": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "responsabilidade"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "simbolos": {
+      "type": "array",
+      "description": "文件夹中最重要的符号。如果卡片不支持任何一个，则为空列表。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "origem": {
+            "type": "string",
+            "description": "文件.ext:行 — 行号在文件的卡片中。 无论依据是什么语言，都用简体中文书写。"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "origem",
+          "descricao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "conexoes_internas": {
+      "type": "array",
+      "description": "「此」文件夹内文件之间的依赖。每项一句话。",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conexoes_externas": {
+      "type": "array",
+      "description": "此文件夹中的文件所导入的外部文件夹/模块。每项一句话。",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "papel_da_pasta",
+    "arquivos",
+    "simbolos",
+    "conexoes_internas",
+    "conexoes_externas"
+  ],
+  "additionalProperties": false
+}

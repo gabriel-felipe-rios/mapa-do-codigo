@@ -1,0 +1,13 @@
+{
+  "ordem": 8,
+  "nome": "훅",
+  "icone": "⚡",
+  "destino": "User data/Hooks/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 훅 프롬프트 복사",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "준비되면 폴더를 `User data/Hooks/`에 넣으세요. 프로젝트에서 켜면 `hook.json`을 그 프로젝트 어시스턴트의 파일로 번역합니다.",
+  "apoio": null
+}

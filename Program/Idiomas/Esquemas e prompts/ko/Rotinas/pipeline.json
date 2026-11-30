@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "properties": {
+    "passos": {
+      "type": "array",
+      "description": "«já descrito»가 없는 번호 붙은 「각」 단계마다 항목 하나. 하나도 빠뜨리지 않고, 지어내지 않음.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "frase": {
+            "type": "string",
+            "description": "흐름의 그 지점에서 일어나는 일, 최대 15단어. 파일 이름을 반복하지 않음. 근거의 언어와 관계없이 한국어로 작성하세요."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cadeias": {
+      "type": "array",
+      "description": "번호 1인 항목 하나 — 또는 라벨이 이름과 요약이 이미 있다고 하면 비움.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "nome": {
+            "type": "string",
+            "description": "체인을 시작시키는 것, 최대 4단어. 근거의 언어와 관계없이 한국어로 작성하세요."
+          },
+          "resumo": {
+            "type": "string",
+            "description": "체인이 처음부터 끝까지 하는 일, 한두 문장. 파일 이름을 반복하지 않음. 근거의 언어와 관계없이 한국어로 작성하세요."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "resumo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "passos",
+    "cadeias"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "グループがプログラムのどの部分を担うか。2〜5 語。Pedido が名前と概要はすでにあると言うときは空。 根拠の言語にかかわらず、日本語で書いてください。"
+    },
+    "resumo": {
+      "type": "string",
+      "description": "グループが何をするか。2〜3 文、ファイル名なし。Pedido が名前と概要はすでにあると言うときは空。 根拠の言語にかかわらず、日本語で書いてください。"
+    },
+    "ligacoes": {
+      "type": "array",
+      "description": "番号付きの「各」つながりに一つの項目。一つも飛ばさず、番号を作らない。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "つながりの番号。リストに来たとおりに。"
+          },
+          "frase": {
+            "type": "string",
+            "description": "このグループがもう一方を何に使うか。最大 60 文字。 根拠の言語にかかわらず、日本語で書いてください。"
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "nome",
+    "resumo",
+    "ligacoes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "ordem": 6,
+  "nome": "Instructions de base",
+  "icone": "📘",
+  "destino": "User data/Instruções base/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 Copier le prompt d'instruction de base",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "Quand elle est prête, mettez-la dans `User data/Instruções base/`.",
+  "apoio": null
+}

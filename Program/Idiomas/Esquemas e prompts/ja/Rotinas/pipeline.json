@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "properties": {
+    "passos": {
+      "type": "array",
+      "description": "«já descrito» の付いていない番号付きの「各」ステップに一つの項目。一つも飛ばさず、作らない。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "frase": {
+            "type": "string",
+            "description": "フローのその地点で何が起きるか。最大 50 文字。ファイル名を繰り返さない。 根拠の言語にかかわらず、日本語で書いてください。"
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cadeias": {
+      "type": "array",
+      "description": "番号 1 の項目を一つ — またはラベルが名前と概要はすでにあると言うなら空。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "nome": {
+            "type": "string",
+            "description": "チェーンを起動するもの。最大 15 文字。 根拠の言語にかかわらず、日本語で書いてください。"
+          },
+          "resumo": {
+            "type": "string",
+            "description": "チェーンが端から端まで何をするか。1〜2 文。ファイル名を繰り返さない。 根拠の言語にかかわらず、日本語で書いてください。"
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "resumo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "passos",
+    "cadeias"
+  ],
+  "additionalProperties": false
+}

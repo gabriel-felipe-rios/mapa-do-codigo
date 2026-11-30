@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "Di quale parte del programma si occupa il gruppo, da due a cinque parole. Vuoto quando il Pedido dice che il nome e il riassunto esistono già. Scrivilo in italiano, qualunque sia la lingua delle prove."
+    },
+    "resumo": {
+      "type": "string",
+      "description": "Cosa fa il gruppo, in due o tre frasi, senza nomi di file. Vuoto quando il Pedido dice che il nome e il riassunto esistono già. Scrivilo in italiano, qualunque sia la lingua delle prove."
+    },
+    "ligacoes": {
+      "type": "array",
+      "description": "Una voce per OGNI collegamento numerato, senza saltarne nessuno e senza inventare numeri.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "Il numero del collegamento, esattamente come nell'elenco."
+          },
+          "frase": {
+            "type": "string",
+            "description": "A cosa serve a questo gruppo l'altro, al massimo 20 parole. Scrivilo in italiano, qualunque sia la lingua delle prove."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "nome",
+    "resumo",
+    "ligacoes"
+  ],
+  "additionalProperties": false
+}

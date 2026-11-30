@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "properties": {
+    "passos": {
+      "type": "array",
+      "description": "One entry for EACH numbered step without «já descrito», without skipping any and without inventing.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "frase": {
+            "type": "string",
+            "description": "What happens at that point of the flow, at most 15 words. Does not repeat file names. Write it in English, whatever the language of the evidence."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cadeias": {
+      "type": "array",
+      "description": "One entry, with the number 1 — or empty, if the label says the name and summary already exist.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "nome": {
+            "type": "string",
+            "description": "What fires the chain, at most 4 words. Write it in English, whatever the language of the evidence."
+          },
+          "resumo": {
+            "type": "string",
+            "description": "What the chain does from end to end, in one or two sentences. Does not repeat file names. Write it in English, whatever the language of the evidence."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "resumo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "passos",
+    "cadeias"
+  ],
+  "additionalProperties": false
+}

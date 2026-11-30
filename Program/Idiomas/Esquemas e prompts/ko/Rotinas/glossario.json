@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "definicao": {
+      "type": "string",
+      "description": "용어가 「이」 프로젝트에서 무엇을 뜻하는지 말하는 한 문장, 최대 25단어. 따옴표 없이, 제목 없이, 용어만 따로 반복하지 않음. 근거의 언어와 관계없이 한국어로 작성하세요."
+    },
+    "topico": {
+      "type": "string",
+      "enum": [
+        "Tela",
+        "Processo",
+        "Peça do código",
+        "Dado",
+        "Estado",
+        "Configuração",
+        "Integração",
+        "Conceito"
+      ],
+      "description": "용어의 주제, 고정 목록에서."
+    }
+  },
+  "required": [
+    "definicao",
+    "topico"
+  ],
+  "additionalProperties": false
+}

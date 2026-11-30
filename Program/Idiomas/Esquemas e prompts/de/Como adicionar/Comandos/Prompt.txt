@@ -1,0 +1,43 @@
+Ich brauche einen BEFEHL (Slash-Command) für die Bibliothek meines Code-Assistenten.
+
+Liefere einen ORDNER in dieser Form:
+
+  <Name des Befehls>/
+    Descrição.md        (Pflicht — behalte genau diesen Dateinamen)
+    <befehlsname>.md
+
+FORMATREGELN
+
+1. Die Descrição.md liest das Programm, um die Karte auf dem Bildschirm zu bauen:
+
+     # <Name des Elements>
+
+     <ein Satz, der sagt, was es tut>
+
+   Die ERSTE Zeile, die nicht mit # beginnt, ist die Beschreibung, die auf dem
+   Bildschirm erscheint, und sie wird nach 200 Zeichen abgeschnitten. Schreibe
+   einen einzigen direkten Satz, ohne Einleitung wie "Dieses Dokument
+   beschreibt".
+
+2. Der Ordnername ist der Name, der auf dem Bildschirm erscheint. Er darf
+   Großbuchstaben, Akzente und Leerzeichen haben — er ist ein Anzeigename, kein
+   Bezeichner.
+
+3. Die .md des Befehls wird beim Einschalten nach .claude/commands/ des
+   Projekts kopiert, und der DATEINAME wird zum Namen des getippten Befehls.
+   Deshalb muss er kleingeschrieben sein, ohne Akzente und ohne Leerzeichen, mit
+   Bindestrich zwischen den Wörtern — zum Beispiel wird tests-pruefen.md zu
+   /tests-pruefen.
+
+4. Der Rumpf der .md ist die Anweisung, die der Assistent beim Ausführen des
+   Befehls bekommt. Schreibe ihn im Imperativ, an ihn gerichtet, nicht an den
+   menschlichen Leser.
+
+WO ICH ES SPEICHERE
+  User data/Comandos/<Name des Befehls>/
+
+Gib mir den Inhalt jeder Datei und nenne jeweils ihren Namen. Was ich brauche, steht am Ende dieser Nachricht.
+
+════════ WAS ICH JETZT BRAUCHE ════════
+Was der Befehl tun soll:
+

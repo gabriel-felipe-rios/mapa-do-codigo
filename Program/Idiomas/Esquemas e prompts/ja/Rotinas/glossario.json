@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "definicao": {
+      "type": "string",
+      "description": "用語が「この」プロジェクトで何を意味するかを言う一文。最大 80 文字。引用符なし、見出しなし、用語だけを繰り返さない。 根拠の言語にかかわらず、日本語で書いてください。"
+    },
+    "topico": {
+      "type": "string",
+      "enum": [
+        "Tela",
+        "Processo",
+        "Peça do código",
+        "Dado",
+        "Estado",
+        "Configuração",
+        "Integração",
+        "Conceito"
+      ],
+      "description": "用語のトピック。固定リストから。"
+    }
+  },
+  "required": [
+    "definicao",
+    "topico"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,35 @@
+{
+  "ordem": 3,
+  "nome": "MCP",
+  "icone": "🔌",
+  "destino": "User data/MCPs/",
+  "tabela": {
+    "colunas": [
+      "種類",
+      "すること"
+    ],
+    "linhas": [
+      {
+        "nome": "ローカル · フォルダー内のコード",
+        "texto": "サーバーは項目のフォルダーの中にあり、プログラムがパスを組み立てます",
+        "prompt": "Prompt · Local, código na pasta.txt",
+        "contrato": "Contrato/Como criar MCP local (código na pasta).md"
+      },
+      {
+        "nome": "ローカル · コマンドを実行",
+        "texto": "`npx`、`uvx`、`docker` で起動します; コマンドは PATH にある必要があります",
+        "prompt": "Prompt · Local, roda um comando.txt",
+        "contrato": "Contrato/Como criar MCP local (roda um comando).md"
+      },
+      {
+        "nome": "リモート · アドレスのみ",
+        "texto": "HTTP アドレス; **あなたのデータはマシンの外に出ます**",
+        "prompt": "Prompt · Remoto, só endereço.txt",
+        "contrato": "Contrato/Como criar MCP remoto (só endereço).md"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "各プロンプトは、その種類の MCP を、プログラムが読む形式で AI に求めます。できあがったらフォルダーを `User data/MCPs/` に置いてください。",
+  "apoio": null
+}

@@ -1,0 +1,84 @@
+J'ai besoin d'un MCP LOCAL QUI EXÉCUTE UNE COMMANDE pour la bibliothèque de mon assistant de code.
+
+Dans ce type (commande), le dossier de l'élément n'a AUCUN serveur : seulement
+le manifeste et la description. Le serveur est un paquet d'internet, téléchargé
+et exécuté sur le moment par npx, uvx, bunx ou docker. L'activer copie le
+dossier et enregistre le serveur ; le désactiver retire l'enregistrement et
+supprime la copie.
+
+Livrez un DOSSIER avec cette forme :
+
+  <Nom du MCP>/
+    mcp.json         (obligatoire, à la racine)
+    Descrição.md     (gardez exactement ce nom de fichier — à qui appartient le paquet, ce qu'il fait et à quoi il accède)
+
+RÈGLES DU FORMAT
+
+1. Amener ici un MCP d'internet, c'est TRADUIRE, pas copier. Le mcp.json a ces
+   champs. Les noms des champs et la valeur de "tipo" sont fixes et restent
+   exactement comme ci-dessous :
+
+     "nome"               identique au nom du dossier, lettre par lettre
+     "versao"             utilisez la version du paquet que vous avez fixée
+     "descricao"          une phrase, affichée dans la bibliothèque
+     "tipo"               "comando"
+     "comando"            l'exécutable : npx, uvx, bunx, docker, node…
+     "args"               les arguments, dans l'ordre (facultatif)
+     "env"                variables d'environnement du processus (facultatif)
+     "pasta_do_programa"  "" — c'est le programme qui le remplit, dans la copie
+
+   Exemple :
+
+     {
+       "nome": "Filesystem",
+       "versao": "1",
+       "descricao": "Lit et écrit des fichiers dans un dossier que vous choisissez.",
+       "tipo": "comando",
+       "comando": "npx",
+       "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.8.21", "${PASTA}"],
+       "env": {},
+       "pasta_do_programa": ""
+     }
+
+2. N'écrivez jamais "command", "url" ni "type" dans le manifeste — ce sont les
+   noms du format de destination, et c'est le programme qui les écrit, à partir
+   du "tipo".
+
+3. FIXEZ LA VERSION du paquet dans les args. Sans elle, "npx -y" télécharge la
+   plus récente à chaque session, et le MCP change de comportement tout seul.
+
+4. La "comando" doit être dans le PATH de cette machine — à l'activation, le
+   programme vérifie et dit quoi installer. N'écrivez pas le chemin complet de
+   l'exécutable : cela lie le manifeste à une seule machine.
+
+5. ${PASTA} devient le chemin absolu de la copie dans le projet. Ici, il sert à
+   dire au serveur dans quel dossier il peut travailler. N'écrivez jamais de
+   chemin de machine à sa place.
+
+6. Mots de passe et tokens ne vont JAMAIS dans le manifeste, même si la
+   documentation du paquet montre la clé écrite en toutes lettres. Écrivez
+   ${NOM_DE_LA_VARIABLE} et indiquez, dans le Descrição.md, quelle variable
+   d'environnement je dois créer.
+
+7. NE déclarez PAS "lista_de_ligadas" (le --enabled) : c'est une invention de ce
+   programme, et un serveur tiers qui le reçoit meurt sur l'argument inconnu.
+   Seulement si le paquet a son propre argument pour cela, mettez son nom dans
+   "nome". Déclarer seulement "ferramentas" est la bonne voie : l'écran les
+   liste, sans cases à cocher.
+
+8. La clé du registre est le nom du dossier en minuscules, avec des traits
+   d'union et sans accents, et elle entre dans l'adresse de chaque outil
+   (mcp__<clé>__<outil>). Renommer le dossier ensuite change toutes les
+   adresses.
+
+9. Dans le Descrição.md, dites à qui appartient le paquet et ce qu'il lit : c'est
+   du code tiers qui tourne avec mes privilèges, sans bac à sable.
+
+OÙ JE VAIS L'ENREGISTRER
+  User data/MCPs/<Nom du MCP>/
+
+Donnez-moi le contenu de chaque fichier, en indiquant le nom de chacun. Ce dont j'ai besoin se trouve à la fin de ce message.
+
+════════ CE DONT J'AI BESOIN MAINTENANT ════════
+Quel serveur — le paquet (npx, uvx, docker…), à qui il appartient et ce qu'il fait ; s'il y en a un, collez l'extrait de configuration de sa documentation:
+

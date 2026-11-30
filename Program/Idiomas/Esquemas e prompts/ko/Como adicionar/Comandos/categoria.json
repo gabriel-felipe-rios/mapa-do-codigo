@@ -1,0 +1,13 @@
+{
+  "ordem": 2,
+  "nome": "명령",
+  "icone": "⌨️",
+  "destino": "User data/Comandos/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 명령 프롬프트 복사",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "준비되면 `User data/Comandos/`에 넣으세요.",
+  "apoio": null
+}

@@ -1,0 +1,40 @@
+Ich brauche eine SKILL für die Bibliothek meines Code-Assistenten.
+
+Diese Skill hat EINE EINZIGE DATEI: alles, was sie lehrt, passt in die
+Hauptdatei.
+
+Liefere einen ORDNER in dieser Form:
+
+  <Name der Skill>/
+    <skill-name>.md   (die HAUPTDATEI: derselbe Name wie der Ordner,
+                       kleingeschrieben, ohne Akzente, Bindestrich statt
+                       Leerzeichen — sie wird in der Kopie zur SKILL.md)
+
+FORMATREGELN
+
+1. Die Hauptdatei hat eine YAML-Kopfzeile mit "name:" (derselbe Slug wie der
+   Ordnername) und "description:" (was die Skill tut und WANN sie zu verwenden
+   ist — über dieses Feld entscheidet der Assistent selbst, ob er sie auslöst).
+
+2. Der Ordnername ist der Name, der auf dem Bildschirm erscheint. Er darf
+   Großbuchstaben, Akzente und Leerzeichen haben — er ist ein Anzeigename, kein
+   Bezeichner.
+
+3. Der Ordner hat nur die Hauptdatei. Wenn das Thema Hilfsdateien braucht, sag
+   mir Bescheid: das ist eine Skill mit Haupt- und Hilfsdateien, und das Format
+   ist ein anderes.
+
+4. Beim Einschalten der Skill in einem Projekt wird der ganze Ordner in den
+   Skill-Ordner des Assistenten kopiert (bei Claude Code .claude/skills/<slug>/):
+   die Hauptdatei wird zur SKILL.md.
+
+5. Schreibe nichts außerhalb des Ordners.
+
+WO ICH ES SPEICHERE
+  User data/Skills/<Name der Skill>/
+
+Gib mir den Inhalt jeder Datei und nenne jeweils ihren Namen. Was ich brauche, steht am Ende dieser Nachricht.
+
+════════ WAS ICH JETZT BRAUCHE ════════
+Thema der Skill — was sie tun soll:
+

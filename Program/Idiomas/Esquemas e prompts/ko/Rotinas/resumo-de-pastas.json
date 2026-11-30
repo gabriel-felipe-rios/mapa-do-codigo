@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "papel_da_pasta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "이 폴더의 목적에 대한 한두 문장. 폴더 경로는 언급하지 않음. 근거의 언어와 관계없이 한국어로 작성하세요."
+    },
+    "arquivos": {
+      "type": "array",
+      "description": "이 폴더 바로 아래 파일마다 항목 하나.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "responsabilidade": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "responsabilidade"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "simbolos": {
+      "type": "array",
+      "description": "폴더에서 가장 중요한 심볼. 카드가 아무것도 뒷받침하지 않으면 빈 목록.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "origem": {
+            "type": "string",
+            "description": "파일.ext:줄 — 줄은 파일의 카드에 있습니다. 근거의 언어와 관계없이 한국어로 작성하세요."
+          },
+          "descricao": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "origem",
+          "descricao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "conexoes_internas": {
+      "type": "array",
+      "description": "「이」 폴더 파일 사이의 의존성. 항목마다 한 문장.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conexoes_externas": {
+      "type": "array",
+      "description": "이 폴더의 파일이 import하는 바깥 폴더/모듈. 항목마다 한 문장.",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "papel_da_pasta",
+    "arquivos",
+    "simbolos",
+    "conexoes_internas",
+    "conexoes_externas"
+  ],
+  "additionalProperties": false
+}

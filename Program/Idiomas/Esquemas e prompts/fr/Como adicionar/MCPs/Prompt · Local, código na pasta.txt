@@ -1,0 +1,89 @@
+J'ai besoin d'un MCP LOCAL, AVEC LE CODE DANS LE DOSSIER, pour la bibliothèque de mon assistant de code.
+
+Dans ce type (local), le code du serveur vit DANS le dossier de l'élément.
+Activer le MCP dans un projet y copie le dossier entier et enregistre le
+serveur ; le désactiver retire l'enregistrement et supprime la copie.
+
+Livrez un DOSSIER avec cette forme :
+
+  <Nom du MCP>/
+    mcp.json         (obligatoire, à la racine — c'est lui qui fait du dossier un MCP)
+    Descrição.md     (gardez exactement ce nom de fichier — ce que montre la bibliothèque : ce qu'il fait et ce qu'il NE fait PAS)
+    servidor.py      (et tout ce dont le serveur a besoin)
+
+RÈGLES DU FORMAT
+
+1. Le mcp.json a ces champs. Les noms des champs et la valeur de "tipo" sont
+   fixes et restent exactement comme ci-dessous :
+
+     "nome"               identique au nom du dossier, lettre par lettre
+     "versao"             texte libre
+     "descricao"          une phrase, affichée dans la bibliothèque
+     "tipo"               "local"
+     "comando"            l'exécutable qui lance le serveur (python, node…)
+     "args"               la ligne de commande — au moins un élément avec ${PASTA}
+     "env"                variables d'environnement du processus (facultatif)
+     "pasta_do_programa"  "" — c'est le programme qui le remplit, dans la copie
+
+   Exemple minimal :
+
+     {
+       "nome": "Mon MCP",
+       "versao": "1",
+       "descricao": "Une phrase qui dit ce qu'il répond.",
+       "tipo": "local",
+       "comando": "python",
+       "args": ["${PASTA}/servidor.py"],
+       "env": {},
+       "pasta_do_programa": ""
+     }
+
+2. N'écrivez jamais "command", "url" ni "type" dans le manifeste : le format du
+   registre est dérivé du "tipo", et c'est le programme qui le construit.
+
+3. ${PASTA} devient le chemin absolu de la COPIE dans le projet. N'écrivez
+   jamais de chemin de machine dans le manifeste : la destination de la copie est
+   configurable, et le modèle doit fonctionner dans n'importe quel dossier du
+   programme.
+
+4. Mots de passe et tokens ne vont JAMAIS dans le manifeste. Écrivez
+   ${NOM_DE_LA_VARIABLE} et indiquez, dans le Descrição.md, quelle variable
+   d'environnement je dois créer — le programme la résout avec la variable du
+   même nom à l'activation, et refuse si elle manque.
+
+5. Le bloc "configuracao" est facultatif — sans lui le MCP est complet. S'il
+   déclare "ferramentas", l'écran se contente de les LISTER. Ne déclarez
+   "lista_de_ligadas" (le --enabled) que si VOTRE serveur sait lire cet
+   argument : c'est une invention de ce programme, pas du protocole, et un
+   serveur qui ne le comprend pas meurt en le recevant.
+
+6. Le serveur est MCP stdio : il lit du JSON-RPC sur stdin, un message par
+   ligne, et répond sur stdout. Il traite initialize (avec "protocolVersion":
+   "2024-11-05"), notifications/initialized, ping, tools/list et tools/call.
+
+7. Le serveur reconfigure stdout et stdin en utf-8 dès le début
+   (flux.reconfigure(encoding='utf-8', errors='replace')). Sans cela, sous
+   Windows, le tools/list tue le processus sans aucun message.
+
+8. Une erreur d'outil revient comme TEXTE dans la réponse ; aucune exception ne
+   s'échappe de la boucle principale.
+
+9. La description de chaque outil commence par dire SUR QUOI il répond — c'est
+   ce que le modèle lit pour décider s'il l'appelle.
+
+10. La clé du registre est le nom du dossier en minuscules, avec des traits
+    d'union et sans accents, et elle entre dans l'adresse de chaque outil
+    (mcp__<clé>__<outil>). Choisissez le nom avant : renommer le dossier
+    ensuite change toutes les adresses.
+
+11. __pycache__, .git, node_modules et .venv ne suivent pas dans la copie — ne
+    comptez pas sur eux de l'autre côté.
+
+OÙ JE VAIS L'ENREGISTRER
+  User data/MCPs/<Nom du MCP>/
+
+Donnez-moi le contenu de chaque fichier, en indiquant le nom de chacun. Ce dont j'ai besoin se trouve à la fin de ce message.
+
+════════ CE DONT J'AI BESOIN MAINTENANT ════════
+Ce que le serveur doit faire — les outils qu'il expose et ce que chacun répond:
+

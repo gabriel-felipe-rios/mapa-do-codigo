@@ -1,0 +1,73 @@
+/* ══ Configurações › Achados no código (discussão «Melhorias gerais do programa», D10) ══
+   As pílulas das regras (bolinha verde = ligada), o campo do padrão, o corpo da regra
+   em três blocos, o montador de peças e o «Testar» (trecho colado · resultado marcado).
+   Reaproveita `.cpr-pill` (Preparar projeto), `.config-cartao`, `.config-field-row` e
+   `.md-tabela`; aqui só o que é da tela. Só tokens do tema. */
+.ach-pilulas { display: flex; flex-wrap: wrap; gap: 6px; }
+.ach-pilulas .cpr-pill .bolinha { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--green); vertical-align: middle; }
+.ach-pilulas .cpr-pill.desl .bolinha { background: var(--cinza); }
+.ach-padrao { width: 100%; min-height: 70px; font-family: Consolas, monospace; font-size: 13px; background: var(--surface-dark); color: var(--text); border: 1px solid rgba(var(--white-rgb),.15); border-radius: 6px; padding: 8px 10px; resize: vertical; box-sizing: border-box; }
+.ach-teste { width: 100%; min-height: 150px; font-family: Consolas, monospace; font-size: 12.5px; background: var(--surface-dark); color: var(--text); border: 1px solid rgba(var(--white-rgb),.15); border-radius: 6px; padding: 8px 10px; resize: vertical; line-height: 1.6; box-sizing: border-box; }
+.ach-resultado { font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.7; background: var(--surface-dark); color: var(--text); border: 1px solid rgba(var(--white-rgb),.08); border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; min-height: 150px; overflow-x: auto; }
+.ach-resultado mark { background: rgba(var(--blue-rgb),.35); color: var(--text); border-radius: 3px; padding: 0 2px; }
+.ach-resultado .ach-num { opacity: .45; }
+.ach-dois { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
+#config-achados-corpo .config-field-row input[type="text"], #config-achados-corpo .config-field-row select { width: 100%; }
+.config-cartao-cabecalho.ach-cab-regra { display: flex; flex-direction: row; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ach-checks { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin: 10px 0 4px; color: var(--text); }
+
+/* Todo campo da categoria com o visual dos outros campos de Configurações
+   (`.config-field-row input`): sem isto o <select> de «Como acha», os três do
+   «Quando» e os campos da tabela «Campo no detalhe» saíam com o campo cru do
+   navegador — branco com texto preto, fora do tema. */
+#config-achados-corpo select,
+#config-achados-corpo input[type="text"],
+#config-achados-corpo input[type="number"] {
+  background: var(--surface-dark); border: 1px solid rgba(var(--white-rgb),0.07);
+  border-radius: var(--radius); color: var(--text); padding: 8px 12px;
+  font-size: 14px; font-family: inherit; box-sizing: border-box;
+  transition: border-color var(--t);
+}
+#config-achados-corpo select { cursor: pointer; }
+#config-achados-corpo select:focus,
+#config-achados-corpo input[type="text"]:focus,
+#config-achados-corpo input[type="number"]:focus { outline: none; border-color: var(--blue); }
+/* Ver o 🔴 de `.cpr-campo-solto select option`: a lista aberta não herda o
+   fundo do campo, e sem isto ela sai clara num tema escuro. */
+#config-achados-corpo select option { background: var(--surface-dark); color: var(--text); }
+
+/* ── Corpo da regra (fase 01 de «Ícones de arquivo e de pasta»): «1 · O que
+   procurar» e «3 · Como comparar» na coluna 1, «2 · Onde procurar» na 2; opções
+   de escolha (bola) e caixas; o montador de peças. */
+#config-achados-corpo > .config-cartao > input[data-achc-campo="nome"] { width: 100%; }
+.ach-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+.ach-coluna { display: flex; flex-direction: column; gap: 16px; }
+.ach-grade .config-cartao { margin: 0; }
+.ach-opcoes { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+.ach-op { display: flex; gap: 11px; align-items: flex-start; padding: 9px 11px; border-radius: 10px; background: var(--surface-dark); border: 1px solid rgba(var(--white-rgb),.07); cursor: pointer; }
+.ach-op.on { border-color: var(--blue); background: rgba(var(--blue-rgb),.1); }
+.ach-bola { width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgba(var(--white-rgb),.4); flex-shrink: 0; margin-top: 2px; box-sizing: border-box; }
+.ach-op.on .ach-bola { border-color: var(--blue); background: radial-gradient(var(--blue) 45%, transparent 50%); }
+.ach-caixa { width: 15px; height: 15px; border-radius: 4px; border: 2px solid rgba(var(--white-rgb),.4); flex-shrink: 0; margin-top: 2px; display: grid; place-items: center; font-size: 10px; font-weight: 700; box-sizing: border-box; }
+.ach-op.on .ach-caixa { background: var(--blue); border-color: var(--blue); }
+.ach-rot { display: block; font-weight: 600; font-size: 13.5px; color: var(--text); }
+.ach-que { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.ach-ex { display: block; font-family: Consolas, monospace; font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.ach-opcoes + .ach-padrao { margin-top: 10px; }
+.ach-montador { display: grid; grid-template-columns: 240px 1fr; gap: 14px; align-items: start; }
+.ach-pecas { background: var(--surface-dark); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; max-height: 560px; overflow: auto; }
+.ach-peca-grupo { font-size: 10.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--text-muted); margin: 8px 4px 2px; }
+.ach-peca-grupo:first-child { margin-top: 2px; }
+.ach-peca { all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 6px; font-size: 12.5px; color: var(--text); background: rgba(var(--white-rgb),.04); }
+.ach-peca:hover { background: rgba(var(--blue-rgb),.18); }
+.ach-peca small { color: var(--text-muted); font-size: 11px; text-align: right; }
+.ach-centro { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ach-blocos { display: flex; flex-direction: column; gap: 8px; background: var(--surface-dark); border-radius: 10px; padding: 12px; min-height: 160px; }
+.ach-bloco { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid rgba(var(--white-rgb),.1); border-radius: 8px; padding: 7px 9px; flex-wrap: wrap; }
+.ach-bloco-tipo { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .4px; min-width: 130px; }
+#config-achados-corpo .ach-bloco input[type="text"] { flex: 1; min-width: 110px; font-family: Consolas, monospace; font-size: 13px; padding: 5px 8px; }
+#config-achados-corpo .ach-bloco select { padding: 5px 6px; font-size: 12.5px; }
+.ach-bloco-x { all: unset; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 0 4px; }
+.ach-bloco-x:hover { color: var(--red); }
+.ach-frase { margin: 0; font-size: 13px; color: var(--text); }
+@media (max-width: 900px) { .ach-grade, .ach-montador { grid-template-columns: 1fr; } }

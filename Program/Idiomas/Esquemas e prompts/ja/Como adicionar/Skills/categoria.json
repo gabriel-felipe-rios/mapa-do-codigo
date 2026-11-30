@@ -1,0 +1,27 @@
+{
+  "ordem": 1,
+  "nome": "スキル",
+  "icone": "📄",
+  "destino": "User data/Skills/",
+  "tabela": {
+    "colunas": [
+      "形",
+      "どうなるか"
+    ],
+    "linhas": [
+      {
+        "nome": "ファイル一つだけ",
+        "texto": "フォルダーにはメインだけがあります",
+        "prompt": "Prompt · Um arquivo só.txt"
+      },
+      {
+        "nome": "メインと補助",
+        "texto": "メインは索引です: フォルダーに一緒にある各補助ファイルをいつ開くかを示します",
+        "prompt": "Prompt · Principal e apoio.txt"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "メインはフォルダーと同じ名前の `.md` です（設定 › ファイル の規則）。できあがったらフォルダーを `User data/Skills/` に置いてください。",
+  "apoio": null
+}

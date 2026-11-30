@@ -1,0 +1,13 @@
+{
+  "ordem": 6,
+  "nome": "Basisanweisungen",
+  "icone": "📘",
+  "destino": "User data/Instruções base/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 Prompt für Basisanweisung kopieren",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "Wenn sie fertig ist, legen Sie sie in `User data/Instruções base/`.",
+  "apoio": null
+}

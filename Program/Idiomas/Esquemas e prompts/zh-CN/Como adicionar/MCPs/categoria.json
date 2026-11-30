@@ -1,0 +1,35 @@
+{
+  "ordem": 3,
+  "nome": "MCP",
+  "icone": "🔌",
+  "destino": "User data/MCPs/",
+  "tabela": {
+    "colunas": [
+      "类型",
+      "做什么"
+    ],
+    "linhas": [
+      {
+        "nome": "本地 · 代码在文件夹中",
+        "texto": "服务器位于该项的文件夹中; 程序拼出路径",
+        "prompt": "Prompt · Local, código na pasta.txt",
+        "contrato": "Contrato/Como criar MCP local (código na pasta).md"
+      },
+      {
+        "nome": "本地 · 运行一个命令",
+        "texto": "用 `npx`、`uvx` 或 `docker` 启动; 命令必须在 PATH 中",
+        "prompt": "Prompt · Local, roda um comando.txt",
+        "contrato": "Contrato/Como criar MCP local (roda um comando).md"
+      },
+      {
+        "nome": "远程 · 仅地址",
+        "texto": "一个 HTTP 地址; **你的数据会离开本机**",
+        "prompt": "Prompt · Remoto, só endereço.txt",
+        "contrato": "Contrato/Como criar MCP remoto (só endereço).md"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "每个提示词都向 AI 要一个该类型的 MCP，并且已是程序读取的格式。完成后，把文件夹放到 `User data/MCPs/` 中。",
+  "apoio": null
+}

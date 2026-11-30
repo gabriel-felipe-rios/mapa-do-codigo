@@ -1,0 +1,66 @@
+我需要为我的代码助手的库准备一个远程 MCP（仅地址）。
+
+在这种类型（remoto）中，我的机器上「不」运行任何进程: 外部助手直接与一个 HTTP 地址通信，服务器在
+别人的电脑上。这是三种类型中唯一一种我的数据会离开本机的。
+
+交付一个文件夹，形式如下:
+
+  <MCP 名称>/
+    mcp.json         （必需，在根目录）
+    Descrição.md     （保持这个文件名不变 — 地址属于谁、接收什么、返回什么）
+
+格式规则
+
+1. mcp.json 有以下字段。字段名和 "tipo" 的值是固定的，保持与下面完全一致:
+
+     "nome"        与文件夹名称逐字相同
+     "versao"      自由文本
+     "descricao"   一句话，显示在库中
+     "tipo"        "remoto"
+     "transporte"  "http" 或 "sse" — 只有这两个
+     "url"         地址，使用 https
+     "headers"     每次调用发送的请求头（可选）
+
+   示例:
+
+     {
+       "nome": "Remote service",
+       "versao": "1",
+       "descricao": "查询公司的目录。数据会离开本机。",
+       "tipo": "remoto",
+       "transporte": "http",
+       "url": "https://mcp.example.com/v1",
+       "headers": { "Authorization": "Bearer ${MY_SERVICE_TOKEN}" }
+     }
+
+2. 永远不要在清单中写 "command"、"args"、"type" 或 "env"。注册的格式从 "tipo" 推导。而且
+   "transporte" 不是 "type": 注册中的 "type" 由程序写出。
+
+3. 使用 https。http 地址会以明文发送认证请求头。
+
+4. 密码和令牌永远不要原样写出: 如果认证请求头（Authorization、X-Api-Key、任何含 token、secret、
+   password、api-key… 的名称）中写着值，程序会「拒绝」开启该远程清单。写 "Bearer ${VARIABLE_NAME}"
+   或 "${VARIABLE_NAME}"，并在 Descrição.md 中说明我需要创建哪个环境变量。
+
+5. 不要使用 ${PASTA}: 远程服务器用不了我机器上的路径。也永远不要在清单中写本机路径。
+
+6. 不要声明 "campos" 或 "lista_de_ligadas": 远程服务器不接收命令行参数，选择不会送到任何地方。
+   可以放 "ferramentas"，只为让界面列出该地址提供什么。服务的选项放进 "url" 或 "headers"，
+   固定在清单中。
+
+7. 同时提供两种形式（npx 包和托管地址）的服务，在这里是两个项: 一个 "comando" 和一个 "remoto"。
+   不要混用两者的字段。
+
+8. 注册的键是小写、带连字符、去掉重音的文件夹名称，它会进入每个工具的地址（mcp__<key>__<tool>）。
+   之后重命名文件夹会改变所有地址。
+
+9. 在 Descrição.md 中说明地址属于谁、什么会离开本机。
+
+我会存放在哪里
+  User data/MCPs/<MCP 名称>/
+
+给我每个文件的内容，并写明每个文件的名称。我需要的内容在这条消息的末尾。
+
+════════ 我现在需要的 ════════
+哪个服务 — 地址、属于谁、接收什么、返回什么:
+

@@ -1,0 +1,74 @@
+我需要为我的代码助手的库准备一个代码在文件夹中的本地 MCP。
+
+在这种类型（local）中，服务器的代码就在该项的文件夹「里」。在项目中开启 MCP 会把整个文件夹
+复制进去并注册服务器; 关闭会移除注册并删除副本。
+
+交付一个文件夹，形式如下:
+
+  <MCP 名称>/
+    mcp.json         （必需，在根目录 — 正是它让文件夹成为 MCP）
+    Descrição.md     （保持这个文件名不变 — 库中显示的内容: 它做什么、不做什么）
+    servidor.py      （以及服务器需要的其他东西）
+
+格式规则
+
+1. mcp.json 有以下字段。字段名和 "tipo" 的值是固定的，保持与下面完全一致:
+
+     "nome"               与文件夹名称逐字相同
+     "versao"             自由文本
+     "descricao"          一句话，显示在库中
+     "tipo"               "local"
+     "comando"            启动服务器的可执行文件（python、node…）
+     "args"               命令行 — 至少一项含 ${PASTA}
+     "env"                进程的环境变量（可选）
+     "pasta_do_programa"  "" — 由程序在副本中填写
+
+   最小示例:
+
+     {
+       "nome": "My MCP",
+       "versao": "1",
+       "descricao": "一句说明它回答什么的话。",
+       "tipo": "local",
+       "comando": "python",
+       "args": ["${PASTA}/servidor.py"],
+       "env": {},
+       "pasta_do_programa": ""
+     }
+
+2. 永远不要在清单中写 "command"、"url" 或 "type": 注册的格式从 "tipo" 推导，由程序构建。
+
+3. ${PASTA} 变成项目中「副本」的绝对路径。永远不要在清单中写本机路径: 副本的目标位置可配置，
+   模板必须在程序的任何文件夹中都能工作。
+
+4. 密码和令牌永远不放进清单。写 ${VARIABLE_NAME}，并在 Descrição.md 中说明我需要创建哪个环境变量
+   — 程序在开启时从同名变量解析它，缺少时拒绝。
+
+5. "configuracao" 块是可选的 — 没有它 MCP 也是完整的。如果它声明了 "ferramentas"，界面只会「列出」
+   它们。只有「你的」服务器能读取这个参数时，才声明 "lista_de_ligadas"（--enabled）: 它是本程序的
+   发明，不是协议的，不理解它的服务器收到时会崩溃。
+
+6. 服务器是 MCP stdio: 从 stdin 读取 JSON-RPC，每行一条消息，并通过 stdout 回答。它处理
+   initialize（带 "protocolVersion": "2024-11-05"）、notifications/initialized、ping、tools/list
+   和 tools/call。
+
+7. 服务器一开始就把 stdout 和 stdin 重设为 utf-8（stream.reconfigure(encoding='utf-8', errors='replace')）。
+   否则在 Windows 上 tools/list 会让进程无声无息地结束。
+
+8. 工具出错以文本形式返回在回答中; 任何异常都不会逃出主循环。
+
+9. 每个工具的描述以它回答「什么」开头 — 这是模型决定是否调用时读的内容。
+
+10. 注册的键是小写、带连字符、去掉重音的文件夹名称，它会进入每个工具的地址
+    （mcp__<key>__<tool>）。先定好名称: 之后重命名文件夹会改变所有地址。
+
+11. __pycache__、.git、node_modules 和 .venv 不会随副本复制 — 不要在另一边依赖它们。
+
+我会存放在哪里
+  User data/MCPs/<MCP 名称>/
+
+给我每个文件的内容，并写明每个文件的名称。我需要的内容在这条消息的末尾。
+
+════════ 我现在需要的 ════════
+服务器应该做什么 — 它提供的工具，以及每个工具回答什么:
+

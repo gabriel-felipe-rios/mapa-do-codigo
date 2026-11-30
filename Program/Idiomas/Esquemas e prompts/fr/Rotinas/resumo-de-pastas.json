@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "papel_da_pasta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Une ou deux phrases sur le but de ce dossier. Ne cite pas le chemin du dossier. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+    },
+    "arquivos": {
+      "type": "array",
+      "description": "Un élément par fichier directement dans ce dossier.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "responsabilidade": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "responsabilidade"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "simbolos": {
+      "type": "array",
+      "description": "Les symboles les plus importants du dossier. Liste vide si les fiches n'en justifient aucun.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "origem": {
+            "type": "string",
+            "description": "fichier.ext:ligne — la ligne est dans la fiche du fichier. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+          },
+          "descricao": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "origem",
+          "descricao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "conexoes_internas": {
+      "type": "array",
+      "description": "Dépendances entre fichiers de CE dossier. Une phrase par élément.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conexoes_externas": {
+      "type": "array",
+      "description": "Dossiers/modules extérieurs dont les fichiers de ce dossier importent. Une phrase par élément.",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "papel_da_pasta",
+    "arquivos",
+    "simbolos",
+    "conexoes_internas",
+    "conexoes_externas"
+  ],
+  "additionalProperties": false
+}

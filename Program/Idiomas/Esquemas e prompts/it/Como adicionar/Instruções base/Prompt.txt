@@ -1,0 +1,49 @@
+Mi serve un'ISTRUZIONE BASE per la libreria del mio assistente di programmazione.
+
+Un'ISTRUZIONE BASE è il CLAUDE.md / AGENTS.md che un progetto nuovo riceve: il
+file che l'assistente legge per primo quando apre il progetto. Dice come capire
+il progetto senza rileggere tutto, e dove si trova ciò che è già stato deciso —
+indica le decisioni, non le conserva.
+
+Consegna UN file .md sciolto:
+
+  <Nome dell'istruzione base>.md
+
+REGOLE DI FORMATO
+
+1. È UN file, non una cartella. In questa categoria l'elemento è il .md stesso;
+   una cartella qui dentro è solo un cassetto per organizzare, e non diventa mai
+   un elemento.
+
+2. Il nome del file (senza il .md) è il nome che appare sullo schermo. Può avere
+   maiuscole, accenti e spazi — è un nome da mostrare, non un identificatore.
+
+3. Non c'è Descrição.md accanto. La descrizione che appare sulla scheda è la
+   PRIMA riga del file stesso che non inizia con #, tagliata a 200 caratteri.
+   Quindi apri con un "# Titolo" e, subito sotto, una frase che dice cos'è
+   questo file.
+
+4. Quando viene attivato in un progetto, il file va nella RADICE del progetto,
+   con il nome che l'assistente si aspetta (CLAUDE.md in Claude Code, AGENTS.md
+   in altri) — il nome lo decide l'assistente del progetto, non il nome del tuo
+   file.
+
+5. Una volta copiata, l'istruzione base appartiene al progetto: l'utente la
+   modifica lì, e disattivarla non la cancella. Scrivi un testo che resti giusto
+   mentre il progetto cresce — come capire il progetto e dove guardare, non lo
+   stato di oggi.
+
+6. Il modello che arriva con il programma è User data/Instruções base/
+   Instrução base padrão.md: un paragrafo che dice cos'è il file, gli strumenti
+   che l'assistente deve consultare prima di setacciare il progetto, una tabella
+   "Prima di… | Leggi" che indica le basi delle decisioni, e cosa registrare
+   alla fine.
+
+DOVE LO SALVERÒ
+  User data/Instruções base/<Nome dell'istruzione base>.md
+
+Dammi il contenuto di ogni file, dicendo il nome di ciascuno. Ciò di cui ho bisogno è alla fine di questo messaggio.
+
+════════ CIÒ DI CUI HO BISOGNO ORA ════════
+Cos'è il progetto — il tipo di progetto, e cosa l'assistente deve sapere per lavorarci:
+

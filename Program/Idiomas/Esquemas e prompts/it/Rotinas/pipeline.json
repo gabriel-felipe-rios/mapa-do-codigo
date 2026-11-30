@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "properties": {
+    "passos": {
+      "type": "array",
+      "description": "Una voce per OGNI passo numerato senza «já descrito», senza saltarne nessuno e senza inventare.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "frase": {
+            "type": "string",
+            "description": "Cosa succede in quel punto del flusso, al massimo 15 parole. Non ripete nomi di file. Scrivilo in italiano, qualunque sia la lingua delle prove."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cadeias": {
+      "type": "array",
+      "description": "Una voce, con il numero 1 — o vuota, se l'etichetta dice che il nome e il riassunto esistono già.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "nome": {
+            "type": "string",
+            "description": "Cosa innesca la catena, al massimo 4 parole. Scrivilo in italiano, qualunque sia la lingua delle prove."
+          },
+          "resumo": {
+            "type": "string",
+            "description": "Cosa fa la catena da un capo all'altro, in una o due frasi. Non ripete nomi di file. Scrivilo in italiano, qualunque sia la lingua delle prove."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "resumo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "passos",
+    "cadeias"
+  ],
+  "additionalProperties": false
+}

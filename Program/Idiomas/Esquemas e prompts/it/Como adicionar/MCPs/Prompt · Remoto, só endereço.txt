@@ -1,0 +1,79 @@
+Mi serve un MCP REMOTO (solo indirizzo) per la libreria del mio assistente di programmazione.
+
+In questo tipo (remoto) NON gira nessun processo sulla mia macchina:
+l'assistente esterno parla direttamente con un indirizzo HTTP, e il server sta
+sul computer di qualcun altro. È l'unico dei tre tipi in cui i miei dati escono
+dalla macchina.
+
+Consegna una CARTELLA con questa forma:
+
+  <Nome dell'MCP>/
+    mcp.json         (obbligatorio, nella radice)
+    Descrição.md     (mantieni esattamente questo nome di file — di chi è l'indirizzo, cosa riceve, cosa restituisce)
+
+REGOLE DI FORMATO
+
+1. Il mcp.json ha questi campi. I nomi dei campi e il valore di "tipo" sono
+   fissi e restano esattamente come sotto:
+
+     "nome"        uguale al nome della cartella, lettera per lettera
+     "versao"      testo libero
+     "descricao"   una frase, mostrata nella libreria
+     "tipo"        "remoto"
+     "transporte"  "http" o "sse" — e solo questi due
+     "url"         l'indirizzo, con https
+     "headers"     intestazioni inviate a ogni chiamata (facoltativo)
+
+   Esempio:
+
+     {
+       "nome": "Servizio remoto",
+       "versao": "1",
+       "descricao": "Consulta il catalogo dell'azienda. I dati escono da questa macchina.",
+       "tipo": "remoto",
+       "transporte": "http",
+       "url": "https://mcp.esempio.com/v1",
+       "headers": { "Authorization": "Bearer ${MIO_SERVIZIO_TOKEN}" }
+     }
+
+2. Non scrivere mai "command", "args", "type" o "env" nel manifesto. Il formato
+   della registrazione deriva da "tipo". E "transporte" non è "type": il "type"
+   della registrazione lo scrive il programma.
+
+3. Usa https. Un indirizzo http invia l'intestazione di autenticazione in
+   chiaro.
+
+4. Password e token MAI scritti per esteso: il programma RIFIUTA di attivare un
+   manifesto remoto con il valore scritto in un'intestazione di autenticazione
+   (Authorization, X-Api-Key, qualsiasi nome con token, secret, password,
+   api-key…). Scrivi "Bearer ${NOME_VARIABILE}" o "${NOME_VARIABILE}" e di'
+   nella Descrição.md quale variabile d'ambiente devo creare.
+
+5. Non usare ${PASTA}: un server remoto non può usare un percorso della mia
+   macchina. E non scrivere mai un percorso della macchina nel manifesto.
+
+6. Non dichiarare né "campos" né "lista_de_ligadas": un server remoto non riceve
+   argomenti da riga di comando, e la scelta non arriverebbe da nessuna parte.
+   "ferramentas" può entrare, solo perché lo schermo elenchi cosa offre
+   l'indirizzo. Un'opzione del servizio va nella "url" o nelle "headers", fissa
+   nel manifesto.
+
+7. Un servizio che offre entrambe le forme (pacchetto npx e indirizzo ospitato)
+   qui sono due elementi: un "comando" e un "remoto". Non mischiare i campi dei
+   due.
+
+8. La chiave della registrazione è il nome della cartella in minuscolo, con
+   trattini e senza accenti, ed entra nell'indirizzo di ogni strumento
+   (mcp__<chiave>__<strumento>). Rinominare la cartella dopo cambia tutti gli
+   indirizzi.
+
+9. Di' nella Descrição.md di chi è l'indirizzo e cosa esce da questa macchina.
+
+DOVE LO SALVERÒ
+  User data/MCPs/<Nome dell'MCP>/
+
+Dammi il contenuto di ogni file, dicendo il nome di ciascuno. Ciò di cui ho bisogno è alla fine di questo messaggio.
+
+════════ CIÒ DI CUI HO BISOGNO ORA ════════
+Quale servizio — l'indirizzo, di chi è, cosa riceve e cosa restituisce:
+

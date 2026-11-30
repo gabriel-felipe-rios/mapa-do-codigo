@@ -1,0 +1,27 @@
+{
+  "ordem": 1,
+  "nome": "Skills",
+  "icone": "📄",
+  "destino": "User data/Skills/",
+  "tabela": {
+    "colunas": [
+      "Forma",
+      "Cómo queda"
+    ],
+    "linhas": [
+      {
+        "nome": "Un solo archivo",
+        "texto": "la carpeta tiene solo el principal",
+        "prompt": "Prompt · Um arquivo só.txt"
+      },
+      {
+        "nome": "Principal y apoyo",
+        "texto": "el principal es el índice: dice cuándo abrir cada archivo de apoyo que está junto en la carpeta",
+        "prompt": "Prompt · Principal e apoio.txt"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "El principal es el `.md` con el mismo nombre de la carpeta (regla de Configuración › Archivos). Cuando esté listo, ponga la carpeta en `User data/Skills/`.",
+  "apoio": null
+}

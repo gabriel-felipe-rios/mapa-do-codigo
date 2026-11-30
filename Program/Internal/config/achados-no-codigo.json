@@ -1,0 +1,181 @@
+{
+  "achados_regras": [
+    {
+      "id": "endereco",
+      "nome": "Endereços de rede",
+      "ligada": true,
+      "do_programa": true,
+      "como": "padrao",
+      "padrao": "(https?|wss?)://([^/\\s\"'`<>)]+)[^\\s\"'`<>)]*",
+      "diferenciar": false,
+      "onde": [
+        "texto"
+      ],
+      "campos": [
+        [
+          "Protocolo",
+          1
+        ],
+        [
+          "Domínio",
+          2
+        ]
+      ],
+      "mascara": false,
+      "alerta": true,
+      "alerta_texto": "sem https",
+      "alerta_quando": {
+        "tipo": "igual",
+        "campo": 1,
+        "valor": "http"
+      }
+    },
+    {
+      "id": "segredo",
+      "nome": "Segredos no código",
+      "ligada": true,
+      "do_programa": true,
+      "como": "padrao",
+      "padrao": "(sk_live_[0-9A-Za-z]{6,}|ghp_[0-9A-Za-z]{10,}|AIza[0-9A-Za-z_-]{10,})",
+      "diferenciar": false,
+      "onde": [
+        "texto",
+        "comentario"
+      ],
+      "campos": [
+        [
+          "Valor",
+          1
+        ]
+      ],
+      "mascara": true,
+      "alerta": true,
+      "alerta_texto": "risco",
+      "alerta_quando": {
+        "tipo": "sempre",
+        "campo": 1,
+        "valor": ""
+      }
+    },
+    {
+      "id": "ambiente",
+      "nome": "Variáveis de ambiente",
+      "ligada": true,
+      "do_programa": true,
+      "como": "chamada",
+      "padrao": "(?:os\\.environ(?:\\.get)?[\\[(]|os\\.getenv\\(|process\\.env\\.)[\"']?([A-Z_][A-Z0-9_]*)[\"']?(?:\\s*,\\s*([^)]+))?",
+      "diferenciar": true,
+      "onde": [
+        "codigo"
+      ],
+      "campos": [
+        [
+          "Variável",
+          1
+        ],
+        [
+          "Padrão",
+          2
+        ]
+      ],
+      "mascara": false,
+      "alerta": true,
+      "alerta_texto": "obrigatória",
+      "alerta_quando": {
+        "tipo": "vazio",
+        "campo": 2,
+        "valor": ""
+      }
+    },
+    {
+      "id": "comando",
+      "nome": "Comandos externos",
+      "ligada": true,
+      "do_programa": true,
+      "como": "chamada",
+      "padrao": "(subprocess\\.(?:run|Popen|call)|os\\.system|execSync)\\s*\\((.*)",
+      "diferenciar": false,
+      "onde": [
+        "codigo"
+      ],
+      "campos": [
+        [
+          "Comando",
+          2
+        ],
+        [
+          "Como roda",
+          1
+        ]
+      ],
+      "mascara": false,
+      "alerta": true,
+      "alerta_texto": "apaga arquivos",
+      "alerta_quando": {
+        "tipo": "contem",
+        "campo": 2,
+        "valor": "rm "
+      }
+    },
+    {
+      "id": "porta",
+      "nome": "Portas e hosts locais",
+      "ligada": true,
+      "do_programa": true,
+      "como": "padrao",
+      "padrao": "(localhost|127\\.0\\.0\\.1):(\\d{2,5})",
+      "diferenciar": false,
+      "onde": [
+        "texto"
+      ],
+      "campos": [
+        [
+          "Host",
+          1
+        ],
+        [
+          "Porta",
+          2
+        ]
+      ],
+      "mascara": false,
+      "alerta": false,
+      "alerta_texto": "",
+      "alerta_quando": {
+        "tipo": "sempre",
+        "campo": 1,
+        "valor": ""
+      }
+    },
+    {
+      "id": "marcador",
+      "nome": "Marcadores TODO/FIXME",
+      "ligada": false,
+      "do_programa": true,
+      "como": "padrao",
+      "padrao": "\\b(TODO|FIXME)\\b:?\\s*(.*)",
+      "diferenciar": true,
+      "onde": [
+        "comentario"
+      ],
+      "campos": [
+        [
+          "Marcador",
+          1
+        ],
+        [
+          "Texto",
+          2
+        ]
+      ],
+      "mascara": false,
+      "alerta": false,
+      "alerta_texto": "",
+      "alerta_quando": {
+        "tipo": "sempre",
+        "campo": 1,
+        "valor": ""
+      }
+    }
+  ]
+}

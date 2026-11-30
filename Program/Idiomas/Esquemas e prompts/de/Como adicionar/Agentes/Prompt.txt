@@ -1,0 +1,49 @@
+Ich brauche einen AGENTEN (Subagenten) für die Bibliothek meines Code-Assistenten.
+
+Liefere EINE lose .md-Datei in dieser Form:
+
+  <agenten-name>.md
+
+    ---
+    name: <agenten-name>
+    description: <was er tut und WANN er zu verwenden ist>
+    tools: <die Werkzeuge, die er nutzen darf, durch Komma getrennt>
+    model: <inherit, oder das Modell>
+    ---
+
+    <der Prompt des Agenten>
+
+FORMATREGELN
+
+1. Es ist EINE Datei, kein Ordner. In dieser Kategorie ist das Element die .md
+   selbst; ein Unterordner von User data/Agentes/ ist nur eine Schublade zum
+   Ordnen und wird nie zum Element.
+
+2. Es gibt KEINE Descrição.md, und es darf keine geben. Die Beschreibung steht im
+   "description:" der Kopfzeile — dieses Feld liest der externe Assistent, um
+   selbst zu entscheiden, ob er den Subagenten aufruft. Sage, was er tut und
+   WANN er zu verwenden ist (und, wenn es sich lohnt, wann NICHT).
+
+3. Ein leeres "tools:" heißt NICHT "keine": es heißt, dass der Agent alle
+   Werkzeuge erbt. Um ihn zu begrenzen, liste nur die, die er braucht.
+
+4. "name:" ist derselbe Name wie die Datei, ohne .md, kleingeschrieben und mit
+   Bindestrich — wie im Beispiel, das mit dem Programm kommt,
+   User data/Agentes/subagente-1.md.
+
+5. Der Unterordner, in dem ich die Datei ablege (Agentes/Claude/, zum Beispiel),
+   ist Ordnung, kein Ziel: wohin der Agent beim Einschalten in einem Projekt
+   geht, entscheidet der Assistent des Projekts.
+
+6. Der Rumpf nach der Kopfzeile ist der Prompt, den der Agent bekommt: an ihn
+   gerichtet, im Imperativ — die Rolle, wie er arbeitet und wie er das Ergebnis
+   zurückgibt.
+
+WO ICH ES SPEICHERE
+  User data/Agentes/<agenten-name>.md
+
+Gib mir den Inhalt jeder Datei und nenne jeweils ihren Namen. Was ich brauche, steht am Ende dieser Nachricht.
+
+════════ WAS ICH JETZT BRAUCHE ════════
+Was der Agent tun soll — seine Rolle, und wann der Orchestrator ihn aufrufen soll:
+

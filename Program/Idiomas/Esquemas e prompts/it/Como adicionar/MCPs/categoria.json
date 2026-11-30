@@ -1,0 +1,35 @@
+{
+  "ordem": 3,
+  "nome": "MCP",
+  "icone": "🔌",
+  "destino": "User data/MCPs/",
+  "tabela": {
+    "colunas": [
+      "Tipo",
+      "Cosa fa"
+    ],
+    "linhas": [
+      {
+        "nome": "Locale · codice nella cartella",
+        "texto": "il server vive dentro la cartella dell'elemento; il programma costruisce il percorso",
+        "prompt": "Prompt · Local, código na pasta.txt",
+        "contrato": "Contrato/Como criar MCP local (código na pasta).md"
+      },
+      {
+        "nome": "Locale · esegue un comando",
+        "texto": "parte con `npx`, `uvx` o `docker`; il comando deve essere nel PATH",
+        "prompt": "Prompt · Local, roda um comando.txt",
+        "contrato": "Contrato/Como criar MCP local (roda um comando).md"
+      },
+      {
+        "nome": "Remoto · solo indirizzo",
+        "texto": "un indirizzo HTTP; **i tuoi dati escono dalla macchina**",
+        "prompt": "Prompt · Remoto, só endereço.txt",
+        "contrato": "Contrato/Como criar MCP remoto (só endereço).md"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "Ogni prompt chiede all'IA un MCP di quel tipo, già nel formato che il programma legge. Quando è pronto, metti la cartella in `User data/MCPs/`.",
+  "apoio": null
+}

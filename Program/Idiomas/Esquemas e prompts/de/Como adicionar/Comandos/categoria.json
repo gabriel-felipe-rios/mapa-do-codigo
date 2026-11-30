@@ -1,0 +1,13 @@
+{
+  "ordem": 2,
+  "nome": "Befehle",
+  "icone": "⌨️",
+  "destino": "User data/Comandos/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 Befehls-Prompt kopieren",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "Wenn er fertig ist, legen Sie ihn in `User data/Comandos/`.",
+  "apoio": null
+}

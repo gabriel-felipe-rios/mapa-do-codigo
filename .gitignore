@@ -1,0 +1,35 @@
+# --- Git Visual: início (gerado pela aba Pastas) ---
+/*
+!/.gitignore
+!/.gitattributes
+!/Mapa do código.exe
+!/Program/
+/Program/*
+!/Program/Assets/
+!/Program/Code/
+!/Program/Idiomas/
+!/Program/Internal/
+/Program/Internal/*
+!/Program/Internal/config/
+/Program/Internal/config/*
+!/Program/Internal/config/achados-no-codigo.json
+!/Program/Internal/config/arquivos.json
+!/Program/Internal/config/assistentes-externos.json
+!/Program/Internal/config/desempenho-dos-mapas.json
+!/Program/Internal/config/encerrar-e-excluir.json
+!/Program/Internal/config/ferramentas-dos-subagentes.json
+!/Program/Internal/config/icones-de-arquivos-e-pastas.json
+!/Program/Internal/config/idioma.json
+!/Program/Internal/config/modelo-e-contexto.json
+!/Program/Internal/config/notificacoes.json
+!/Program/Internal/config/ordem-das-abas.json
+!/Program/Internal/config/rotinas-da-automacao.json
+!/Program/Internal/config/servidores-mcp-do-programa.json
+!/Program/Internal/config/servidores-mcp.json
+!/Program/Internal/config/settings.json
+!/Program/Internal/config/teclado.json
+!/Program/Internal/config/temas.json
+!/Program/Internal/config/tempos-e-ciclos.json
+!/README.md
+!/instalar.bat
+# --- Git Visual: fim ---

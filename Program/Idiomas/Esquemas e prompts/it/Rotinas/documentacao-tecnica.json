@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "properties": {
+    "sintese": {
+      "type": "string",
+      "description": "Cos'è il file e perché, da 2 a 3 frasi, senza markdown. Scrivilo in italiano, qualunque sia la lingua delle prove."
+    },
+    "atribuicoes": {
+      "type": "array",
+      "description": "Le responsabilità del file, una per elemento, in frase breve.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "autenticacao",
+        "banco-de-dados",
+        "interface",
+        "configuracao",
+        "utilitarios",
+        "rotas",
+        "pagamento",
+        "armazenamento",
+        "comunicacao",
+        "outro"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "servico",
+        "controlador",
+        "utilitario",
+        "configuracao",
+        "modelo",
+        "interface",
+        "rota",
+        "inicializador",
+        "outro"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "Da tre a cinque parole chiave.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "termos": {
+      "type": "array",
+      "description": "I nomi che il progetto dà alle sue cose (schermate, processi, concetti), mai identificatori del codice né parole comuni della lingua; vuoto è normale.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "frases": {
+      "type": "array",
+      "description": "Una voce per OGNI numero dell'elenco dei simboli, senza saltarne nessuno e senza inventare numeri che non sono nell'elenco.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "Il numero del simbolo, esattamente come nell'elenco."
+          },
+          "nome": {
+            "type": "string",
+            "description": "Il nome del simbolo, esattamente come nell'elenco, accanto al numero. Scrivilo in italiano, qualunque sia la lingua delle prove."
+          },
+          "frase": {
+            "type": "string",
+            "description": "Descrizione del simbolo, al massimo 12 parole. Non ripete il nome del simbolo. Scrivilo in italiano, qualunque sia la lingua delle prove."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sintese",
+    "atribuicoes",
+    "categoria",
+    "tipo",
+    "tags",
+    "termos",
+    "frases"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+{
+  "ordem": 1,
+  "nome": "스킬",
+  "icone": "📄",
+  "destino": "User data/Skills/",
+  "tabela": {
+    "colunas": [
+      "형태",
+      "모양"
+    ],
+    "linhas": [
+      {
+        "nome": "파일 하나만",
+        "texto": "폴더에 메인만 있습니다",
+        "prompt": "Prompt · Um arquivo só.txt"
+      },
+      {
+        "nome": "메인과 보조",
+        "texto": "메인은 색인입니다: 폴더에 함께 있는 각 보조 파일을 언제 열지 알려 줍니다",
+        "prompt": "Prompt · Principal e apoio.txt"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "메인은 폴더와 같은 이름의 `.md`입니다 (설정 › 파일의 규칙). 준비되면 폴더를 `User data/Skills/`에 넣으세요.",
+  "apoio": null
+}

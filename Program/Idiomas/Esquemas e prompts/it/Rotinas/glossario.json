@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "definicao": {
+      "type": "string",
+      "description": "Una frase, al massimo 25 parole, che dica cosa significa il termine in QUESTO progetto. Senza virgolette, senza titolo, senza ripetere il termine da solo. Scrivilo in italiano, qualunque sia la lingua delle prove."
+    },
+    "topico": {
+      "type": "string",
+      "enum": [
+        "Tela",
+        "Processo",
+        "Peça do código",
+        "Dado",
+        "Estado",
+        "Configuração",
+        "Integração",
+        "Conceito"
+      ],
+      "description": "L'argomento del termine, dall'elenco fisso."
+    }
+  },
+  "required": [
+    "definicao",
+    "topico"
+  ],
+  "additionalProperties": false
+}

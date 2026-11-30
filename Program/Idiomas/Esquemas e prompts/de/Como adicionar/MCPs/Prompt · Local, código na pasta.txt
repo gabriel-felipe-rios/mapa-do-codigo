@@ -1,0 +1,90 @@
+Ich brauche einen LOKALEN MCP, MIT DEM CODE IM ORDNER, für die Bibliothek meines Code-Assistenten.
+
+Bei diesem Typ (lokal) liegt der Code des Servers IM Ordner des Elements. Den
+MCP in einem Projekt einzuschalten kopiert den ganzen Ordner hinein und
+registriert den Server; Ausschalten entfernt die Registrierung und löscht die
+Kopie.
+
+Liefere einen ORDNER in dieser Form:
+
+  <Name des MCP>/
+    mcp.json         (Pflicht, im Stammverzeichnis — sie macht den Ordner zum MCP)
+    Descrição.md     (behalte genau diesen Dateinamen — was die Bibliothek zeigt: was er tut und was er NICHT tut)
+    servidor.py      (und was der Server sonst braucht)
+
+FORMATREGELN
+
+1. Die mcp.json hat diese Felder. Die Feldnamen und der Wert von "tipo" sind
+   fest und bleiben genau wie unten:
+
+     "nome"               gleich dem Ordnernamen, Buchstabe für Buchstabe
+     "versao"             freier Text
+     "descricao"          ein Satz, in der Bibliothek angezeigt
+     "tipo"               "local"
+     "comando"            die ausführbare Datei, die den Server startet (python, node…)
+     "args"               die Befehlszeile — mindestens ein Eintrag mit ${PASTA}
+     "env"                Umgebungsvariablen des Prozesses (optional)
+     "pasta_do_programa"  "" — füllt das Programm aus, in der Kopie
+
+   Minimales Beispiel:
+
+     {
+       "nome": "Mein MCP",
+       "versao": "1",
+       "descricao": "Ein Satz, der sagt, was er beantwortet.",
+       "tipo": "local",
+       "comando": "python",
+       "args": ["${PASTA}/servidor.py"],
+       "env": {},
+       "pasta_do_programa": ""
+     }
+
+2. Schreibe nie "command", "url" oder "type" ins Manifest: das Format der
+   Registrierung wird aus "tipo" abgeleitet, und das Programm baut es.
+
+3. ${PASTA} wird zum absoluten Pfad der KOPIE im Projekt. Schreibe nie einen
+   Rechnerpfad ins Manifest: das Ziel der Kopie ist einstellbar, und die Vorlage
+   muss in jedem Programmordner funktionieren.
+
+4. Passwort und Token gehören NIE ins Manifest. Schreibe ${VARIABLENNAME} und
+   sage in der Descrição.md, welche Umgebungsvariable ich anlegen muss — das
+   Programm löst sie beim Einschalten über die gleichnamige Variable auf und
+   verweigert, wenn sie fehlt.
+
+5. Der Block "configuracao" ist optional — ohne ihn ist der MCP vollständig.
+   Deklariert er "ferramentas", LISTET der Bildschirm sie nur. Deklariere
+   "lista_de_ligadas" (das --enabled) nur, wenn DEIN Server dieses Argument
+   lesen kann: es ist eine Erfindung dieses Programms, nicht des Protokolls,
+   und ein Server, der es nicht versteht, stirbt beim Empfang.
+
+6. Der Server ist MCP stdio: er liest JSON-RPC aus stdin, eine Nachricht pro
+   Zeile, und antwortet über stdout. Er behandelt initialize (mit
+   "protocolVersion": "2024-11-05"), notifications/initialized, ping, tools/list
+   und tools/call.
+
+7. Der Server stellt stdout und stdin gleich zu Beginn auf utf-8 um
+   (strom.reconfigure(encoding='utf-8', errors='replace')). Ohne das beendet
+   unter Windows tools/list den Prozess ohne jede Meldung.
+
+8. Ein Werkzeugfehler kommt als TEXT in der Antwort zurück; keine Ausnahme
+   entkommt der Hauptschleife.
+
+9. Die Beschreibung jedes Werkzeugs beginnt damit, WORÜBER es antwortet — das
+   liest das Modell, um zu entscheiden, ob es aufruft.
+
+10. Der Schlüssel der Registrierung ist der Ordnername kleingeschrieben, mit
+    Bindestrich und ohne Akzente, und er geht in die Adresse jedes Werkzeugs ein
+    (mcp__<schlüssel>__<werkzeug>). Wähle den Namen vorher: den Ordner später
+    umzubenennen ändert alle Adressen.
+
+11. __pycache__, .git, node_modules und .venv gehen in der Kopie nicht mit —
+    verlass dich auf der anderen Seite nicht darauf.
+
+WO ICH ES SPEICHERE
+  User data/MCPs/<Name des MCP>/
+
+Gib mir den Inhalt jeder Datei und nenne jeweils ihren Namen. Was ich brauche, steht am Ende dieser Nachricht.
+
+════════ WAS ICH JETZT BRAUCHE ════════
+Was der Server tun soll — die Werkzeuge, die er anbietet, und was jedes beantwortet:
+

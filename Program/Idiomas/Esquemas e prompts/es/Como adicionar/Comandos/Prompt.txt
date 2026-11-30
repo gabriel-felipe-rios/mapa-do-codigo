@@ -1,0 +1,40 @@
+Necesito un COMANDO (slash-command) para la biblioteca de mi asistente de código.
+
+Entregue una CARPETA con esta forma:
+
+  <Nombre del comando>/
+    Descrição.md        (obligatorio — mantenga exactamente este nombre de archivo)
+    <nombre-del-comando>.md
+
+REGLAS DEL FORMATO
+
+1. El Descrição.md es lo que lee el programa para montar la tarjeta en la pantalla:
+
+     # <Nombre del elemento>
+
+     <una frase que diga qué hace>
+
+   La PRIMERA línea que no empieza con # es la descripción que aparece en la
+   pantalla, y se corta en 200 caracteres. Escriba una sola frase, directa, sin
+   introducción del tipo "Este documento describe".
+
+2. El nombre de la carpeta es el nombre que aparece en la pantalla. Puede tener
+   mayúsculas, tildes y espacios — es un nombre de visualización, no un
+   identificador.
+
+3. El .md del comando se copia a .claude/commands/ del proyecto al activarlo, y
+   el NOMBRE DEL ARCHIVO se convierte en el nombre del comando escrito. Por eso
+   debe estar en minúsculas, sin tildes y sin espacios, con guion separando
+   palabras — por ejemplo revisar-pruebas.md se convierte en /revisar-pruebas.
+
+4. El cuerpo del .md es la instrucción que recibe el asistente al ejecutar el
+   comando. Escríbala en imperativo, dirigida a él, no al lector humano.
+
+DÓNDE LO VOY A GUARDAR
+  User data/Comandos/<Nombre del comando>/
+
+Entrégueme el contenido de cada archivo, diciendo el nombre de cada uno. Lo que necesito está al final de este mensaje.
+
+════════ LO QUE NECESITO AHORA ════════
+Qué debe hacer el comando:
+

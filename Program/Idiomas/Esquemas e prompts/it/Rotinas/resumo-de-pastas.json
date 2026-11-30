@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "papel_da_pasta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Una o due frasi sullo scopo di questa cartella. Non cita il percorso della cartella. Scrivilo in italiano, qualunque sia la lingua delle prove."
+    },
+    "arquivos": {
+      "type": "array",
+      "description": "Un elemento per file direttamente dentro questa cartella.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "responsabilidade": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "responsabilidade"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "simbolos": {
+      "type": "array",
+      "description": "I simboli più importanti della cartella. Elenco vuoto se le schede non ne sostengono nessuno.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "origem": {
+            "type": "string",
+            "description": "file.ext:riga — la riga è nella scheda del file. Scrivilo in italiano, qualunque sia la lingua delle prove."
+          },
+          "descricao": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "origem",
+          "descricao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "conexoes_internas": {
+      "type": "array",
+      "description": "Dipendenze tra file di QUESTA cartella. Una frase per elemento.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conexoes_externas": {
+      "type": "array",
+      "description": "Cartelle/moduli esterni da cui importano i file di questa cartella. Una frase per elemento.",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "papel_da_pasta",
+    "arquivos",
+    "simbolos",
+    "conexoes_internas",
+    "conexoes_externas"
+  ],
+  "additionalProperties": false
+}

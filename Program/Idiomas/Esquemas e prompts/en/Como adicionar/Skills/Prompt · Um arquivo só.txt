@@ -1,0 +1,37 @@
+I need a SKILL for my coding assistant's library.
+
+This skill has A SINGLE FILE: everything it teaches fits in the main file.
+
+Deliver a FOLDER with this shape:
+
+  <Skill name>/
+    <skill-name>.md      (the MAIN file: same name as the folder, lowercase,
+                          without accents, hyphen in place of spaces — it is the
+                          one that becomes SKILL.md in the copy)
+
+FORMAT RULES
+
+1. The main file has a YAML header with "name:" (the same slug as the folder
+   name) and "description:" (what the skill does and WHEN to use it — it is by
+   this field that the assistant decides on its own whether to trigger it).
+
+2. The folder name is the name that appears on screen. It can have capitals,
+   accents and spaces — it is a display name, not an identifier.
+
+3. The folder has only the main file. If the subject calls for support files,
+   tell me: that is a main-and-support skill, and the format is different.
+
+4. When the skill is turned on in a project, the whole folder is copied to the
+   assistant's skills folder (in Claude Code, .claude/skills/<slug>/): the main
+   file becomes SKILL.md.
+
+5. Do not write anything outside the folder.
+
+WHERE I WILL SAVE IT
+  User data/Skills/<Skill name>/
+
+Give me the content of each file, saying the name of each one. What I need is at the end of this message.
+
+════════ WHAT I NEED NOW ════════
+Skill subject — what it should do:
+

@@ -1,0 +1,13 @@
+{
+  "ordem": 2,
+  "nome": "Commands",
+  "icone": "⌨️",
+  "destino": "User data/Comandos/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 Copy command prompt",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "When it is ready, put it in `User data/Comandos/`.",
+  "apoio": null
+}

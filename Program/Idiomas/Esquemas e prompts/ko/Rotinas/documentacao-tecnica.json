@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "properties": {
+    "sintese": {
+      "type": "string",
+      "description": "파일이 무엇이며 왜 있는지, 2~3문장, markdown 없이. 근거의 언어와 관계없이 한국어로 작성하세요."
+    },
+    "atribuicoes": {
+      "type": "array",
+      "description": "파일의 책임, 항목마다 하나씩, 짧은 문장으로.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "autenticacao",
+        "banco-de-dados",
+        "interface",
+        "configuracao",
+        "utilitarios",
+        "rotas",
+        "pagamento",
+        "armazenamento",
+        "comunicacao",
+        "outro"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "servico",
+        "controlador",
+        "utilitario",
+        "configuracao",
+        "modelo",
+        "interface",
+        "rota",
+        "inicializador",
+        "outro"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "키워드 세 개에서 다섯 개.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "termos": {
+      "type": "array",
+      "description": "프로젝트가 자기 것(화면, 과정, 개념)에 붙인 이름. 코드 식별자나 그 언어의 일반 단어는 절대 아님; 비어 있어도 정상입니다.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "frases": {
+      "type": "array",
+      "description": "심볼 목록의 「각」 번호마다 항목 하나. 하나도 빠뜨리지 않고, 목록에 없는 번호를 지어내지 않음.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "심볼의 번호, 목록에 온 그대로."
+          },
+          "nome": {
+            "type": "string",
+            "description": "심볼의 이름, 목록에서 번호 옆에 온 그대로. 근거의 언어와 관계없이 한국어로 작성하세요."
+          },
+          "frase": {
+            "type": "string",
+            "description": "심볼의 설명, 최대 12단어. 심볼의 이름을 반복하지 않음. 근거의 언어와 관계없이 한국어로 작성하세요."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sintese",
+    "atribuicoes",
+    "categoria",
+    "tipo",
+    "tags",
+    "termos",
+    "frases"
+  ],
+  "additionalProperties": false
+}

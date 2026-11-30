@@ -1,0 +1,81 @@
+I need a LOCAL MCP THAT RUNS A COMMAND for my coding assistant's library.
+
+In this type (command), the item's folder has NO server at all: only the
+manifest and the description. The server is a package from the internet,
+downloaded and run on the spot by npx, uvx, bunx or docker. Turning it on copies
+the folder and registers the server; turning it off removes the registration and
+deletes the copy.
+
+Deliver a FOLDER with this shape:
+
+  <MCP name>/
+    mcp.json         (required, at the root)
+    Descrição.md     (keep this exact file name — who the package belongs to, what it does and what it accesses)
+
+FORMAT RULES
+
+1. Bringing an MCP from the internet here is TRANSLATING, not copying. mcp.json
+   has these fields. The field names and the "tipo" value are fixed and stay
+   exactly as below:
+
+     "nome"               equal to the folder name, letter by letter
+     "versao"             use the package version you pinned
+     "descricao"          one sentence, shown in the library
+     "tipo"               "comando"
+     "comando"            the executable: npx, uvx, bunx, docker, node…
+     "args"               the arguments, in order (optional)
+     "env"                environment variables of the process (optional)
+     "pasta_do_programa"  "" — the program fills it in, in the copy
+
+   Example:
+
+     {
+       "nome": "Filesystem",
+       "versao": "1",
+       "descricao": "Reads and writes files in a folder you choose.",
+       "tipo": "comando",
+       "comando": "npx",
+       "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.8.21", "${PASTA}"],
+       "env": {},
+       "pasta_do_programa": ""
+     }
+
+2. Never write "command", "url" or "type" in the manifest — they are the names
+   of the destination format, and the program writes them, from "tipo".
+
+3. PIN THE VERSION of the package in the args. Without it, "npx -y" downloads
+   the newest one every session, and the MCP changes behavior by itself.
+
+4. The "comando" must be on this machine's PATH — when turning it on, the
+   program checks and says what to install. Do not write the executable's full
+   path: that ties the manifest to a single machine.
+
+5. ${PASTA} becomes the absolute path of the copy inside the project. Here it
+   serves to tell the server which folder it can work in. Never write a machine
+   path in its place.
+
+6. Passwords and tokens NEVER go in the manifest, even if the package's
+   documentation shows the key written out. Write ${VARIABLE_NAME} and say, in
+   Descrição.md, which environment variable I need to create.
+
+7. Do NOT declare "lista_de_ligadas" (the --enabled): it is an invention of this
+   program, and a third-party server that receives it dies on the unknown
+   argument. Only if the package has its own argument for that, put its name in
+   "nome". Declaring only "ferramentas" is right: the screen lists them, without
+   checkboxes.
+
+8. The registry key is the folder name in lowercase, with hyphens and without
+   accents, and it goes into the address of each tool
+   (mcp__<key>__<tool>). Renaming the folder later changes all the addresses.
+
+9. In Descrição.md, say who the package belongs to and what it reads: it is
+   third-party code running with my privileges, without a sandbox.
+
+WHERE I WILL SAVE IT
+  User data/MCPs/<MCP name>/
+
+Give me the content of each file, saying the name of each one. What I need is at the end of this message.
+
+════════ WHAT I NEED NOW ════════
+Which server — the package (npx, uvx, docker…), who it belongs to and what it does; if there is one, paste the configuration snippet from its documentation:
+

@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "properties": {
+    "sintese": {
+      "type": "string",
+      "description": "Was die Datei ist und warum, 2 bis 3 Sätze, ohne Markdown. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+    },
+    "atribuicoes": {
+      "type": "array",
+      "description": "Die Zuständigkeiten der Datei, eine pro Eintrag, in einem kurzen Satz.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "autenticacao",
+        "banco-de-dados",
+        "interface",
+        "configuracao",
+        "utilitarios",
+        "rotas",
+        "pagamento",
+        "armazenamento",
+        "comunicacao",
+        "outro"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "servico",
+        "controlador",
+        "utilitario",
+        "configuracao",
+        "modelo",
+        "interface",
+        "rota",
+        "inicializador",
+        "outro"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "Drei bis fünf Schlagwörter.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "termos": {
+      "type": "array",
+      "description": "Die Namen, die das Projekt seinen Dingen gibt (Bildschirme, Prozesse, Konzepte), nie Bezeichner aus dem Code oder gewöhnliche Wörter der Sprache; leer ist normal.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "frases": {
+      "type": "array",
+      "description": "Ein Eintrag für JEDE Nummer der Symbolliste, ohne eine zu überspringen und ohne eine Nummer zu erfinden, die nicht in der Liste steht.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "Die Nummer des Symbols, genau wie in der Liste."
+          },
+          "nome": {
+            "type": "string",
+            "description": "Der Name des Symbols, genau wie in der Liste, neben der Nummer. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+          },
+          "frase": {
+            "type": "string",
+            "description": "Beschreibung des Symbols, höchstens 12 Wörter. Wiederholt den Namen des Symbols nicht. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sintese",
+    "atribuicoes",
+    "categoria",
+    "tipo",
+    "tags",
+    "termos",
+    "frases"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,40 @@
+Mi serve un COMANDO (slash-command) per la libreria del mio assistente di programmazione.
+
+Consegna una CARTELLA con questa forma:
+
+  <Nome del comando>/
+    Descrição.md        (obbligatorio — mantieni esattamente questo nome di file)
+    <nome-comando>.md
+
+REGOLE DI FORMATO
+
+1. Descrição.md è ciò che il programma legge per costruire la scheda sullo
+   schermo:
+
+     # <Nome dell'elemento>
+
+     <una frase che dice cosa fa>
+
+   La PRIMA riga che non inizia con # è la descrizione che appare sullo schermo,
+   ed è tagliata a 200 caratteri. Scrivi una sola frase diretta, senza
+   introduzioni come "Questo documento descrive".
+
+2. Il nome della cartella è il nome che appare sullo schermo. Può avere
+   maiuscole, accenti e spazi — è un nome da mostrare, non un identificatore.
+
+3. Il .md del comando viene copiato in .claude/commands/ del progetto quando
+   viene attivato, e il NOME DEL FILE diventa il nome del comando digitato.
+   Quindi deve essere minuscolo, senza accenti e senza spazi, con trattini a
+   separare le parole — per esempio rivedere-test.md diventa /rivedere-test.
+
+4. Il corpo del .md è l'istruzione che l'assistente riceve quando esegue il
+   comando. Scrivila all'imperativo, rivolta a lui, non al lettore umano.
+
+DOVE LO SALVERÒ
+  User data/Comandos/<Nome del comando>/
+
+Dammi il contenuto di ogni file, dicendo il nome di ciascuno. Ciò di cui ho bisogno è alla fine di questo messaggio.
+
+════════ CIÒ DI CUI HO BISOGNO ORA ════════
+Cosa deve fare il comando:
+

@@ -1,0 +1,119 @@
+{
+  "project_screen_tabs": [
+    "ptab-projetos",
+    "ptab-arquivos",
+    "ptab-configs",
+    "ptab-explicacoes",
+    "ptab-mcp"
+  ],
+  "garq_subtabs": [
+    "garq-skills",
+    "garq-comandos",
+    "garq-mcps",
+    "garq-instrucoes-base",
+    "garq-agentes",
+    "garq-hooks"
+  ],
+  "config_categorias": [
+    "ordem",
+    "extensoes",
+    "modelo",
+    "rotinas",
+    "tempos",
+    "mcp",
+    "mcps",
+    "render",
+    "idioma",
+    "icones",
+    "tema",
+    "achados",
+    "acesso-rapido",
+    "teclado",
+    "confirmacoes",
+    "preparar",
+    "arquivos",
+    "biblioteca",
+    "notificacoes"
+  ],
+  "main_tabs": [
+    "tab-projeto",
+    "tab-arquivos",
+    "tab-agentes",
+    "tab-documentacao",
+    "tab-analise",
+    "tab-mapas"
+  ],
+  "projeto_subtabs": [
+    "subtab-trabalho",
+    "subtab-preparar",
+    "subtab-remover",
+    "subtab-contexto"
+  ],
+  "arquivos_subtabs": [
+    "arq-skills",
+    "arq-comandos",
+    "arq-mcps",
+    "arq-instrucoes-base",
+    "arq-agentes",
+    "arq-hooks"
+  ],
+  "agentes_subtabs": [
+    "asubtab-acionamentos",
+    "asubtab-visualizar",
+    "asubtab-pendencias",
+    "asubtab-painel",
+    "asubtab-historico",
+    "asubtab-lmlog"
+  ],
+  "documentacao_subtabs": [
+    "indice-navegacao",
+    "pipeline",
+    "glossario",
+    "documentacao-tecnica",
+    "resumo-pastas",
+    "comentarios",
+    "bibliotecas"
+  ],
+  "analise_subtabs": [
+    "analise-codigo",
+    "analise-relacoes",
+    "analise-estrutura",
+    "analise-lsp",
+    "analise-achados"
+  ],
+  "mapas_subtabs": [
+    "mapa-pipeline",
+    "mapa-estrutura",
+    "mapa-matriz-io",
+    "mapa-matriz",
+    "mapa-hotspots",
+    "mapa-dispersao",
+    "mapa-proporcao",
+    "mapa-treemap",
+    "mapa-sunburst",
+    "mapa-fluxos",
+    "mapa-estado",
+    "mapa-sem-uso",
+    "mapa-hierarquia-classes"
+  ],
+  "preparar_subtabs": [
+    "prep-assistente-externo",
+    "prep-inicio-rapido"
+  ],
+  "pipeline_subtabs": [
+    "vp-sub-niveis",
+    "vp-sub-leituras"
+  ],
+  "explicacoes_subtabs": [
+    "explicacoes-como-funciona",
+    "explicacoes-automacao",
+    "explicacoes-linguagens",
+    "explicacoes-nao-codigo",
+    "explicacoes-ciclo-automacao",
+    "explicacoes-arquivo-grande",
+    "explicacoes-protecao-arquivo-grande",
+    "explicacoes-ia-local",
+    "explicacoes-mcp",
+    "explicacoes-como-adicionar"
+  ]
+}

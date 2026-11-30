@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mapa do código</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../../External/libraries/prism.css" />
+  <!-- O TEMA. Fica num <link> próprio, e não num @import de style.css, porque
+       @import é resolvido uma vez e não troca em execução — e trocar em
+       execução é exatamente o que este arquivo precisa fazer. `config-tema.js`
+       reescreve o href deste elemento (id `tema-css`) quando o usuário escolhe
+       outro tema em Configurações › Temas, e o navegador repinta sozinho.
+
+       Vem DEPOIS de style.css de propósito: os dois declaram `:root`, mesma
+       especificidade, e o último vence. Hoje os conjuntos de token são
+       disjuntos, mas a ordem é o que garante que continuem podendo não ser.
+
+       O href aqui é o padrão (Ardósia). Se houver tema gravado no
+       settings.json, `config-tema.js` troca antes da primeira pintura. -->
+  <link rel="stylesheet" href="estilos/tema/tema-ardosia.css" id="tema-css" />
+  <script src="../../External/libraries/marked.min.js"></script>
+  <script src="../../External/libraries/d3.min.js"></script>
+  <script src="../../External/libraries/prism.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════════════════════════════ Header compartilhado (as duas telas) ══
+       Fora das duas `.screen`: fica de pé na troca entre a grade de Projetos e
+       um projeto aberto, porque é aqui que mora a tira de abas de projetos
+       abertos simultaneamente (`modulos/projetos-abertos.js`) — ela precisa
+       continuar visível nas duas telas, senão não daria pra "ver que o Teste
+       continua aberto" enquanto se olha a grade de Projetos. -->
+  <header class="topbar">
+    <button class="btn-back" id="btn-back" data-t="index.projetos">&#8592; Projetos</button>
+    <!-- ⚠️ NÃO devolver um <span class="topbar-title"> aqui. O nome do programa
+         já está na BARRA DE TÍTULO da janela (o `title=` do webview, que sai do
+         <title> lá em cima) — escrevê-lo de novo a dois centímetros dali era a
+         mesma palavra duas vezes na mesma linha de olhar. O que este canto tem
+         para dizer é ONDE VOCÊ ESTÁ, e disso já cuidam o "← Projetos" e a tira
+         de abas de projetos abertos. A regra `.topbar-title` saiu junto de
+         `estilos/tema/base.css`. -->
+    <!-- Uma aba por projeto aberto — nome, bolinha de "rodando" (mesma classe
+         de `.tab-btn.processando`) e × de fechar. Renderizada por
+         `renderOpenProjectTabs()`, que reage a mudanças em `openProjects`. -->
+    <div class="open-projects-bar" id="open-projects-bar"></div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════ Tela: Projetos -->
+  <main id="projects-screen" class="screen active">
+    <div class="main-tabs-bar" data-taborder-group="project_screen_tabs" data-taborder-label="Tela principal — abas" data-t-data-taborder-label="tab.order.tela_principal_abas" data-taborder-dica="As cinco abas desta tela inicial." data-t-data-taborder-dica="tab.order.tela_principal_dica">
+      <button class="main-tab-btn active" data-ptab="ptab-projetos" data-t="comum.projetos">Projetos</button>
+      <button class="main-tab-btn" data-ptab="ptab-arquivos" data-t="comum.arquivos">Arquivos</button>
+      <button class="main-tab-btn" data-ptab="ptab-configs" data-t="comum.configuracoes">Configurações</button>
+      <button class="main-tab-btn" data-ptab="ptab-mcp">MCP</button>
+      <button class="main-tab-btn" data-ptab="ptab-explicacoes" data-t="explicacoes.explicacoes">Explicações</button>
+    </div>
+
+    <!-- Aba: Projetos -->
+    <div class="projects-tab-content active" id="ptab-projetos">
+      <div class="screen-body">
+        <div class="screen-header">
+          <h2 data-t="index.meus_projetos">Meus Projetos</h2>
+          <div class="screen-header-actions">
+            <!-- Busca: 4 checkboxes desmarcadas por padrão — ver
+                 `projetos-busca.js`. Marcar nenhuma cai no padrão de buscar só
+                 por nome. -->
+            <div class="busca-projetos-bloco">
+              <input type="text" id="pb-texto" class="busca-projetos" placeholder="Buscar projeto..." data-t-placeholder="index.buscar_projeto" autocomplete="off" />
+              <div class="busca-filtros">
+                <label class="busca-filtro"><input type="checkbox" id="pb-nome" /> <span data-t="comum.nome">Nome</span></label>
+                <label class="busca-filtro"><input type="checkbox" id="pb-descricao" /> <span data-t="projetos.kanban.descricao">Descrição</span></label>
+                <label class="busca-filtro"><input type="checkbox" id="pb-tags" /> <span data-t="config.rotinas.tags">Tags</span></label>
+                <label class="busca-filtro"><input type="checkbox" id="pb-grupo" /> <span data-t="index.grupo_subgrupo">Grupo/Subgrupo</span></label>
+              </div>
+            </div>
+            <button class="btn btn-special" id="btn-manage-projects" data-t="index.gerenciar_projetos">Gerenciar projetos</button>
+            <button class="btn btn-positive" id="btn-new-project" data-t="index.novo_projeto">+ Novo projeto</button>
+          </div>
+        </div>
+        <!-- A grade inteira é zona de solta: a pasta arrastada vira a pasta RAIZ
+             de um projeto novo, e só isso. UMA por vez, de propósito (ver
+             `setupDropZone` em projetos.js) — soltar duas criaria projeto sem
+             querer. O quadro em colunas (grupos/subgrupos) é desenhado por
+             `projetos-kanban.js::renderKanban` dentro deste mesmo elemento —
+             só a classe mudou, de `.project-grid` (grade) para `.kanban-board`
+             (colunas). -->
+        <div class="drop-section" id="projects-drop">
+          <div id="project-grid" class="kanban-board"></div>
+          <div id="empty-state" class="empty-state hidden">
+            <p data-t="index.nenhum_projeto_encontrado">Nenhum projeto encontrado.</p>
+            <p data-t="index.crie_um_novo_ou_adicione">Crie um novo ou adicione uma pasta manualmente em <code>Files/projects/</code>.</p>
+          </div>
+          <div class="drop-hint" data-t="index.arraste_uma_pasta_aqui_para">Arraste uma pasta aqui para importar como projeto — uma por vez</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aba: Arquivos (global) — markup injetado por modulos/arquivos-template.js -->
+    <div class="projects-tab-content hidden" id="ptab-arquivos"></div>
+
+    <!-- Aba: Configurações -->
+    <!-- Casca (trilho de categorias + painel + barra de ações) e categorias são
+         injetadas por modulos/config-template.js e pelos demais
+         *-template.js de configuração — ver modulos/config-categorias.js -->
+    <div class="projects-tab-content hidden" id="ptab-configs"></div>
+    <!-- Aba: MCP (tela principal) — markup injetado por modulos/mcp-template.js -->
+    <div class="projects-tab-content hidden" id="ptab-mcp"></div>
+    <!-- Aba: Explicações — as explicações do programa num lugar só (Como
+         funciona · Automação · Linguagens · Como adicionar). Markup em
+         `modulos/explicacoes-template.js`. -->
+    <div class="projects-tab-content hidden" id="ptab-explicacoes"></div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════ Tela: Projeto -->
+  <main id="project-screen" class="screen">
+    <div class="project-body">
+
+      <!-- Abas principais -->
+      <div class="tabs-bar" data-taborder-group="main_tabs" data-taborder-label="Dentro do projeto — abas" data-t-data-taborder-label="tab.order.dentro_do_projeto_abas" data-taborder-dica="Abas mostradas depois de abrir um projeto. As que têm ▾ abrem a lista de sub-abas." data-t-data-taborder-dica="tab.order.dentro_do_projeto_dica">
+        <button class="tab-btn active" data-tab="tab-projeto" data-t="comum.projeto">Projeto</button>
+        <button class="tab-btn"        data-tab="tab-documentacao" data-t="acesso.rapido.comandos.documentacao">Documentação</button>
+        <button class="tab-btn"        data-tab="tab-arquivos" data-t="comum.arquivos">Arquivos</button>
+        <!-- id continua `tab-agentes`: só o rótulo virou "Automação". Renomear
+             o id arrastaria 30+ referências (asubtab-*, agentes_subtabs, CSS,
+             rotinas.js) sem ganho — mesmo precedente de tab-git/"Backups". -->
+        <button class="tab-btn"        data-tab="tab-agentes" data-t="comum.automacao">Automação</button>
+        <button class="tab-btn"        data-tab="tab-analise" data-t="config.extensoes.analise">Análise</button>
+        <button class="tab-btn"        data-tab="tab-mapas" data-t="config.extensoes.mapas">Mapas</button>
+      </div>
+
+      <!-- Conteúdo de cada aba é injetado por um `*-template.js` em
+           Program/Code/frontend/modulos/ (ver lista de scripts no fim deste
+           arquivo) — o HTML estático foi extraído daqui para manter este
+           shell abaixo do limite de linhas da arquitetura modular. -->
+      <div class="tab-content active" id="tab-projeto"></div>
+      <div class="tab-content hidden" id="tab-documentacao"></div>
+      <div class="tab-content hidden" id="tab-arquivos"></div>
+
+      <!-- ────────────────────────── Aba: Automação (id: tab-agentes) -->
+      <!-- Só o maquinário: roda sozinho, por acionamento ou rotina, e produz
+           documentação. Você não conversa com nada daqui. -->
+      <div class="tab-content hidden" id="tab-agentes">
+
+        <div class="agentes-subtabs-bar" data-taborder-group="agentes_subtabs" data-taborder-label="Sub-abas de Automação" data-t-data-taborder-label="tab.order.sub_abas_de_automacao" data-taborder-parent="tab-agentes">
+          <button class="agentes-subtab-btn active" data-asubtab="asubtab-acionamentos" data-t="index.acionamentos">Acionamentos</button>
+          <button class="agentes-subtab-btn" data-asubtab="asubtab-visualizar" data-t="comum.visualizar">Visualizar</button>
+          <button class="agentes-subtab-btn" data-asubtab="asubtab-pendencias" data-t="index.pendencias">Pendências</button>
+          <button class="agentes-subtab-btn" data-asubtab="asubtab-painel" data-t="index.painel">Painel</button>
+          <button class="agentes-subtab-btn" data-asubtab="asubtab-historico" data-t="historico.historico">Histórico</button>
+          <button class="agentes-subtab-btn" data-asubtab="asubtab-lmlog" data-t="lm.log.log_do_lm_studio">Log do LM Studio</button>
+        </div>
+
+        <!-- Conteúdo de cada sub-aba injetado pelos `*-template.js` de
+             modulos/agentes/**/ — ver lista de scripts no fim deste arquivo. -->
+        <div id="asubtab-acionamentos" class="agentes-subtab-content active"></div>
+        <!-- Sem botão na barra (D144): os cartões das rotinas continuam montados
+             aqui, escondidos, porque o resto do código os procura pelo id. -->
+        <div id="asubtab-rotinas" class="agentes-subtab-content hidden"></div>
+        <div id="asubtab-visualizar" class="agentes-subtab-content hidden"></div>
+        <div id="asubtab-pendencias" class="agentes-subtab-content hidden"></div>
+        <div id="asubtab-painel" class="agentes-subtab-content hidden"></div>
+        <div id="asubtab-historico" class="agentes-subtab-content hidden"></div>
+        <div id="asubtab-lmlog" class="agentes-subtab-content hidden"></div>
+
+      </div><!-- /tab-agentes -->
+
+      <div class="tab-content hidden" id="tab-analise"></div>
+      <div class="tab-content hidden" id="tab-mapas"></div>
+
+
+
+    </div>
+  </main>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ Modais -->
+
+<!-- Novo Projeto -->
+<div id="modal-new-project" class="modal-overlay hidden">
+  <div class="modal modal-projeto">
+    <h3 data-t="index.novo_projeto_2">Novo Projeto</h3>
+    <label for="input-project-name" data-t="index.nome_do_projeto">Nome do projeto</label>
+    <input type="text" id="input-project-name" placeholder="Ex: Meu App" data-t-placeholder="index.ex_meu_app" autocomplete="off" />
+
+    <label for="new-project-preset" data-t="preparar.inicio_rapido">Início rápido</label>
+    <select id="new-project-preset" class="arq-preparar-select"></select>
+
+    <!-- Grupo/Subgrupo/Tags: mesmo picker de `projetos-tag-picker.js` usado
+         no modal de Importar e no de Editar Projeto — nunca três cópias. -->
+    <div class="projeto-organizacao">
+      <div class="projeto-organizacao-duplo">
+        <div>
+          <label for="new-project-grupo" data-t="mcp.ferramentas.grupo">Grupo</label>
+          <select id="new-project-grupo" class="arq-preparar-select"></select>
+        </div>
+        <div>
+          <label for="new-project-subgrupo" data-t="index.subgrupo">Subgrupo</label>
+          <select id="new-project-subgrupo" class="arq-preparar-select"></select>
+        </div>
+      </div>
+      <label data-t="config.rotinas.tags">Tags</label>
+      <div id="new-project-tags"></div>
+    </div>
+
+    <button type="button" class="desc-retratil-toggle" id="new-project-desc-toggle" data-t="index.descricao">+ Descrição</button>
+    <div class="desc-retratil-painel hidden" id="new-project-desc-painel">
+      <textarea class="modal-textarea" id="new-project-desc-texto" rows="3"
+        placeholder="Sem descrição ainda — escreva uma." data-t-placeholder="projetos.descricao.sem_descricao_ainda_escreva_uma"></textarea>
+    </div>
+
+    <div id="modal-new-error" class="modal-error hidden"></div>
+    <div class="modal-actions">
+      <button class="btn btn-muted" id="btn-cancel-project" data-t="comum.cancelar">Cancelar</button>
+      <button class="btn btn-positive" id="btn-confirm-project" data-t="index.criar">Criar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Importar pasta como projeto (arrastar na grade de Projetos).
+     Duas escolhas na hora, em vez de um interruptor "preparar automaticamente"
+     na configuração: custa um clique e poupa uma opção (D27). -->
+<div id="modal-import-project" class="modal-overlay hidden">
+  <div class="modal modal-import">
+    <h3 data-t="index.importar_pasta_como_projeto">Importar pasta como projeto</h3>
+    <div class="import-project-nome" id="import-project-nome"></div>
+    <div class="import-project-op">
+      <button type="button" class="btn import-project-btn" id="btn-import-only" data-t="index.importar_sem_preparar">Importar sem preparar</button>
+      <button type="button" class="btn btn-primary import-project-btn" id="btn-import-preparar" data-t="index.importar_e_preparar">Importar e preparar</button>
+    </div>
+    <div class="import-project-preset">
+      <label for="import-project-preset" data-t="preparar.inicio_rapido">Início rápido</label>
+      <select id="import-project-preset" class="arq-preparar-select"></select>
+    </div>
+
+    <div class="projeto-organizacao">
+      <div class="projeto-organizacao-duplo">
+        <div>
+          <label for="import-project-grupo" data-t="mcp.ferramentas.grupo">Grupo</label>
+          <select id="import-project-grupo" class="arq-preparar-select"></select>
+        </div>
+        <div>
+          <label for="import-project-subgrupo" data-t="index.subgrupo">Subgrupo</label>
+          <select id="import-project-subgrupo" class="arq-preparar-select"></select>
+        </div>
+      </div>
+      <label data-t="config.rotinas.tags">Tags</label>
+      <div id="import-project-tags"></div>
+    </div>
+
+    <button type="button" class="desc-retratil-toggle" id="import-project-desc-toggle" data-t="index.descricao">+ Descrição</button>
+    <div class="desc-retratil-painel hidden" id="import-project-desc-painel">
+      <textarea class="modal-textarea" id="import-project-desc-texto" rows="3"
+        placeholder="Sem descrição ainda — escreva uma." data-t-placeholder="projetos.descricao.sem_descricao_ainda_escreva_uma"></textarea>
+    </div>
+
+    <div id="modal-import-error" class="modal-error hidden"></div>
+    <div class="modal-actions">
+      <button class="btn btn-muted btn-sm" id="btn-cancel-import" data-t="comum.cancelar">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar Projeto (era só "Renomear" — ganhou Grupo/Subgrupo/Tags, ver
+     `projetos-editar.js`). Id/markup do nome continuam os mesmos de propósito
+     (menos risco que criar um modal do zero para uma extensão do existente). -->
+<div id="modal-rename" class="modal-overlay hidden">
+  <div class="modal modal-projeto">
+    <h3 data-t="index.editar_projeto">Editar Projeto</h3>
+    <label for="input-rename" data-t="comum.nome">Nome</label>
+    <input type="text" id="input-rename" autocomplete="off" />
+
+    <div class="projeto-organizacao">
+      <div class="projeto-organizacao-duplo">
+        <div>
+          <label for="rename-project-grupo" data-t="mcp.ferramentas.grupo">Grupo</label>
+          <select id="rename-project-grupo" class="arq-preparar-select"></select>
+        </div>
+        <div>
+          <label for="rename-project-subgrupo" data-t="index.subgrupo">Subgrupo</label>
+          <select id="rename-project-subgrupo" class="arq-preparar-select"></select>
+        </div>
+      </div>
+      <label data-t="config.rotinas.tags">Tags</label>
+      <div id="rename-project-tags"></div>
+    </div>
+
+    <div id="modal-rename-error" class="modal-error hidden"></div>
+    <div class="modal-actions">
+      <button class="btn btn-muted" id="btn-cancel-rename" data-t="comum.cancelar">Cancelar</button>
+      <button class="btn btn-primary" id="btn-confirm-rename" data-t="botao.salvar">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Deletar Projeto -->
+<div id="modal-delete" class="modal-overlay hidden">
+  <div class="modal">
+    <h3 data-t="index.deletar_projeto">Deletar Projeto</h3>
+    <p class="modal-body-text"><span data-t="index.tem_certeza_que_deseja_deletar">Tem certeza que deseja deletar</span> <strong id="delete-project-name"></strong><span data-t="index.esta_acao_nao_pode_ser">?<br>Esta ação não pode ser desfeita.</span></p>
+    <div class="modal-actions">
+      <button class="btn btn-muted" id="btn-cancel-delete" data-t="comum.cancelar">Cancelar</button>
+      <button class="btn btn-negative" id="btn-confirm-delete" data-t="comum.remover">Remover</button>
+    </div>
+  </div>
+</div>
+
+<!-- Limpar dados gerados pelos agentes — UMA rotina, algumas ou todas.
+     ⚠️ A lista de rotinas NÃO está escrita aqui, e isso é de propósito: ela é
+     lida da própria sub-aba Acionamentos, no clique (`_acRotinasParaLimpar`,
+     acionamentos.js). Escrever os quinze nomes uma segunda vez neste arquivo
+     era garantir que a rotina número dezesseis nascesse impossível de apagar
+     pela tela, sem dar erro nenhum. -->
+<div id="modal-ac-limpar" class="modal-overlay hidden">
+  <div class="modal modal-limpar">
+    <h3 data-t="index.limpar_dados_gerados">Limpar dados gerados</h3>
+    <p class="modal-body-text" data-t="index.apaga_o_que_estas_rotinas">Apaga o que estas rotinas já geraram neste projeto.
+      O que ficar <strong>desmarcado</strong> não é tocado.<br>Esta ação não pode ser desfeita.</p>
+    <div class="limpar-atalhos">
+      <button class="btn btn-muted btn-sm" id="btn-ac-limpar-marcar-tudo" type="button" data-t="index.selecionar_tudo">Selecionar tudo</button>
+      <button class="btn btn-muted btn-sm" id="btn-ac-limpar-desmarcar" type="button" data-t="index.desselecionar_tudo">Desselecionar tudo</button>
+      <span class="limpar-contagem" id="ac-limpar-contagem"></span>
+    </div>
+    <div class="limpar-lista" id="ac-limpar-lista"></div>
+    <p class="modal-dica" data-t="index.os_acionamentos_continuam_como_estao">Os acionamentos <strong>continuam como estão</strong> — limpar
+      não desliga nada. Se houver rotina ligada, um ciclo começa em seguida e
+      regenera o que você acabou de apagar.</p>
+    <div class="modal-actions">
+      <button class="btn btn-muted" id="btn-ac-limpar-cancelar" data-t="comum.cancelar">Cancelar</button>
+      <button class="btn btn-negative" id="btn-ac-limpar-confirmar" data-t="index.limpar_dados">Limpar dados</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Visualizar Prompt -->
+<div id="modal-prompt-view" class="modal-overlay hidden">
+  <div class="modal modal-prompt">
+    <div class="modal-prompt-header">
+      <h3 id="modal-prompt-title" data-t="index.prompt_do_agente">Prompt do agente</h3>
+      <button class="btn-icon" id="btn-close-prompt-modal" title="Fechar" data-t-title="comum.fechar">✕</button>
+    </div>
+    <pre id="modal-prompt-content" class="modal-prompt-content"></pre>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ Templates (injetam o HTML das abas — ver
+     Saída das skills/Arquitetura modular/Convenções.md sobre por que index.html
+     não usa fetch() de .html parciais: o app carrega via file://, sem servidor
+     HTTP local, e fetch de file:// para file:// é bloqueado pelo WebView2). -->
+<!-- PRIMEIRO de todos, e de propósito: os valores de fábrica (endereço do LM
+     Studio, paralelismo) são lidos já pelos templates abaixo, que interpolam
+     PARALELISMO_PADRAO/MINIMO/MAXIMO no markup no instante em que carregam. Um
+     `const` só existe a partir da linha do <script> que o declarou, então
+     qualquer posição depois daqui deixaria um template sem o valor. O arquivo
+     não depende de nada — pode vir antes de tudo sem risco. -->
+<!-- ANTES de tudo, os textos da tela: os templates abaixo chamam `t('chave')`
+     no instante em que carregam. `textos-da-tela.js` é gerado por
+     backend/modulos/idioma.py (a língua escolhida, mesclada por cima do
+     português); `idioma.js` oferece o `t()` e traduz a marcação `data-t`
+     que já está acima. -->
+<script src="../../Internal/cache/idioma/textos-da-tela.js"></script>
+<script src="modulos/idioma.js"></script>
+<script src="modulos/constantes.js"></script>
+<!-- A trava de IA do lado da tela. Antes de tudo que dispara IA: a Automação
+     chama `travaIALiberado` no clique. -->
+<script src="modulos/trava-ia.js"></script>
+
+<script src="modulos/projeto-template.js"></script>
+  <!-- Preenche o #subtab-preparar que o projeto-template acabou de criar. -->
+  <script src="modulos/preparar-template.js"></script>
+<script src="modulos/documentacao-template.js"></script>
+<script src="modulos/arquivos-template.js"></script>
+<script src="modulos/agentes/explicacoes-dados.js"></script>
+<script src="modulos/agentes/automacao/icones-rotinas.js"></script>
+<script src="modulos/ajuda-aba.js"></script>
+<script src="modulos/agentes/automacao/acionamentos-template.js"></script>
+<script src="modulos/agentes/automacao/visualizar-template.js"></script>
+<script src="modulos/agentes/execucao/rotinas-template.js"></script>
+<script src="modulos/agentes/execucao/pendencias-template.js"></script>
+<script src="modulos/agentes/automacao/painel-template.js"></script>
+<!-- A aba Explicações cria a casa de Explicações › Automação ANTES de
+     `referencia-template.js` escrever nela. -->
+<script src="modulos/explicacoes-template.js"></script>
+<script src="modulos/agentes/referencia-template.js"></script>
+<script src="modulos/agentes/historico-template.js"></script>
+<script src="modulos/agentes/automacao/lm-log-template.js"></script>
+<script src="modulos/agentes/documentacao/resumo-pastas-template.js"></script>
+<script src="modulos/agentes/indexacao/grafo-imports-template.js"></script>
+<script src="modulos/agentes/indexacao/bibliotecas-template.js"></script>
+<script src="modulos/agentes/indexacao/comentarios-template.js"></script>
+<script src="modulos/agentes/indexacao/indice-simbolos-template.js"></script>
+<script src="modulos/agentes/indexacao/pipeline-template.js"></script>
+<script src="modulos/agentes/indexacao/hashes-template.js"></script>
+<script src="modulos/agentes/sincronia/sincronia-template.js"></script>
+<script src="modulos/agentes/indexacao/identificadores-template.js"></script>
+<script src="modulos/agentes/automacao/detector-template.js"></script>
+<script src="modulos/agentes/automacao/espera-template.js"></script>
+<script src="modulos/agentes/automacao/revezamento-template.js"></script>
+<script src="modulos/agentes/indexacao/indice-navegacao-template.js"></script>
+<script src="modulos/agentes/indexacao/glossario-template.js"></script>
+<script src="modulos/agentes/documentacao/documentacao-tecnica-template.js"></script>
+<script src="modulos/agentes/embedding-template.js"></script>
+<script src="modulos/busca-resultados.js"></script>
+<script src="modulos/analise-codigo-template.js"></script>
+<script src="modulos/analise-codigo.js"></script>
+<script src="modulos/analise-codigo-arvore.js"></script>
+<script src="modulos/analise-codigo-pasta.js"></script>
+<script src="modulos/analise-codigo-visor.js"></script>
+<script src="modulos/analise-codigo-minimapa.js"></script>
+<script src="modulos/analise-codigo-raio-x.js"></script>
+<script src="modulos/analise-codigo-pipeline.js"></script>
+<script src="modulos/analise-codigo-marcas.js"></script>
+<script src="modulos/analise-codigo-indice.js"></script>
+<script src="modulos/analise-codigo-ligacoes.js"></script>
+<script src="modulos/analise-codigo-menu.js"></script>
+<script src="modulos/analise-codigo-eventos.js"></script>
+<script src="modulos/analise-template.js"></script>
+<script src="modulos/mapas-template.js"></script>
+<script src="modulos/mapas-estrutura-template.js"></script>
+<!-- Depois de mapas-template.js, que cria o #mapa-pipeline; e o do Mapa em
+     níveis depois do do Pipeline, que cria o #vp-sub-niveis. -->
+<script src="modulos/mapas-pipeline-template.js"></script>
+<script src="modulos/mapas-pipeline-niveis-template.js"></script>
+
+<!-- Notificações: as duas tabelas de origem e o filtro. Vêm ANTES do
+     utils.js porque é o showToast dele que as consulta — scripts
+     clássicos, a ordem textual é a ordem em que os globais existem. -->
+<script src="modulos/notificacoes-origens.js"></script>
+<script src="modulos/notificacoes.js"></script>
+<script src="modulos/utils.js"></script>
+<!-- O construtor único do modal de confirmação. Compartilhado por Arquivos,
+     Preparar projeto, Tags, Estilos e cores, Regras, Chat e Fila — por isso saiu
+     de `arquivos-crud.js`, onde nasceu como `_arqModal`. Fica aqui, junto do
+     `utils.js`, por ser utilitário de tela e não de aba nenhuma. -->
+<script src="modulos/modal-padrao.js"></script>
+<!-- As duas perguntas de "vai abandonar o que está rodando?": encerrar o
+     programa e sair do projeto. Depois do `modal-padrao.js`, que é quem as
+     desenha, e do `utils.js`, de onde vêm `escapeHtml` e `showToast`. A
+     primeira é chamada pelo Python, de uma thread, no handler de fechamento; a
+     segunda pelo `goBackToProjects` (navegacao.js), que carrega mais abaixo. -->
+<script src="modulos/encerramento.js"></script>
+<!-- Componente único de árvore de pastas — precisa vir antes de quem o usa
+     (contexto.js, mapaio.js, treesitter.js, relacoes.js, regras.js,
+     documentacao.js, resumo.js). Scripts clássicos: a ordem textual é a ordem
+     em que os globais passam a existir. -->
+<!-- Ícones de arquivo/pasta: consultado por arvore-pastas.js, logo abaixo —
+     pela mesma regra de ordem textual. -->
+<script src="modulos/icones.js"></script>
+<script src="modulos/arvore-pastas.js"></script>
+<!-- Barra de busca das três telas de árvore da aba Análise. Depende de
+     `filtrarArvorePorCaminho` (arvore-pastas.js, logo acima) e é usada por
+     mapaio.js, treesitter.js e relacoes.js, mais abaixo. -->
+<script src="modulos/busca-arvore.js"></script>
+<!-- Formato unico de copia para o chat (o envelope). Usado por documentacao.js,
+     mapaio.js e relacoes.js, todos mais abaixo. -->
+<script src="modulos/copiar-contexto.js"></script>
+<!-- Divisória arrastável entre dois painéis. Componente compartilhado; quem usa
+     está mais abaixo. -->
+<script src="modulos/divisoria.js"></script>
+<!-- Menu do botão direito. Componente compartilhado. -->
+<script src="modulos/menu-contexto.js"></script>
+<!-- O ouvinte ÚNICO de tecla do programa, e o registro de quem responde a cada
+     uma. Aqui, junto do `menu-contexto.js` e do `modal-padrao.js`, por ser
+     utilitário de tela e não de aba nenhuma — e ANTES do bloco de Configurações,
+     que chama `registrarTecla` já no carregamento. -->
+<script src="modulos/teclas.js"></script>
+<!-- A barra de Acesso rápido (Ctrl+P / Ctrl+Shift+P). Não é de aba nenhuma, e
+     por isso mora aqui, junto do `menu-contexto.js` e do `modal-padrao.js`.
+     DEPOIS do `teclas.js`, de onde saem as duas teclas que a abrem. Os modos
+     vêm antes da casca, que os consulta. -->
+<script src="modulos/acesso-rapido-modos.js"></script>
+<script src="modulos/acesso-rapido.js"></script>
+<script src="modulos/drag-drop.js"></script>
+<!-- Grupos/subgrupos/tags/descrição de projeto — seis arquivos pela mesma
+     regra de sempre (uma responsabilidade por arquivo, teto de 500 linhas da
+     AMF). Ordem: dados (`projetos-taxonomia.js`) primeiro, o picker
+     compartilhado depois (usado pelos três modais de organização e pelo
+     quadro), o quadro e a busca por cima dele, e os dois modais de
+     organização/descrição por último — todos dependem de `abrirModalPadrao`
+     (`modal-padrao.js`, acima) e de `escapeHtml`/`showToast` (`utils.js`,
+     também acima). -->
+<script src="modulos/projetos-taxonomia.js"></script>
+<script src="modulos/projetos-tag-picker.js"></script>
+<script src="modulos/projetos-kanban.js"></script>
+<script src="modulos/projetos-busca.js"></script>
+<script src="modulos/projetos-taxonomia-modal.js"></script>
+<script src="modulos/projetos-descricao.js"></script>
+<script src="modulos/projetos-editar.js"></script>
+<script src="modulos/modais.js"></script>
+<script src="modulos/projetos.js"></script>
+<script src="modulos/navegacao.js"></script>
+<script src="modulos/navegacao-abas.js"></script>
+<!-- A tira de abas de projetos abertos ao mesmo tempo. Depois de navegacao.js
+     (chama `enterProject`/`goBackToProjects`) e antes de abas-processando.js,
+     que agora faz poll por PROJETO ABERTO, não só o atual. -->
+<script src="modulos/projetos-abertos.js"></script>
+<script src="modulos/abas-processando.js"></script>
+<script src="modulos/workspace.js"></script>
+<script src="modulos/projeto-caminhos.js"></script>
+<script src="modulos/quem-pode-ler.js"></script>
+<script src="modulos/remover.js"></script>
+<script src="modulos/contexto.js"></script>
+<script src="modulos/resumo.js"></script>
+<script src="modulos/resumo-extensoes.js"></script>
+<script src="modulos/treesitter.js"></script>
+<script src="modulos/lsp.js"></script>
+<script src="modulos/relacoes.js"></script>
+<script src="modulos/arquivos.js"></script>
+<script src="modulos/arquivos-global.js"></script>
+<script src="modulos/mcp-template.js"></script>
+<script src="modulos/mcp.js"></script>
+<script src="modulos/mcp-ferramentas-dados.js"></script>
+<script src="modulos/mcp-explica.js"></script>
+<script src="modulos/mcp-ferramentas.js"></script>
+<script src="modulos/arquivos-crud.js"></script>
+<script src="modulos/arquivos-preview.js"></script>
+<script src="modulos/arquivos-hooks.js"></script>
+<!-- Explicações › Como adicionar (era Arquivos › Como adicionar). Depois de
+     `explicacoes-template.js`, que injeta #explicacoes-como-adicionar-corpo, e
+     de `copiar-contexto.js`, de onde vem o `copiarContexto` dos botões de
+     prompt. O texto (explicações, prompts e guias) mora em
+     `Program/Idiomas/` (por língua) e chega pelo backend
+     (`listar_como_adicionar`) — aqui só a montagem. -->
+<script src="modulos/explicacoes-como-adicionar.js"></script>
+<script src="modulos/explicacoes-linguagens.js"></script>
+<script src="modulos/explicacoes.js"></script>
+  <script src="modulos/preparar.js"></script>
+<script src="modulos/config-categorias.js"></script>
+<script src="modulos/config-busca.js"></script>
+<script src="modulos/config-template.js"></script>
+<script src="modulos/config-mcp-template.js"></script>
+<script src="modulos/config-mcps-template.js"></script>
+<script src="modulos/config-rotinas-template.js"></script>
+<script src="modulos/config-rotinas.js"></script>
+<script src="modulos/config-render-template.js"></script>
+<script src="modulos/config-render.js"></script>
+<!-- A ordem de carga destes <script> é a ordem do trilho da esquerda: é isso
+     que põe "Temas" abaixo de "Desempenho dos mapas", e "Arquivos que
+     o programa lê" abaixo de "Temas". Não há lista de categorias em lugar
+     nenhum para editar; ver config-categorias.js.
+     "Aparência: onde procurar" saiu em 23/09/2026: as duas listas dela são
+     partes das Exceções, dentro de Arquivos que o programa lê. -->
+<script src="modulos/config-tema-template.js"></script>
+<script src="modulos/config-tema.js"></script>
+<!-- Idioma: logo depois de Temas (D26). -->
+<script src="modulos/config-idioma-template.js"></script>
+<script src="modulos/config-idioma.js"></script>
+<!-- Ícones de arquivo: entre Temas/Idioma e «Arquivos que o programa lê» (D13). -->
+<script src="modulos/config-icones-template.js"></script>
+<script src="modulos/config-icones.js"></script>
+<script src="modulos/config-extensoes-template.js"></script>
+<script src="modulos/config-extensoes.js"></script>
+<!-- Achados no código: logo depois de «Arquivos que o programa lê» no trilho
+     (a posição da tag é a posição na lista). -->
+<script src="modulos/config-achados-template.js"></script>
+<script src="modulos/config-achados.js"></script>
+<script src="modulos/config-arquivos-lidos-nunca.js"></script>
+<script src="modulos/config-arquivos-lidos-codigo.js"></script>
+<script src="modulos/config-arquivos-lidos-excecoes.js"></script>
+<script src="modulos/config-arquivos-lidos-quem.js"></script>
+<script src="modulos/config-notificacoes-template.js"></script>
+<script src="modulos/config-notificacoes.js"></script>
+<!-- Categoria "Acesso rápido": a barra que abre por cima da tela. Fica junto de
+     Notificações porque as duas são sobre como o programa se mostra, e a grade
+     3x3 de posição é literalmente a mesma peça. A posição destas tags É a
+     posição da categoria no trilho — não há lista de categorias em lugar
+     nenhum. -->
+<script src="modulos/config-acesso-rapido-template.js"></script>
+<script src="modulos/config-acesso-rapido.js"></script>
+<!-- Categoria "Teclado": a tecla de cada comando. Logo depois de "Acesso
+     rápido", que é onde as duas teclas da barra aparecem — e este arquivo é a
+     CASA da grade que as duas categorias mostram. A ordem não é obrigatória (a
+     grade é desenhada pelo `init` de cada categoria, em tempo de execução), mas
+     ler as duas juntas é. -->
+<script src="modulos/config-teclado-template.js"></script>
+<script src="modulos/config-teclado.js"></script>
+<!-- "Encerrar e excluir". A posição desta tag É a posição da categoria no
+     trilho: logo abaixo de "Notificações". Não tem `config-confirmacoes.js` —
+     o comportamento dos três controles mora em `limites.js`, junto dos outros
+     campos que gravam em `settings.json`. -->
+<script src="modulos/config-confirmacoes-template.js"></script>
+  <!-- ⚠️ A ORDEM DESTAS TAGS E A ORDEM DO TRILHO da esquerda, e nao ha lista
+       de categorias em lugar nenhum para editar. "Assistentes externos" vem
+       ANTES de "Preparar projeto" porque e la que o assistente e definido — o
+       inicio rapido so aponta para um deles. As duas continuam DEPOIS de
+       `config-template.js`, que cria a casca; antes dela a categoria some da
+       tela, com um console.error em `config-categorias.js`. -->
+  <script src="modulos/config-arquivos-template.js"></script>
+  <script src="modulos/config-arquivos.js"></script>
+  <script src="modulos/config-biblioteca-template.js"></script>
+  <script src="modulos/config-biblioteca.js"></script>
+  <script src="modulos/config-preparar-template.js"></script>
+  <script src="modulos/config-preparar.js"></script>
+  <script src="modulos/config-preparar-biblioteca.js"></script>
+  <script src="modulos/config-preparar-eventos.js"></script>
+  <script src="modulos/config-preparar-presets.js"></script>
+<script src="modulos/limites.js"></script>
+<script src="modulos/config-modelo-e-geracao.js"></script>
+<script src="modulos/config-mcp.js"></script>
+<script src="modulos/config-mcps.js"></script>
+<script src="modulos/tab-order.js"></script>
+<script src="modulos/agentes/automacao/acionamentos.js"></script>
+<script src="modulos/agentes/automacao/acionamentos-linhas.js"></script>
+<script src="modulos/agentes/automacao/acionamentos-limpar.js"></script>
+<script src="modulos/agentes/automacao/acionamentos-estado.js"></script>
+<script src="modulos/agentes/automacao/acionamentos-status.js"></script>
+<script src="modulos/agentes/documentacao/rotinas-comum.js"></script>
+<script src="modulos/agentes/documentacao/resumo-pastas.js"></script>
+<script src="modulos/agentes/indexacao/grafo-imports.js"></script>
+<script src="modulos/agentes/indexacao/bibliotecas.js"></script>
+<script src="modulos/agentes/indexacao/comentarios.js"></script>
+<script src="modulos/agentes/indexacao/indice-simbolos.js"></script>
+<script src="modulos/agentes/indexacao/pipeline.js"></script>
+<script src="modulos/agentes/indexacao/hashes.js"></script>
+<script src="modulos/agentes/sincronia/sincronia.js"></script>
+<script src="modulos/agentes/indexacao/identificadores.js"></script>
+<script src="modulos/agentes/automacao/detector.js"></script>
+<script src="modulos/agentes/automacao/espera.js"></script>
+<script src="modulos/agentes/automacao/revezamento.js"></script>
+<script src="modulos/agentes/indexacao/indice-navegacao.js"></script>
+<script src="modulos/agentes/indexacao/glossario.js"></script>
+<script src="modulos/agentes/automacao/visualizar-acionamentos-desenho.js"></script>
+<script src="modulos/agentes/automacao/visualizar-acionamentos.js"></script>
+<script src="modulos/agentes/automacao/visualizar-acionamentos-estados.js"></script>
+<script src="modulos/agentes/automacao/visualizar-acionamentos-sincronia.js"></script>
+<script src="modulos/agentes/documentacao/documentacao-tecnica.js"></script>
+<script src="modulos/agentes/execucao/rotinas.js"></script>
+<script src="modulos/agentes/execucao/rotinas-cards.js"></script>
+<script src="modulos/agentes/execucao/rotinas-estado.js"></script>
+<!-- Trilho de pastas, usado pela aba Arquivos. -->
+<script src="modulos/trilho-de-pastas.js"></script>
+<script src="modulos/agentes/pendencias.js"></script>
+<script src="modulos/agentes/automacao/painel.js"></script>
+<!-- Depois de acionamentos.js e automacao/detector.js: a tabela usa
+     AC_NOMES_AGENTES e DET_NOMES_CLASSES, que moram nos dois. -->
+<script src="modulos/agentes/referencia.js"></script>
+<script src="modulos/agentes/historico.js"></script>
+<script src="modulos/agentes/automacao/lm-log.js"></script>
+<script src="modulos/agentes/embedding.js"></script>
+<script src="modulos/agentes/agentes-fontes.js"></script>
+<script src="modulos/documentacao.js"></script>
+<script src="modulos/documentacao-viewer.js"></script>
+<script src="modulos/documentacao-busca.js"></script>
+<!-- As árvores de Pipeline, Glossário e Índice de navegação. Só declara
+     funções e estado: quem a chama (loadDocTree, abrirDocArtefato,
+     docFilterByName) só o faz depois do carregamento. -->
+<script src="modulos/documentacao-arvores.js"></script>
+<script src="modulos/mapas.js"></script>
+<script src="modulos/mapas-agrupada.js"></script>
+<script src="modulos/mapas-matriz.js"></script>
+<script src="modulos/mapas-matriz-io.js"></script>
+<script src="modulos/mapas-dados-comum.js"></script>
+<script src="modulos/mapas-fluxos-template.js"></script>
+<script src="modulos/mapas-fluxos-entre.js"></script>
+<script src="modulos/mapas-fluxos.js"></script>
+<script src="modulos/mapas-estado-template.js"></script>
+<script src="modulos/mapas-estado.js"></script>
+<script src="modulos/mapas-sem-uso-template.js"></script>
+<script src="modulos/mapas-sem-uso.js"></script>
+<script src="modulos/mapas-hierarquia-classes-template.js"></script>
+<script src="modulos/mapas-hierarquia-classes.js"></script>
+<!-- Análise › Achados no código: usa a moldura de `mapas-dados-comum.js` já ao
+     carregar (`mdCabecalho`), por isso vem depois dela, e não junto de `lsp.js`. -->
+<script src="modulos/analise-achados-template.js"></script>
+<script src="modulos/analise-achados.js"></script>
+<script src="modulos/mapas-hotspots.js"></script>
+<script src="modulos/mapas-dispersao.js"></script>
+<script src="modulos/mapas-proporcao.js"></script>
+<script src="modulos/mapas-hierarquia.js"></script>
+<!-- Mapas › Pipeline: as Leituras e o Mapa em níveis. As cascas
+     (`mapas-pipeline-niveis.js` e `mapas-pipeline.js`) vêm por ÚLTIMO, e os
+     módulos delas antes. Nenhum roda nada na carga além de declarar função e
+     constante; mantê-los juntos e com o mesmo prefixo é o que diz que são um
+     mapa só. -->
+<script src="modulos/mapas-pipeline-dados.js"></script>
+<script src="modulos/mapas-pipeline-pecas.js"></script>
+<script src="modulos/mapas-pipeline-trilha.js"></script>
+<script src="modulos/mapas-pipeline-sequencia.js"></script>
+<script src="modulos/mapas-pipeline-listas.js"></script>
+<script src="modulos/mapas-pipeline-markdown.js"></script>
+<script src="modulos/mapas-pipeline-ajuda.js"></script>
+<script src="modulos/mapas-pipeline-niveis-arvore.js"></script>
+<script src="modulos/mapas-pipeline-niveis-geometria.js"></script>
+<script src="modulos/mapas-pipeline-niveis-desenho.js"></script>
+<script src="modulos/mapas-pipeline-niveis-camera.js"></script>
+<script src="modulos/mapas-pipeline-niveis-paineis.js"></script>
+<script src="modulos/mapas-pipeline-niveis-esboco.js"></script>
+<script src="modulos/mapas-pipeline-niveis.js"></script>
+<script src="modulos/mapas-pipeline.js"></script>
+<!-- O catálogo do modo Comando da barra de Acesso rápido: as ações do programa
+     que NÃO têm tecla. Por último de propósito — depois de `teclas.js`, de
+     `acesso-rapido.js` e de TODOS os módulos cujas funções ele chama no `fazer`.
+     A ordem não é obrigatória (cada `fazer` é `() => f()`, que resolve o nome no
+     clique), mas ler o catálogo depois do que ele cita é o que deixa uma função
+     que sumiu aparecer aqui como nome órfão, e não como erro num clique meses
+     depois. -->
+<script src="modulos/acesso-rapido-comandos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

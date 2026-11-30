@@ -1,0 +1,13 @@
+{
+  "ordem": 2,
+  "nome": "命令",
+  "icone": "⌨️",
+  "destino": "User data/Comandos/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 复制命令提示词",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "完成后，把它放到 `User data/Comandos/` 中。",
+  "apoio": null
+}

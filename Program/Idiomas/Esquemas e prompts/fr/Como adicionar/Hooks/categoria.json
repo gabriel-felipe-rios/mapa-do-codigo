@@ -1,0 +1,13 @@
+{
+  "ordem": 8,
+  "nome": "Hooks",
+  "icone": "⚡",
+  "destino": "User data/Hooks/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 Copier le prompt de hook",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "Quand il est prêt, mettez le dossier dans `User data/Hooks/`. L'activer dans un projet traduit le `hook.json` vers le fichier de l'assistant de ce projet.",
+  "apoio": null
+}

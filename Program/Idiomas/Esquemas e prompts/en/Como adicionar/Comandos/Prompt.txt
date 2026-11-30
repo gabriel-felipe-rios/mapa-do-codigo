@@ -1,0 +1,40 @@
+I need a COMMAND (slash-command) for my coding assistant's library.
+
+Deliver a FOLDER with this shape:
+
+  <Command name>/
+    Descrição.md        (required — keep this exact file name)
+    <command-name>.md
+
+FORMAT RULES
+
+1. Descrição.md is what the program reads to build the card on screen:
+
+     # <Item name>
+
+     <one sentence saying what it does>
+
+   The FIRST line that does not start with # is the description that appears on
+   screen, and it is cut at 200 characters. Write a single direct sentence, with
+   no introduction like "This document describes".
+
+2. The folder name is the name that appears on screen. It can have capitals,
+   accents and spaces — it is a display name, not an identifier.
+
+3. The command's .md is copied to the project's .claude/commands/ when turned
+   on, and the FILE NAME becomes the typed command name. So it must be
+   lowercase, without accents and without spaces, with hyphens separating words
+   — for example review-tests.md becomes /review-tests.
+
+4. The body of the .md is the instruction the assistant receives when running
+   the command. Write it in the imperative, addressed to it, not to the human
+   reader.
+
+WHERE I WILL SAVE IT
+  User data/Comandos/<Command name>/
+
+Give me the content of each file, saying the name of each one. What I need is at the end of this message.
+
+════════ WHAT I NEED NOW ════════
+What the command should do:
+

@@ -1,0 +1,27 @@
+{
+  "ordem": 1,
+  "nome": "技能",
+  "icone": "📄",
+  "destino": "User data/Skills/",
+  "tabela": {
+    "colunas": [
+      "形式",
+      "结果如何"
+    ],
+    "linhas": [
+      {
+        "nome": "单个文件",
+        "texto": "文件夹里只有主文件",
+        "prompt": "Prompt · Um arquivo só.txt"
+      },
+      {
+        "nome": "主文件和辅助文件",
+        "texto": "主文件是索引: 说明何时打开同一文件夹中的每个辅助文件",
+        "prompt": "Prompt · Principal e apoio.txt"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "主文件是与文件夹同名的 `.md`（设置 › 文件 中的规则）。完成后，把文件夹放到 `User data/Skills/` 中。",
+  "apoio": null
+}

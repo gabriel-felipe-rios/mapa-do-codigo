@@ -1,0 +1,45 @@
+J'ai besoin d'une SKILL pour la bibliothèque de mon assistant de code.
+
+Cette skill a un PRINCIPAL ET DES FICHIERS DE SUPPORT : le principal est court
+et dit quand ouvrir chaque fichier de support qui l'accompagne dans le dossier.
+
+Livrez un DOSSIER avec cette forme :
+
+  <Nom de la skill>/
+    <nom-de-la-skill>.md   (le PRINCIPAL : même nom que le dossier, en
+                            minuscules, sans accents, trait d'union à la place
+                            des espaces — c'est lui qui devient SKILL.md dans la
+                            copie)
+    <support>.md           (autant qu'il en faut, avec le nom que vous voulez)
+    scripts/ …             (facultatif — un sous-dossier suit dans la copie)
+
+RÈGLES DU FORMAT
+
+1. Le principal a un en-tête YAML avec "name:" (le même slug que le nom du
+   dossier) et "description:" (ce que fait la skill et QUAND l'utiliser — c'est
+   par ce champ que l'assistant décide tout seul de la déclencher). Les fichiers
+   de support peuvent avoir un en-tête ou non.
+
+2. Le principal est l'INDEX de la skill : pour chaque fichier de support, il
+   donne le nom du fichier et QUAND l'ouvrir. Chaque fichier de support apparaît
+   dans cet index.
+
+3. Le nom du dossier est le nom qui apparaît à l'écran. Il peut avoir des
+   majuscules, des accents et des espaces — c'est un nom d'affichage, pas un
+   identifiant.
+
+4. À l'activation de la skill dans un projet, le dossier entier est copié dans
+   le dossier des skills de l'assistant (dans Claude Code,
+   .claude/skills/<slug>/) : le principal devient SKILL.md, le reste garde son
+   nom.
+
+5. N'écrivez rien hors du dossier.
+
+OÙ JE VAIS L'ENREGISTRER
+  User data/Skills/<Nom de la skill>/
+
+Donnez-moi le contenu de chaque fichier, en indiquant le nom de chacun. Ce dont j'ai besoin se trouve à la fin de ce message.
+
+════════ CE DONT J'AI BESOIN MAINTENANT ════════
+Sujet de la skill — ce qu'elle doit faire :
+

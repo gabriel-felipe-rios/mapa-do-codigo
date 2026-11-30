@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "definicao": {
+      "type": "string",
+      "description": "One sentence, at most 25 words, saying what the term means in THIS project. No quotes, no title, without repeating the term on its own. Write it in English, whatever the language of the evidence."
+    },
+    "topico": {
+      "type": "string",
+      "enum": [
+        "Tela",
+        "Processo",
+        "Peça do código",
+        "Dado",
+        "Estado",
+        "Configuração",
+        "Integração",
+        "Conceito"
+      ],
+      "description": "The term's topic, from the fixed list."
+    }
+  },
+  "required": [
+    "definicao",
+    "topico"
+  ],
+  "additionalProperties": false
+}

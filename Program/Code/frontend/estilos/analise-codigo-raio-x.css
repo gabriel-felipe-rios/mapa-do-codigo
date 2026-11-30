@@ -1,0 +1,347 @@
+/* Aba Análise › Código: o raio-x da coluna da direita, as listas, os gráficos e o Pipeline (portado do Teste 2, rodada 39). */
+/* Menu do botão direito numa marcação: um quadro flutuante junto do mouse */
+.menu-flutuante {
+  position: fixed;
+  z-index: 1000;
+  min-width: 240px;
+  max-width: 340px;
+  padding: 8px;
+  background: var(--surface-dark);
+  border: 1px solid rgba(var(--white-rgb), 0.15);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.menu-titulo { padding: 4px 6px 6px; font-size: 13px; font-weight: 700; color: var(--text); }
+.menu-texto { padding: 0 6px 6px; font-size: 12px; line-height: 1.45; color: var(--text-muted); white-space: pre-line; }
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-item:hover { background: rgba(var(--white-rgb), 0.1); }
+#analise-codigo .fluxo-caixa svg { display: block; width: 100%; height: 100%; }
+
+/* Dica que segue o mouse */
+.dica-marca {
+  position: fixed;
+  z-index: 999;
+  max-width: 360px;
+  padding: 8px 10px;
+  background: var(--surface-dark);
+  border: 1px solid rgba(var(--white-rgb), 0.15);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-line;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* ── Raio-x ── */
+#analise-codigo .painel-raiox {
+  width: 400px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+#analise-codigo .raiox-abas {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  flex-shrink: 0;
+  padding: 8px 10px 0;
+}
+#analise-codigo .raiox-abas .doc-subtab-btn { white-space: nowrap; }
+#analise-codigo .raiox-rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+#analise-codigo .raiox-titulo {
+  margin: 18px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+#analise-codigo .raiox-titulo:first-child { margin-top: 0; }
+#analise-codigo .raiox-frase { margin-top: 3px; font-size: 12px; color: var(--text-muted); }
+#analise-codigo .legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+#analise-codigo .raiox-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid var(--cor);
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--cor);
+  color: #fff;
+  text-shadow: var(--contorno-do-texto);
+}
+/* Chips cheios, como os selos e as operações de disco. A bolinha saiu: sobre o fundo da mesma cor ela sumia e deslocava o texto para a direita. */
+#analise-codigo .raiox-chip::before { display: none; }
+/* Três cores de borda, uma por tipo de marcação, em chips e selos: operação de disco é preta (pauta, D50),
+   referência é cinza e ligação é branca. Só a cor diz de que tipo é. */
+#analise-codigo .marca-tipo.borda-disco, #analise-codigo .raiox-chip.borda-disco { border: 4px solid #000; }
+#analise-codigo .marca-tipo.borda-referencia, #analise-codigo .raiox-chip.borda-referencia { border: 4px solid #9ca3af; }
+#analise-codigo .marca-tipo.borda-ligacao, #analise-codigo .raiox-chip.borda-ligacao { border: 4px solid #fff; }
+/* Nos cartões, a borda da marca fica por dentro, como está. */
+#analise-codigo .marca-destaque { box-shadow: inset 0 0 0 3px #9ca3af; }
+/* No código, a borda fica por fora, para não comer o texto vizinho; o espaço vem da margem. */
+#analise-codigo .cod-texto .mk-termo, #analise-codigo .cod-texto .mk-uso { box-shadow: 0 0 0 3px #9ca3af; margin: 0 3px; }
+#analise-codigo .cod-texto .mk-disco { box-shadow: 0 0 0 3px #000; margin: 0 3px; }
+/* Usos: cada arquivo que usa ou é usado, com um botão «abrir» no canto da linha do nome. */
+#analise-codigo .ligacao-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#analise-codigo .ligacao-cabeca .ligacao-nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#analise-codigo .ligacao-abrir {
+  flex: none;
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(var(--white-rgb), 0.2);
+  background: rgba(var(--white-rgb), 0.06);
+  color: var(--text);
+  cursor: pointer;
+}
+#analise-codigo .ligacao-abrir:hover { background: rgba(var(--white-rgb), 0.14); }
+#analise-codigo .raiox-chip.grande { font-size: 12px; padding: 4px 10px; }
+
+#analise-codigo .raiox-item {
+  position: relative;
+  margin-bottom: 6px;
+  padding: 6px 8px 6px 12px;
+  background: rgba(var(--white-rgb), 0.04);
+  border: 1px solid rgba(var(--white-rgb), 0.08);
+  border-radius: 6px;
+}
+#analise-codigo .raiox-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--cor, transparent);
+}
+#analise-codigo .raiox-item.clicavel { cursor: pointer; }
+#analise-codigo .raiox-item.clicavel:hover { background: rgba(var(--white-rgb), 0.08); }
+/* Nome do cartão: o selo (etiqueta do tipo) vem antes, depois o nome. A linha tem altura para o selo não ser cortado. */
+#analise-codigo .raiox-item-nome { font-weight: 600; display: flex; align-items: center; gap: 6px; min-height: 26px; padding: 2px 0; }
+#analise-codigo .raiox-item-texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#analise-codigo .raiox-item-info { font-size: 12px; color: var(--text-muted); }
+/* Arquivo na pasta: ícone da extensão, nome, linhas à direita e a síntese embaixo */
+#analise-codigo .raiox-arquivo-cabeca { display: flex; align-items: center; gap: 8px; }
+#analise-codigo .raiox-arquivo-cabeca .arvp-icone { width: 18px; height: 18px; }
+#analise-codigo .raiox-arquivo-cabeca .raiox-item-info { margin-left: auto; white-space: nowrap; }
+
+/* Resumo: números e gráficos do arquivo */
+#analise-codigo .kpi-grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 4px;
+}
+#analise-codigo .kpi {
+  padding: 10px;
+  background: rgba(var(--white-rgb), 0.04);
+  border-left: 3px solid var(--cor);
+  border-radius: 6px;
+}
+#analise-codigo .kpi-num { display: block; font-size: 22px; font-weight: 700; color: var(--cor); }
+#analise-codigo .kpi-rotulo { font-size: 11px; color: var(--text-muted); }
+#analise-codigo .rosca-bloco { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+#analise-codigo .rosca-bloco .legenda { margin: 0; flex: 1; min-width: 160px; }
+/* Resumo: quatro quadrantes, cada um com a sua pizza e a sua lista. Em tela estreita, um embaixo do outro. */
+#analise-codigo .quadrantes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+#analise-codigo .quadrante {
+  min-width: 0;
+  padding: 10px 12px 14px;
+  border: 1px solid rgba(var(--white-rgb), 0.08);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.12);
+}
+#analise-codigo .quadrante .rosca-bloco { margin-top: 6px; }
+@media (max-width: 760px) { #analise-codigo .quadrantes { grid-template-columns: 1fr; } }
+#analise-codigo .barra-empilhada {
+  display: flex;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: rgba(var(--white-rgb), 0.08);
+}
+#analise-codigo .barra-parte { height: 100%; transition: width var(--t); }
+#analise-codigo .barra-linha {
+  display: grid;
+  grid-template-columns: 18px minmax(120px, 260px) 1fr 44px;
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0;
+  font-size: 12px;
+}
+#analise-codigo .barra-valor { text-align: right; color: var(--text-muted); }
+#analise-codigo .barra-linha .barra-nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+/* Gráficos da pasta: respiro antes dos números de baixo; a barra de arquivos ocupa a largura toda. */
+#analise-codigo .pasta-graficos { margin: 12px 0 22px; }
+#analise-codigo .pasta-graficos .quadrante:last-child { grid-column: 1 / -1; }
+/* Quadrante retrátil: o título é o botão. Começa fechado (sem o atributo open). */
+#analise-codigo .quadrante-retratil > summary { cursor: pointer; list-style: none; }
+#analise-codigo .quadrante-retratil > summary::-webkit-details-marker { display: none; }
+#analise-codigo .quadrante-retratil > summary::before { content: '▸'; display: inline-block; width: 14px; color: var(--text-muted); }
+#analise-codigo .quadrante-retratil[open] > summary::before { content: '▾'; }
+#analise-codigo .barra-mini {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(var(--white-rgb), 0.08);
+  overflow: hidden;
+}
+#analise-codigo .barra-cheia { height: 100%; border-radius: 4px; }
+
+/* Pipeline: cada cadeia é uma trilha de passos */
+/* Pipeline: cadeias em lista neutra; a aberta fica um tom mais claro, sem cor própria */
+#analise-codigo .cadeia-linha {
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  background: rgba(var(--white-rgb), 0.04);
+  border: 1px solid rgba(var(--white-rgb), 0.08);
+  border-radius: 6px;
+}
+#analise-codigo .cadeia-linha.clicavel { cursor: pointer; }
+#analise-codigo .cadeia-linha.clicavel:hover { background: rgba(var(--white-rgb), 0.08); }
+#analise-codigo .cadeia-linha.ativa { background: rgba(var(--white-rgb), 0.10); border-color: rgba(var(--white-rgb), 0.22); }
+#analise-codigo .cadeia-nome { font-weight: 600; }
+#analise-codigo .cadeia-info { font-size: 12px; color: var(--text-muted); }
+#analise-codigo .trilha { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0; }
+#analise-codigo .passo {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: rgba(var(--white-rgb), 0.14);
+}
+#analise-codigo .passo.atual {
+  background: var(--amber);
+  box-shadow: 0 0 0 2px rgba(var(--amber-rgb), 0.35);
+}
+
+/* Definições: faixa com a posição de cada uma no arquivo */
+#analise-codigo .faixa-linhas {
+  position: relative;
+  height: 14px;
+  margin: 6px 0 4px;
+  border-radius: 7px;
+  background: rgba(var(--white-rgb), 0.07);
+}
+#analise-codigo .faixa-tique {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--cor);
+  cursor: pointer;
+}
+#analise-codigo .faixa-legenda { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
+
+/* Usos: duas colunas de ligações */
+#analise-codigo .usos-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#analise-codigo .coluna-usos { min-width: 0; }
+#analise-codigo .ligacao {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  background: rgba(var(--white-rgb), 0.04);
+  border: 1px solid rgba(var(--white-rgb), 0.08);
+  border-left: 3px solid var(--cor);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#analise-codigo .ligacao:hover { background: rgba(var(--white-rgb), 0.08); }
+#analise-codigo .ligacao-nome { font-weight: 600; }
+#analise-codigo .ligacao-caminho {
+  overflow: hidden;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Ligações: gráfico local, como o do Obsidian */
+#analise-codigo .grafo-caixa {
+  /* O grafo ocupa o resto da aba: da legenda e da contagem até o pé do painel (valor aproximado) */
+  height: calc(100vh - 250px);
+  min-height: 380px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+#analise-codigo .grafo-caixa svg { display: block; }
+
+/* Resultados da busca por conteúdo */
+#analise-codigo .resultado {
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+#analise-codigo .resultado:hover { background: rgba(var(--white-rgb), 0.05); }
+#analise-codigo .resultado-caminho { font-size: 12px; color: var(--text-muted); }
+#analise-codigo .resultado-trecho {
+  overflow: hidden;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Contorno preto do texto: o mesmo das marcas do código. Vale para o texto de toda marca, selo e chip. */
+:root {
+  --contorno-do-texto: 0 0 3px #000, 0 0 2px #000, -1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000,
+    -1.5px 1.5px 0 #000, 1.5px 1.5px 0 #000, 0 -1.5px 0 #000, 0 1.5px 0 #000, -1.5px 0 0 #000, 1.5px 0 0 #000;
+}
+/* ── Variação: o texto dentro de uma marca tem contorno preto, por cima da cor ── */
+#analise-codigo .mk-termo, #analise-codigo .mk-def, #analise-codigo .mk-uso, #analise-codigo .mk-disco, #analise-codigo .marca-destaque {
+  text-shadow: 0 0 3px #000, 0 0 2px #000, -1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000,
+    -1.5px 1.5px 0 #000, 1.5px 1.5px 0 #000, 0 -1.5px 0 #000, 0 1.5px 0 #000, -1.5px 0 0 #000, 1.5px 0 0 #000;
+}
+/* Marcas no código e nas listas: cor cheia, por cima do texto */
+#analise-codigo .mk-termo, #analise-codigo .mk-def, #analise-codigo .mk-uso, #analise-codigo .mk-disco, #analise-codigo .marca-destaque { background: var(--cor); }
+/* Operação de disco no código: fundo da cor e borda preta por dentro (pauta, D50) */
+#analise-codigo .mk-disco { border-radius: 3px; box-shadow: inset 0 0 0 3px #000; padding: 2px 1px; }
+/* A lateral dos itens das listas é cheia, também nas operações de disco e nas marcações */
+#analise-codigo #raiox-corpo[data-aba="disco"] .raiox-item::before, #analise-codigo #raiox-corpo[data-aba="marcacoes"] .raiox-item::before { background: var(--cor); }
+/* Operações de disco: cada cor é cheia e leva borda preta. A borda é que diz que é operação de disco (pauta, D50).
+   Preto sobre o fundo escuro não aparece como sombra, por isso é borda da própria etiqueta, não contorno externo. */
+#analise-codigo #raiox-corpo[data-aba="disco"] .marca-tipo, #analise-codigo #raiox-corpo[data-aba="disco"] .raiox-chip {
+  background: var(--cor);
+  border: 4px solid #000;
+  color: #fff;
+}
+#analise-codigo #raiox-corpo[data-aba="disco"] .faixa-tique { border: 1px solid #000; }
+/* Ícone da extensão no menu do botão direito */
+.menu-item > .arvp-icone { display: inline-flex; width: 14px; height: 14px; margin-right: 6px; vertical-align: -3px; flex: none; }
+/* Item selecionado: borda preta por dentro */
+/* Item selecionado na lista: mais claro que o resto, com a barra de cor à esquerda. Sem contorno preto. */
+#analise-codigo .raiox-item.selecionada {
+  background: rgba(255, 255, 255, 0.20);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}

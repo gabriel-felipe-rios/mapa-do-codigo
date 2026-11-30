@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "papel_da_pasta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Una o dos frases sobre el propósito de esta carpeta. No cita la ruta de la carpeta. Escríbalo en español, sea cual sea el idioma de la evidencia."
+    },
+    "arquivos": {
+      "type": "array",
+      "description": "Un elemento por archivo directamente dentro de esta carpeta.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "responsabilidade": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "responsabilidade"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "simbolos": {
+      "type": "array",
+      "description": "Los símbolos más importantes de la carpeta. Lista vacía si las fichas no sostienen ninguno.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "origem": {
+            "type": "string",
+            "description": "archivo.ext:línea — la línea está en la ficha del archivo. Escríbalo en español, sea cual sea el idioma de la evidencia."
+          },
+          "descricao": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "origem",
+          "descricao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "conexoes_internas": {
+      "type": "array",
+      "description": "Dependencias entre archivos de ESTA carpeta. Una frase por elemento.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conexoes_externas": {
+      "type": "array",
+      "description": "Carpetas/módulos de fuera de los que importan archivos de esta carpeta. Una frase por elemento.",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "papel_da_pasta",
+    "arquivos",
+    "simbolos",
+    "conexoes_internas",
+    "conexoes_externas"
+  ],
+  "additionalProperties": false
+}

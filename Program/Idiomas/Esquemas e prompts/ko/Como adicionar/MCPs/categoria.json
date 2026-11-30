@@ -1,0 +1,35 @@
+{
+  "ordem": 3,
+  "nome": "MCP",
+  "icone": "🔌",
+  "destino": "User data/MCPs/",
+  "tabela": {
+    "colunas": [
+      "종류",
+      "하는 일"
+    ],
+    "linhas": [
+      {
+        "nome": "로컬 · 폴더 안의 코드",
+        "texto": "서버가 항목의 폴더 안에 있고, 프로그램이 경로를 조립합니다",
+        "prompt": "Prompt · Local, código na pasta.txt",
+        "contrato": "Contrato/Como criar MCP local (código na pasta).md"
+      },
+      {
+        "nome": "로컬 · 명령을 실행",
+        "texto": "`npx`, `uvx` 또는 `docker`로 시작; 명령은 PATH에 있어야 합니다",
+        "prompt": "Prompt · Local, roda um comando.txt",
+        "contrato": "Contrato/Como criar MCP local (roda um comando).md"
+      },
+      {
+        "nome": "원격 · 주소만",
+        "texto": "HTTP 주소; **당신의 데이터가 기기 밖으로 나갑니다**",
+        "prompt": "Prompt · Remoto, só endereço.txt",
+        "contrato": "Contrato/Como criar MCP remoto (só endereço).md"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "각 프롬프트는 AI에게 그 종류의 MCP를, 프로그램이 읽는 형식으로 요청합니다. 준비되면 폴더를 `User data/MCPs/`에 넣으세요.",
+  "apoio": null
+}

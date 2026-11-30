@@ -1,0 +1,13 @@
+{
+  "ordem": 6,
+  "nome": "기본 지침",
+  "icone": "📘",
+  "destino": "User data/Instruções base/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 기본 지침 프롬프트 복사",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "준비되면 `User data/Instruções base/`에 넣으세요.",
+  "apoio": null
+}

@@ -1,0 +1,85 @@
+/* ══ Aba MCP: a explicação e a grade do log (D46) ══
+   Convertido do «Referência · Preview MCP.html». Toda classe nova tem o prefixo
+   `mcpx-`, e toda regra começa em `.mcpx-escopo`: o wrapper da aba MCP
+   (`.mcp-tela`) e o da tela Arquivos. Não use `:is()` nem seletor composto: o
+   navegador do app descarta a regra inteira quando um seletor não é reconhecido.
+   Os cartões usam `.config-cartao`, que o programa já tem. */
+
+/* Bolinha de família: dentro de texto ela precisa ser inline-block para ter tamanho. */
+.mcpx-escopo .arq-fn-dot { display:inline-block; margin-right:6px; vertical-align:middle; }
+
+/* Legenda das famílias: uma linha por família, com a bolinha e o que ela quer dizer. */
+.mcpx-escopo .arq-mcp-legend { flex-direction:column; align-items:flex-start; gap:6px; }
+.mcpx-escopo .mcpx-legenda-item { display:flex; align-items:flex-start; gap:6px; font-size:12.5px; padding:2px 0; }
+.mcpx-escopo .mcpx-legenda-item .arq-fn-dot { margin-top:4px; }
+
+/* Pilha de cartões: um espaço fixo entre um cartão e o seguinte. */
+.mcpx-escopo .mcpx-pilha { display:flex; flex-direction:column; gap:12px; }
+
+/* Estado da faixa de números: texto à direita, sem caixa e sem contorno. */
+.mcpx-escopo .mcpx-estado { margin-left:auto; font-size:12.5px; font-weight:700; color:var(--amber); }
+.mcpx-escopo .mcpx-estado.ok { color:var(--green); }
+
+/* Grade da lista de pedidos: só na lista do MCP, nunca no Log do LM Studio. */
+#mcp-lista .mcp-grupo-h, .mcpx-escopo .mcpx-cabec {
+  display:grid; grid-template-columns:16px 132px 170px 1fr 70px 110px 110px; gap:10px; align-items:center;
+}
+.mcpx-escopo .mcpx-cabec { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:8px 12px 4px; }
+.mcpx-escopo .dir { text-align:right; }
+#mcp-lista .tok, #mcp-lista .ms { font-family:Consolas,monospace; font-size:12px; text-align:right; }
+
+/* Fluxo de quatro caixas: «O caminho de um pedido». */
+.mcpx-escopo .mcpx-fluxo { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.mcpx-escopo .mcpx-cx { background:var(--surface-dark); border-radius:var(--radius-sm); padding:8px 12px; font-size:13px; min-width:180px; flex:1; }
+.mcpx-escopo .mcpx-cx b { display:block; margin-bottom:2px; }
+.mcpx-escopo .mcpx-sa { color:var(--sky-light); font-size:12px; }
+
+/* Conversa passo a passo: «A IA envia» / «O servidor envia». */
+.mcpx-escopo .mcpx-troca { display:flex; flex-direction:column; gap:8px; }
+.mcpx-escopo .mcpx-troca-passo { background:var(--surface-dark); border-radius:var(--radius-sm); padding:12px; }
+.mcpx-escopo .mcpx-troca-passo .h { font-weight:700; font-size:14px; margin-bottom:6px; display:flex; gap:8px; align-items:center; }
+.mcpx-escopo .mcpx-troca-passo .h span { background:var(--blue); border-radius:50%; width:22px; height:22px; display:inline-grid; place-items:center; font-size:12px; }
+.mcpx-escopo .mcpx-linha { display:grid; grid-template-columns:150px 1fr; gap:12px; align-items:start; font-size:14px; margin-top:8px; }
+.mcpx-escopo .mcpx-quem { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--sky-light); padding-top:8px; }
+.mcpx-escopo .mcpx-linha pre { font-family:Consolas,monospace; font-size:13px; background:rgba(var(--white-rgb),0.06); padding:8px 10px; border-radius:4px; white-space:pre-wrap; }
+.mcpx-escopo .mcpx-literal { font-size:14.5px; line-height:1.6; background:rgba(0,0,0,0.22); padding:12px 14px; border-left:3px solid var(--sky-light); }
+
+/* Cartões de ferramenta (Ferramentas, e o cartão «Uma ferramenta, na ordem»). */
+.mcpx-escopo .mcpx-ferr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px; }
+.mcpx-escopo .mcpx-card { background:var(--surface-dark); border-radius:var(--radius); padding:12px 14px; font-size:13px; }
+.mcpx-escopo .mcpx-cmd { font-family:Consolas,monospace; font-size:15px; font-weight:700; margin-bottom:6px; }
+.mcpx-escopo .mcpx-campo { display:grid; grid-template-columns:118px 1fr; gap:8px; padding:5px 0; border-top:1px solid rgba(var(--white-rgb),0.08); }
+.mcpx-escopo .mcpx-campo b { font-weight:600; }
+
+/* Grupos das 18 ferramentas, em grade. */
+.mcpx-escopo .mcpx-grupos { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px; }
+.mcpx-escopo .mcpx-grupo { background:var(--surface-dark); border-radius:var(--radius-sm); padding:10px 12px; font-size:13px; }
+.mcpx-escopo .mcpx-grupo b { display:block; margin-bottom:4px; }
+
+/* Tabelas de erro e de «sem resultado». */
+.mcpx-escopo .mcpx-tab { width:100%; border-collapse:collapse; font-size:13.5px; }
+.mcpx-escopo .mcpx-tab th, .mcpx-escopo .mcpx-tab td { text-align:left; padding:8px 10px; border-top:1px solid rgba(var(--white-rgb),0.08); vertical-align:top; }
+.mcpx-escopo .mcpx-tab th { font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; }
+
+.mcpx-escopo .mcpx-nota { font-size:13.5px; color:var(--sky-light); margin-top:10px; }
+
+/* Duas opções lado a lado (a escolhida em destaque, a outra esmaecida). */
+.mcpx-escopo .mcpx-colunas { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px; }
+.mcpx-escopo .mcpx-opcao { background:var(--surface-dark); border-radius:var(--radius-sm); padding:12px; font-size:13.5px; }
+.mcpx-escopo .mcpx-opcao b { display:block; font-size:14px; margin-bottom:6px; }
+.mcpx-escopo .mcpx-opcao p { margin-top:8px; }
+.mcpx-escopo .mcpx-opcao.mcpx-esmaecida { opacity:.55; }
+.mcpx-escopo .mcpx-ok { color:var(--green); font-weight:700; }
+.mcpx-escopo .mcpx-aviso { color:#ffc266; font-weight:700; }
+
+/* Cores dos estados, para as linhas de exemplo. */
+.mcpx-escopo .mcpx-erro-txt { color:var(--red); }
+.mcpx-escopo .mcpx-sem-txt { color:var(--amber); }
+
+@media (max-width:860px) {
+  #mcp-lista .mcp-grupo-h, .mcpx-escopo .mcpx-cabec { grid-template-columns:16px 1fr 110px 110px; }
+  #mcp-lista .mcp-grupo-h > .hora, #mcp-lista .mcp-grupo-h > .mcp-proj, #mcp-lista .mcp-grupo-h > .ms,
+  .mcpx-escopo .mcpx-cabec > div:nth-child(2), .mcpx-escopo .mcpx-cabec > div:nth-child(3), .mcpx-escopo .mcpx-cabec > div:nth-child(5) { display:none; }
+  .mcpx-escopo .mcpx-linha { grid-template-columns:1fr; }
+  .mcpx-escopo .mcpx-fluxo .mcpx-sa { display:none; }
+}

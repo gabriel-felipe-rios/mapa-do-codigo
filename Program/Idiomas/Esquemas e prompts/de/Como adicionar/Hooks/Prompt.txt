@@ -1,0 +1,64 @@
+Ich brauche einen HOOK für die Bibliothek meines Code-Assistenten — einen Befehl, der im richtigen Moment von selbst läuft.
+
+Liefere einen ORDNER in dieser Form:
+
+  <Name des Hooks>/
+    Descrição.md        (Pflicht — behalte genau diesen Dateinamen)
+    hook.json           (Pflicht)
+    <skript>            (optional: was der Befehl ausführt, wenn es kein fertiger Befehl ist)
+
+FORMATREGELN
+
+1. Die Descrição.md liest das Programm, um die Karte auf dem Bildschirm zu bauen:
+
+     # <Name des Elements>
+
+     <ein Satz, der sagt, was es tut>
+
+   Die ERSTE Zeile, die nicht mit # beginnt, ist die Beschreibung, die auf dem
+   Bildschirm erscheint, und sie wird nach 200 Zeichen abgeschnitten. Schreibe
+   einen einzigen direkten Satz.
+
+2. Die hook.json sagt, WANN er läuft und WAS er ausführt, in einem neutralen
+   Format, das das Programm für jeden Assistenten übersetzt. Die Schlüsselnamen
+   sind fest und bleiben genau wie unten:
+
+     {
+       "evento": "PostToolUse",
+       "ferramentas": "Edit|Write",
+       "comando": "sh formatieren.sh",
+       "tempo_limite": 30
+     }
+
+   - "evento" (Ereignis) ist eines davon (wähle das passende):
+       PreToolUse        vor der Nutzung eines Werkzeugs (kann die Nutzung verweigern)
+       PostToolUse       nach der Nutzung eines Werkzeugs
+       UserPromptSubmit  beim Senden einer Nachricht (kann verweigern)
+       Stop              am Ende der Antwort
+       SessionStart      beim Öffnen der Sitzung
+       Notification      bei der Bitte um Aufmerksamkeit
+   - "ferramentas" (Werkzeuge) ist optional: die Werkzeugnamen, getrennt durch |
+     (Read, Edit, Write, Bash…). Ohne es gilt es für alle.
+   - "comando" (Befehl) ist, was läuft. Ruft er ein Skript im Ordner auf,
+     schreibe nur den DATEINAMEN (z. B.: "python env-sperren.py"): beim
+     Einschalten kopiert das Programm das Skript ins Projekt und ersetzt den
+     Namen durch den richtigen Pfad.
+   - "tempo_limite" (Zeitlimit) ist optional, in Sekunden.
+
+3. Der Befehl bekommt über die Standardeingabe ein JSON mit dem, was der
+   Assistent tun wollte (zum Beispiel tool_input.file_path). Um die Nutzung in
+   einem PreToolUse zu VERWEIGERN, endet das Skript mit Code 2 und schreibt den
+   Grund in die Fehlerausgabe.
+
+4. Der Ordnername ist der Name, der auf dem Bildschirm erscheint. Er darf
+   Großbuchstaben, Akzente und Leerzeichen haben. Der Skriptname muss
+   kleingeschrieben sein, ohne Akzente und ohne Leerzeichen.
+
+WO ICH ES SPEICHERE
+  User data/Hooks/<Name des Hooks>/
+
+Gib mir den Inhalt jeder Datei und nenne jeweils ihren Namen. Was ich brauche, steht am Ende dieser Nachricht.
+
+════════ WAS ICH JETZT BRAUCHE ════════
+Was der Hook tun soll:
+

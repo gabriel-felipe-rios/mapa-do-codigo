@@ -1,0 +1,293 @@
+/* Aba Análise › Código: a árvore, o visor do código e o cabeçalho da tela (portado do Teste 2, rodada 39). */
+#analise-codigo .tres-colunas {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+#analise-codigo .painel-arvore {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+#analise-codigo .arvore-rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;  /* rola na vertical e na horizontal: o nome longo não é cortado */
+  padding: 4px 0;
+}
+#analise-codigo #arvore .arvp-linha { min-width: 100%; width: max-content; }
+#analise-codigo #arvore .arvp-nome { flex: none; overflow: visible; text-overflow: clip; white-space: nowrap; }
+/* Olho da pasta: abre o conteúdo da pasta no visor. Fica discreto até o ponteiro chegar. */
+#analise-codigo #arvore .arvp-olho {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: pointer;
+}
+#analise-codigo #arvore .arvp-olho svg { width: 14px; height: 14px; }
+#analise-codigo #arvore .arvp-olho:hover { opacity: 1; color: var(--text); background: rgba(var(--white-rgb), 0.10); }
+#analise-codigo .arvp-icone {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#analise-codigo .arvp-icone svg { width: 14px; height: 14px; display: block; }
+
+#analise-codigo .painel-codigo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#analise-codigo .doc-viewer-titulo { min-width: 0; }
+#analise-codigo .doc-viewer-filename {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#analise-codigo .codigo-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+#analise-codigo .codigo-rolagem {
+  position: relative;  /* o offsetTop das linhas é medido aqui */
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 0;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 20px;
+}
+#analise-codigo .cod-linha { display: flex; white-space: pre; min-width: max-content; padding-right: 24px; }
+#analise-codigo .cod-linha.destaque { background: rgba(var(--blue-rgb), 0.38); }
+#analise-codigo .cod-linha.destaque .cod-num { color: var(--text); }
+#analise-codigo .cod-num {
+  flex-shrink: 0;
+  width: 52px;
+  padding-right: 12px;
+  text-align: right;
+  color: rgba(var(--white-rgb), 0.4);
+  user-select: none;
+}
+#analise-codigo .cod-marca { flex-shrink: 0; width: 14px; align-self: stretch; position: relative; }
+#analise-codigo .cod-marca.on::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cor);
+}
+#analise-codigo .cod-texto { color: var(--text); tab-size: 4; }
+
+/* Cores de sintaxe: os tipos que o Prism devolve, com as cores fixas de sintaxe (tokens-fixos.css) */
+#analise-codigo .tk-comment, #analise-codigo .tk-prolog, #analise-codigo .tk-doctype, #analise-codigo .tk-cdata { color: var(--editor-token-comentario); font-style: italic; }
+#analise-codigo .tk-string, #analise-codigo .tk-char, #analise-codigo .tk-attr-value, #analise-codigo .tk-template-string, #analise-codigo .tk-triple-quoted-string, #analise-codigo .tk-regex { color: var(--editor-token-texto); }
+#analise-codigo .tk-keyword, #analise-codigo .tk-important, #analise-codigo .tk-atrule { color: var(--editor-token-palavra); }
+#analise-codigo .tk-boolean, #analise-codigo .tk-number, #analise-codigo .tk-constant { color: var(--editor-token-numero); }
+#analise-codigo .tk-function, #analise-codigo .tk-function-variable { color: var(--editor-token-funcao); }
+#analise-codigo .tk-class-name, #analise-codigo .tk-builtin { color: var(--editor-token-classe); }
+#analise-codigo .tk-operator, #analise-codigo .tk-arrow { color: var(--editor-token-operador); }
+#analise-codigo .tk-punctuation { color: var(--editor-token-pontuacao); }
+#analise-codigo .tk-variable, #analise-codigo .tk-parameter { color: var(--editor-token-variavel); }
+#analise-codigo .tk-property, #analise-codigo .tk-attr-name, #analise-codigo .tk-selector { color: var(--editor-token-atributo); }
+#analise-codigo .tk-tag { color: var(--editor-token-tag); }
+#analise-codigo .tk-inserted { color: var(--editor-token-inserido); }
+#analise-codigo .tk-deleted { color: var(--editor-token-removido); }
+
+/* Marcações: fundo colorido, como o Ctrl+F. A cor do texto é a da sintaxe e não muda. */
+/* Termo: só o fundo, sem sublinhado (D3) */
+#analise-codigo .mk-termo {
+  background: color-mix(in srgb, var(--cor) 40%, transparent);
+  border-radius: 3px;
+  cursor: help;
+}
+#analise-codigo .mk-def {
+  background: color-mix(in srgb, var(--cor) 62%, transparent);
+  border-radius: 3px;
+  cursor: help;
+}
+#analise-codigo .mk-uso {
+  background: color-mix(in srgb, var(--cor) 46%, transparent);
+  border-radius: 3px;
+  cursor: help;
+}
+
+/* Minimapa: o arquivo inteiro, colorido. Rola sozinho quando o arquivo é maior que a coluna. */
+#analise-codigo .minimapa {
+  position: relative;
+  width: 130px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: rgba(var(--white-rgb), 0.02);
+  border-left: 1px solid rgba(var(--white-rgb), 0.06);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+#analise-codigo .minimapa::-webkit-scrollbar { display: none; }
+#analise-codigo .minimapa-conteudo { position: relative; width: 100%; }
+#analise-codigo .minimapa-conteudo canvas { display: block; width: 100%; }
+#analise-codigo .minimapa-janela {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: rgba(var(--white-rgb), 0.12);
+  border: 1px solid rgba(var(--white-rgb), 0.22);
+  pointer-events: none;
+}
+
+/* Pasta: no lugar do código, com o papel, os números e o que tem dentro */
+#analise-codigo .pasta-visor { flex: 1; min-width: 0; overflow-y: auto; padding: 14px 18px 24px; }
+#analise-codigo .pasta-titulo { font-size: 22px; color: var(--text); margin: 0; letter-spacing: -0.01em; }
+#analise-codigo .pasta-caminho { font-family: Consolas, 'Courier New', monospace; font-size: 12px; color: var(--text-muted); margin: 2px 0 10px; word-break: break-all; }
+#analise-codigo .pasta-papel { font-size: 14px; line-height: 1.5; color: var(--text); margin: 0 0 12px; }
+#analise-codigo .sintese { font-size: 14px; line-height: 1.5; color: var(--text); padding: 8px 10px; border-radius: 8px; background: rgba(var(--white-rgb), 0.05); }
+
+#analise-codigo .marca-nav { display: flex; align-items: center; gap: 2px; }
+#analise-codigo .marca-nav .btn-icon:disabled { opacity: 0.35; cursor: default; }
+#analise-codigo .marca-contagem {
+  min-width: 64px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lista de marcações e de símbolos: a linha que está destacada no código */
+#analise-codigo .raiox-item.selecionada {
+  background: rgba(var(--blue-rgb), 0.42);
+  box-shadow: inset 4px 0 0 var(--blue);
+}
+#analise-codigo .marca-linha {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  /* Mais espaço entre as linhas do trecho: a borda da marca sobe e desce sem ser cortada. */
+  line-height: 1.9;
+  padding: 4px 0;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#analise-codigo .legenda-tabela {
+  display: flex;
+  flex-direction: column;
+  margin: 6px 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--white-rgb), 0.08);
+  overflow: hidden;
+}
+#analise-codigo .legenda-tabela-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(var(--white-rgb), 0.08);
+}
+#analise-codigo .legenda-tabela-linha:last-child { border-bottom: 0; }
+#analise-codigo .indice-grupo { margin-bottom: 8px; }
+#analise-codigo .indice-grupo > summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 4px 0;
+  list-style: none;
+}
+#analise-codigo .indice-grupo > summary::before { content: '▸ '; }
+#analise-codigo .indice-grupo[open] > summary::before { content: '▾ '; }
+#analise-codigo .fluxo-passo { font-size: 12px; color: var(--text-muted); padding: 4px 0; border-bottom: 1px solid rgba(var(--white-rgb), 0.06); }
+#analise-codigo .fluxo-passo.atual { color: var(--text); font-weight: 600; }
+#analise-codigo .fluxo-caixa { position: relative; width: 100%; height: 360px; margin: 8px 0; }
+#analise-codigo .fluxo-caixa svg { display: block; }
+
+/* Marcações: as listas recolhidas, a ordem e o trecho marcado */
+#analise-codigo .segmento {
+  display: inline-flex;
+  gap: 2px;
+  margin: 4px 0 10px;
+  padding: 2px;
+  border: 1px solid rgba(var(--white-rgb), 0.12);
+  border-radius: 99px;
+}
+#analise-codigo .segmento-btn {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+#analise-codigo .segmento-btn.on { background: rgba(var(--white-rgb), 0.12); color: var(--text); }
+#analise-codigo .marcas-grupo { margin-bottom: 8px; }
+#analise-codigo .marcas-grupo > summary, #analise-codigo .indice-grupo > summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+}
+#analise-codigo .marcas-grupo > summary::before { content: '▸ '; }
+#analise-codigo .marcas-grupo[open] > summary::before { content: '▾ '; }
+#analise-codigo .marca-destaque { background: color-mix(in srgb, var(--cor) 45%, transparent); border-radius: 3px; }
+#analise-codigo .marca-tipo {
+  flex: none;
+  display: inline-block;
+  line-height: 1.6;
+  padding: 1px 7px;
+  border: 1px solid var(--cor);
+  border-radius: 99px;
+  background: var(--cor);
+  color: #fff;
+  text-shadow: var(--contorno-do-texto);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* Resumo: os números em tabela, uma linha por coisa */
+#analise-codigo .ficha { border-top: 1px solid rgba(var(--white-rgb), 0.08); margin-bottom: 4px; }
+#analise-codigo .ficha-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid rgba(var(--white-rgb), 0.08);
+}
+#analise-codigo .ficha-texto { display: flex; flex-direction: column; min-width: 0; }
+#analise-codigo .ficha-rotulo { font-size: 13px; color: var(--text); }
+#analise-codigo .ficha-detalhe { font-size: 11px; color: var(--text-muted); }
+#analise-codigo .ficha-valor { font-size: 18px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+

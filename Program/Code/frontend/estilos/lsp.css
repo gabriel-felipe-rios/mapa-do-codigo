@@ -1,0 +1,23 @@
+/* ── Análise › Verificação (era o LSP) ──
+   A tela usa a moldura das telas de dados (`mapas-dados.css`: `.md-pagina`, `.md-tela`);
+   aqui só o que é dela: a linha de diagnóstico com o selo ERRO/AVISO/PULADO, a lista mais
+   larga e a coluna de código de 40%, como no preview aceito (D45a). */
+.lsp-quando { font-size: 12px; opacity: .7; }
+.lsp-tela.md-tela .si-list-panel.md-col-lista { width: 380px; flex: 0 0 380px; }
+.lsp-tela .md-col-cod { flex: 0 0 40%; max-width: 40%; }
+.lsp-tela .lsp-diag-item { padding-left: 22px; }
+.lsp-diag-loc .icone-slot { display: inline-flex; width: 16px; height: 16px; vertical-align: middle; margin-right: 4px; }
+.lsp-diag-loc .icone-slot img { width: 14px; height: 14px; display: block; }
+.lsp-diag-item {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 14px;
+  border-bottom: 1px solid rgba(var(--white-rgb),0.04); cursor: pointer; transition: background var(--t);
+}
+.lsp-diag-item:hover { background: rgba(var(--white-rgb),0.05); }
+.lsp-diag-item.active { background: rgba(var(--blue-rgb),0.1); border-left: 3px solid var(--blue); }
+.lsp-diag-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+.lsp-diag-badge-error   { background: rgba(var(--red-rgb),0.2);  color: var(--red); }
+.lsp-diag-badge-warning { background: rgba(var(--amber-rgb),0.2); color: var(--amber); }
+.lsp-diag-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.lsp-diag-msg { font-size: 12px; color: var(--text); }
+.lsp-diag-loc { font-size: 11px; color: var(--text-muted); font-family: monospace; }
+.ts-code-line.lsp-highlight { background: rgba(var(--red-rgb),0.08); border-left-color: var(--red); }

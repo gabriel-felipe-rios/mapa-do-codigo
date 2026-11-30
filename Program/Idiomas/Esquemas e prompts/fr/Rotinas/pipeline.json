@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "properties": {
+    "passos": {
+      "type": "array",
+      "description": "Une entrée pour CHAQUE étape numérotée sans «já descrito», sans en sauter aucune et sans inventer.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "frase": {
+            "type": "string",
+            "description": "Ce qui se passe à ce point du flux, au maximum 15 mots. Ne répète pas les noms de fichier. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cadeias": {
+      "type": "array",
+      "description": "Une entrée, avec le numéro 1 — ou vide, si l'étiquette dit que le nom et le résumé existent déjà.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "nome": {
+            "type": "string",
+            "description": "Ce qui déclenche la chaîne, au maximum 4 mots. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+          },
+          "resumo": {
+            "type": "string",
+            "description": "Ce que fait la chaîne de bout en bout, en une ou deux phrases. Ne répète pas les noms de fichier. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "resumo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "passos",
+    "cadeias"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "properties": {
+    "passos": {
+      "type": "array",
+      "description": "每个没有 «já descrito» 的编号步骤「各」一条，不跳过任何一个，也不编造。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "frase": {
+            "type": "string",
+            "description": "流程在这一点发生了什么，最多 40 个字。不重复文件名。 无论依据是什么语言，都用简体中文书写。"
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cadeias": {
+      "type": "array",
+      "description": "一条，编号为 1 — 如果标签说名称和摘要已存在，则为空。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "nome": {
+            "type": "string",
+            "description": "触发该链的是什么，最多 10 个字。 无论依据是什么语言，都用简体中文书写。"
+          },
+          "resumo": {
+            "type": "string",
+            "description": "该链从头到尾做什么，一两句话。不重复文件名。 无论依据是什么语言，都用简体中文书写。"
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "resumo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "passos",
+    "cadeias"
+  ],
+  "additionalProperties": false
+}

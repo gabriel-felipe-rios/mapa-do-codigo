@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "definicao": {
+      "type": "string",
+      "description": "Ein Satz, höchstens 25 Wörter, der sagt, was der Begriff in DIESEM Projekt bedeutet. Ohne Anführungszeichen, ohne Titel, ohne den Begriff allein zu wiederholen. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+    },
+    "topico": {
+      "type": "string",
+      "enum": [
+        "Tela",
+        "Processo",
+        "Peça do código",
+        "Dado",
+        "Estado",
+        "Configuração",
+        "Integração",
+        "Conceito"
+      ],
+      "description": "Das Thema des Begriffs, aus der festen Liste."
+    }
+  },
+  "required": [
+    "definicao",
+    "topico"
+  ],
+  "additionalProperties": false
+}

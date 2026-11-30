@@ -1,0 +1,4 @@
+# .bat/.cmd guardados exatamente como estão (CRLF): com LF o cmd do Windows erra os saltos (goto/call)
+# e roda linhas soltas. -text vale também para quem baixa o arquivo avulso pelo GitHub (Raw).
+*.bat -text
+*.cmd -text

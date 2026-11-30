@@ -1,0 +1,1 @@
+Ein Dokument, das dem externen Assistenten eine **Art von Arbeit** beibringt. Jede Skill ist ein **Ordner**; das Einschalten in einem Projekt kopiert den ganzen Ordner, wobei die **Hauptdatei** in `SKILL.md` umbenannt wird. Die Hauptdatei trägt die **Beschreibung** in der Kopfzeile — danach entscheidet der Assistent, wann er sie nutzt.

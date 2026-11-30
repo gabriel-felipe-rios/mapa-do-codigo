@@ -1,0 +1,88 @@
+I need a LOCAL MCP, WITH THE CODE IN THE FOLDER, for my coding assistant's library.
+
+In this type (local), the server code lives INSIDE the item's folder. Turning
+the MCP on in a project copies the whole folder into it and registers the
+server; turning it off removes the registration and deletes the copy.
+
+Deliver a FOLDER with this shape:
+
+  <MCP name>/
+    mcp.json         (required, at the root — it is what makes the folder an MCP)
+    Descrição.md     (keep this exact file name — what the library shows: what it does and what it does NOT do)
+    servidor.py      (and whatever else the server needs)
+
+FORMAT RULES
+
+1. mcp.json has these fields. The field names and the "tipo" value are fixed
+   and stay exactly as below:
+
+     "nome"               equal to the folder name, letter by letter
+     "versao"             free text
+     "descricao"          one sentence, shown in the library
+     "tipo"               "local"
+     "comando"            the executable that launches the server (python, node…)
+     "args"               the command line — at least one item with ${PASTA}
+     "env"                environment variables of the process (optional)
+     "pasta_do_programa"  "" — the program fills it in, in the copy
+
+   Minimal example:
+
+     {
+       "nome": "My MCP",
+       "versao": "1",
+       "descricao": "One sentence saying what it answers.",
+       "tipo": "local",
+       "comando": "python",
+       "args": ["${PASTA}/servidor.py"],
+       "env": {},
+       "pasta_do_programa": ""
+     }
+
+2. Never write "command", "url" or "type" in the manifest: the registry format
+   is derived from "tipo", and the program is the one that builds it.
+
+3. ${PASTA} becomes the absolute path of the COPY inside the project. Never
+   write a machine path in the manifest: the copy's destination is configurable,
+   and the template must work in any program folder.
+
+4. Passwords and tokens NEVER go in the manifest. Write ${VARIABLE_NAME} and say,
+   in Descrição.md, which environment variable I need to create — the program
+   resolves it from the variable with the same name when turning it on, and
+   refuses if it is missing.
+
+5. The "configuracao" block is optional — without it the MCP is complete. If it
+   declares "ferramentas", the screen only LISTS them. Only declare
+   "lista_de_ligadas" (the --enabled) if YOUR server knows how to read that
+   argument: it is an invention of this program, not of the protocol, and a
+   server that does not understand it dies when it receives it.
+
+6. The server is MCP stdio: it reads JSON-RPC from stdin, one message per line,
+   and answers on stdout. It handles initialize (with "protocolVersion":
+   "2024-11-05"), notifications/initialized, ping, tools/list and tools/call.
+
+7. The server reconfigures stdout and stdin to utf-8 right at the start
+   (stream.reconfigure(encoding='utf-8', errors='replace')). Without that, on
+   Windows, tools/list kills the process without any message.
+
+8. A tool error comes back as TEXT in the answer; no exception escapes the main
+   loop.
+
+9. Each tool's description starts by saying WHAT it answers about — it is what
+   the model reads to decide whether to call it.
+
+10. The registry key is the folder name in lowercase, with hyphens and without
+    accents, and it goes into the address of each tool
+    (mcp__<key>__<tool>). Choose the name first: renaming the folder later
+    changes all the addresses.
+
+11. __pycache__, .git, node_modules and .venv do not go along in the copy — do
+    not count on them on the other side.
+
+WHERE I WILL SAVE IT
+  User data/MCPs/<MCP name>/
+
+Give me the content of each file, saying the name of each one. What I need is at the end of this message.
+
+════════ WHAT I NEED NOW ════════
+What the server should do — the tools it exposes and what each one answers:
+

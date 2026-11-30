@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "该组负责程序的哪一部分，二到五个词。当 Pedido 说名称和摘要已存在时为空。 无论依据是什么语言，都用简体中文书写。"
+    },
+    "resumo": {
+      "type": "string",
+      "description": "该组做什么，两三句话，不含文件名。当 Pedido 说名称和摘要已存在时为空。 无论依据是什么语言，都用简体中文书写。"
+    },
+    "ligacoes": {
+      "type": "array",
+      "description": "每条带编号的连接「各」一条，不跳过任何一条，也不编造编号。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "连接的编号，与列表中完全一致。"
+          },
+          "frase": {
+            "type": "string",
+            "description": "该组用另一组做什么，最多 50 个字。 无论依据是什么语言，都用简体中文书写。"
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "nome",
+    "resumo",
+    "ligacoes"
+  ],
+  "additionalProperties": false
+}

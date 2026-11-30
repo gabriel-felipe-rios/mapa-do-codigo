@@ -1,0 +1,1 @@
+Un documento che insegna all'assistente esterno a fare un **tipo di lavoro**. Ogni skill è una **cartella**; attivarla in un progetto copia l'intera cartella, con il **principale** rinominato in `SKILL.md`. Il principale porta la **descrizione** nell'intestazione — è da questa che l'assistente decide quando usarla.

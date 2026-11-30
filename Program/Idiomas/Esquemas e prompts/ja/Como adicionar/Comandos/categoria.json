@@ -1,0 +1,13 @@
+{
+  "ordem": 2,
+  "nome": "コマンド",
+  "icone": "⌨️",
+  "destino": "User data/Comandos/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 コマンドのプロンプトをコピー",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "できあがったら `User data/Comandos/` に置いてください。",
+  "apoio": null
+}

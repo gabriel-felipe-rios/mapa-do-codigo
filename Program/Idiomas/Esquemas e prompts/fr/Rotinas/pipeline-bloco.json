@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "De quelle partie du programme le groupe s'occupe, de deux à cinq mots. Vide quand le Pedido dit que le nom et le résumé existent déjà. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+    },
+    "resumo": {
+      "type": "string",
+      "description": "Ce que fait le groupe, en deux ou trois phrases, sans noms de fichier. Vide quand le Pedido dit que le nom et le résumé existent déjà. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+    },
+    "ligacoes": {
+      "type": "array",
+      "description": "Une entrée pour CHAQUE lien numéroté, sans en sauter aucun et sans inventer de numéro.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "Le numéro du lien, exactement comme dans la liste."
+          },
+          "frase": {
+            "type": "string",
+            "description": "À quoi ce groupe utilise l'autre, au maximum 20 mots. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "nome",
+    "resumo",
+    "ligacoes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,51 @@
+Ich brauche eine BASISANWEISUNG für die Bibliothek meines Code-Assistenten.
+
+Eine BASISANWEISUNG ist die CLAUDE.md / AGENTS.md, die ein neues Projekt
+bekommt: die Datei, die der Assistent beim Öffnen des Projekts zuerst liest.
+Sie sagt, wie man das Projekt versteht, ohne alles neu zu lesen, und wo steht,
+was schon entschieden ist — sie verweist auf die Entscheidungen, sie speichert
+sie nicht.
+
+Liefere EINE lose .md-Datei:
+
+  <Name der Basisanweisung>.md
+
+FORMATREGELN
+
+1. Es ist EINE Datei, kein Ordner. In dieser Kategorie ist das Element die .md
+   selbst; ein Ordner hier drin ist nur eine Schublade zum Ordnen und wird nie
+   zum Element.
+
+2. Der Dateiname (ohne .md) ist der Name, der auf dem Bildschirm erscheint. Er
+   darf Großbuchstaben, Akzente und Leerzeichen haben — er ist ein Anzeigename,
+   kein Bezeichner.
+
+3. Daneben gibt es keine Descrição.md. Die Beschreibung auf der Karte ist die
+   ERSTE Zeile der Datei selbst, die nicht mit # beginnt, nach 200 Zeichen
+   abgeschnitten. Beginne deshalb mit einem "# Titel" und direkt darunter einem
+   Satz, der sagt, was diese Datei ist.
+
+4. Beim Einschalten in einem Projekt geht die Datei ins STAMMVERZEICHNIS des
+   Projekts, mit dem Namen, den der Assistent erwartet (CLAUDE.md bei Claude
+   Code, AGENTS.md bei anderen) — den Namen entscheidet der Assistent des
+   Projekts, nicht der Name deiner Datei.
+
+5. Einmal kopiert, gehört die Basisanweisung dem Projekt: der Benutzer
+   bearbeitet sie dort, und Ausschalten löscht sie nicht. Schreibe einen Text,
+   der richtig bleibt, wenn das Projekt wächst — wie man das Projekt versteht
+   und wo man sucht, nicht den heutigen Stand.
+
+6. Die Vorlage, die mit dem Programm kommt, ist User data/Instruções
+   base/Instrução base padrão.md: ein Absatz, der sagt, was die Datei ist, die
+   Werkzeuge, die der Assistent befragen soll, bevor er das Projekt durchsucht,
+   eine Tabelle "Bevor… | Lies", die auf die Entscheidungsgrundlagen verweist,
+   und was am Ende festzuhalten ist.
+
+WO ICH ES SPEICHERE
+  User data/Instruções base/<Name der Basisanweisung>.md
+
+Gib mir den Inhalt jeder Datei und nenne jeweils ihren Namen. Was ich brauche, steht am Ende dieser Nachricht.
+
+════════ WAS ICH JETZT BRAUCHE ════════
+Was das Projekt ist — die Art des Projekts, und was der Assistent wissen muss, um daran zu arbeiten:
+

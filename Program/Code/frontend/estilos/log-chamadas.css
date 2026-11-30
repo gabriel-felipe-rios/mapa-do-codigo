@@ -1,0 +1,78 @@
+/* ── Log de chamadas: Automação › Log do LM Studio (e, na Fase 07, a aba MCP) ──
+   Cada chamada é uma linha que abre em duas colunas: «O programa mandou» e
+   «O modelo respondeu». Vem do desenho aprovado (Preview 06-mcp-aba-nova…);
+   as duas telas usam as MESMAS classes `.mcp-*`, de propósito — um log só, em
+   dois lugares. Só token, nunca hex solto. */
+.mcp-tela { flex: 1; overflow-y: auto; padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 18px; }
+.mcp-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.mcp-cab h2 { font-size: 22px; margin: 0; }
+.mcp-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.6; max-width: 640px; }
+.mcp-barra { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 11px 14px; background: rgba(var(--black-rgb),0.2); border-radius: 6px; }
+.mcp-barra .busca { background: var(--surface-dark); border: 1px solid rgba(var(--white-rgb),0.12); border-radius: 6px; padding: 6px 11px; font-size: 13px; color: var(--text); min-width: 240px; }
+.mcp-barra .espaco { flex: 1; }
+.mcp-chip { background: rgba(var(--white-rgb),0.08); border: 1px solid rgba(var(--white-rgb),0.13); border-radius: 14px; color: var(--text-muted); font-size: 12px; padding: 4px 12px; cursor: pointer; }
+.mcp-chip.on { background: rgba(var(--blue-rgb),0.2); border-color: var(--blue); color: var(--text); }
+.mcp-log { display: flex; flex-direction: column; gap: 10px; }
+.mcp-grupo { background: var(--surface); border: 1px solid rgba(var(--white-rgb),0.07); border-radius: var(--radius); overflow: hidden; }
+.mcp-grupo-h { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 9px 14px; cursor: pointer; font-size: 12px; }
+.mcp-grupo-h:hover { background: rgba(var(--white-rgb),0.03); }
+.mcp-grupo-h .seta { color: var(--text-muted); width: 10px; }
+.mcp-grupo-h .hora { color: var(--text-muted); font-family: Consolas, monospace; }
+.mcp-grupo-h .nome { font-weight: 700; font-family: Consolas, monospace; font-size: 12.5px; min-width: 130px; }
+.mcp-grupo-h .res { color: var(--text-muted); font-family: Consolas, monospace; font-size: 11.5px; flex: 1; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mcp-grupo-h .dim { color: var(--text-muted); font-size: 12px; }
+.mcp-st { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.mcp-st.ok { color: var(--mint); background: rgba(var(--green-rgb),0.14); }
+.mcp-st.erro { color: var(--red); background: rgba(var(--red-rgb),0.16); }
+.mcp-st.parte { color: var(--amber); background: rgba(var(--amber-rgb),0.16); }
+.mcp-corpo { display: none; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px 14px 36px; }
+.mcp-grupo.open .mcp-corpo { display: grid; }
+.mcp-col .rot { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 5px; display: flex; gap: 8px; align-items: center; }
+.mcp-col pre { background: var(--surface-dark); border-radius: 6px; padding: 10px 12px; font-family: Consolas, monospace; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; margin: 0; max-height: 360px; overflow: auto; }
+.mcp-acoes { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+.mcp-vazio { padding: 22px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
+.lm-info { background: rgba(var(--white-rgb),0.05); border: 1px solid rgba(var(--white-rgb),0.12); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+.lm-estado { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+.lm-estado.ok { color: var(--mint); background: rgba(var(--green-rgb),0.14); }
+.lm-estado.fora { color: var(--text-muted); background: rgba(var(--white-rgb),0.08); }
+@media (max-width: 900px) { .mcp-corpo { grid-template-columns: 1fr; padding-left: 14px; } }
+
+/* ── Aba MCP (Fase 07): o que o Log do LM Studio não usa ── */
+.mcp-sw { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); cursor: pointer; user-select: none; }
+.mcp-sw i { width: 30px; height: 16px; border-radius: 99px; background: rgba(var(--white-rgb),0.18); position: relative; flex-shrink: 0; }
+.mcp-sw i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.mcp-sw.on i { background: var(--green); }
+.mcp-sw.on i::after { left: 16px; }
+.mcp-proj { font-size: 11px; background: rgba(var(--blue-rgb),0.14); border: 1px solid rgba(var(--blue-rgb),0.35); color: var(--sky-light); border-radius: 99px; padding: 1px 9px; }
+.mcp-st.vel { color: var(--amber); background: rgba(var(--amber-rgb),0.16); }
+.mcp-st.mask { color: var(--purple, #b6acff); background: rgba(var(--purple-rgb),0.18); }
+.mcp-caixa { min-width: 170px; height: 30px; }
+.mcp-caixa.vazia { opacity: .35; filter: grayscale(1); }
+.mcp-fluxo { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+.mcp-fluxo .cx { background: var(--surface-dark); border: 1px solid rgba(var(--white-rgb),0.14); border-radius: 8px; padding: 12px 14px; min-width: 190px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.mcp-fluxo .cx.prog { border-color: rgba(var(--teal-rgb),0.5); }
+.mcp-fluxo .cx b { font-size: 13px; }
+.mcp-fluxo .cx span { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+.mcp-fluxo .sa { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); font-size: 11px; gap: 2px; }
+.mcp-fluxo .sa i { font-style: normal; font-size: 18px; }
+.mcp-passos { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.mcp-passo { background: var(--surface-dark); border: 1px solid rgba(var(--white-rgb),0.07); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
+.mcp-passo .h { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
+.mcp-passo .h span { width: 22px; height: 22px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; font-size: 12px; }
+.mcp-passo p { font-size: 12px; color: var(--text-muted); line-height: 1.55; margin: 0; }
+.mcp-passo pre { background: rgba(var(--black-rgb),0.3); border-radius: 5px; padding: 6px 8px; font-family: Consolas, monospace; font-size: 11px; margin: 0; white-space: pre-wrap; }
+.mcp-grupos { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 10px; }
+.mcp-grupos .g { background: var(--surface-dark); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+.mcp-grupos .g .t { display: flex; flex-wrap: wrap; gap: 5px; }
+.mcp-grupos .g .t span { font-family: Consolas, monospace; font-size: 11.5px; background: rgba(var(--white-rgb),0.07); border-radius: 4px; padding: 2px 7px; }
+@media (max-width: 900px) { .mcp-passos { grid-template-columns: 1fr; } }
+
+/* As caixas de seleção da aba MCP: o `select` nativo vem claro; aqui seguem o campo escuro do programa. */
+.mcp-barra select, #cmcp-log-dias, #cmcp-mcp_aviso_frescor {
+  background: var(--surface-dark); color: var(--text); border: 1px solid rgba(var(--white-rgb),0.12);
+  border-radius: 6px; padding: 5px 9px; font-size: 12.5px; font-family: inherit; cursor: pointer; outline: none;
+}
+.mcp-barra select:hover:not(:disabled), #cmcp-log-dias:hover, #cmcp-mcp_aviso_frescor:hover { border-color: rgba(var(--white-rgb),0.25); }
+.mcp-barra select:focus, #cmcp-log-dias:focus, #cmcp-mcp_aviso_frescor:focus { border-color: var(--blue); }
+.mcp-barra select:disabled { cursor: default; }
+.mcp-barra select option, #cmcp-log-dias option, #cmcp-mcp_aviso_frescor option { background: var(--surface-dark); color: var(--text); }

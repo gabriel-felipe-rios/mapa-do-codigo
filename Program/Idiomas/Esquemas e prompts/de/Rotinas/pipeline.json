@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "properties": {
+    "passos": {
+      "type": "array",
+      "description": "Ein Eintrag für JEDEN nummerierten Schritt ohne «já descrito», ohne einen zu überspringen und ohne zu erfinden.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "frase": {
+            "type": "string",
+            "description": "Was an dieser Stelle des Flusses passiert, höchstens 15 Wörter. Wiederholt keine Dateinamen. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cadeias": {
+      "type": "array",
+      "description": "Ein Eintrag mit der Nummer 1 — oder leer, wenn die Beschriftung sagt, dass Name und Zusammenfassung schon existieren.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer"
+          },
+          "nome": {
+            "type": "string",
+            "description": "Was die Kette auslöst, höchstens 4 Wörter. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+          },
+          "resumo": {
+            "type": "string",
+            "description": "Was die Kette von Anfang bis Ende tut, in einem oder zwei Sätzen. Wiederholt keine Dateinamen. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "resumo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "passos",
+    "cadeias"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,44 @@
+Mi serve una SKILL per la libreria del mio assistente di programmazione.
+
+Questa skill ha un FILE PRINCIPALE E FILE DI SUPPORTO: il file principale è
+breve e dice quando aprire ciascun file di supporto che sta con lui nella
+cartella.
+
+Consegna una CARTELLA con questa forma:
+
+  <Nome della skill>/
+    <nome-skill>.md      (il file PRINCIPALE: stesso nome della cartella,
+                          minuscolo, senza accenti, trattino al posto degli
+                          spazi — è quello che diventa SKILL.md nella copia)
+    <supporto>.md        (quanti ne servono, con qualsiasi nome)
+    scripts/ …           (facoltativo — una sottocartella va insieme nella copia)
+
+REGOLE DI FORMATO
+
+1. Il file principale ha un'intestazione YAML con "name:" (lo stesso slug del
+   nome della cartella) e "description:" (cosa fa la skill e QUANDO usarla — è
+   da questo campo che l'assistente decide da solo se attivarla). I file di
+   supporto possono avere o no un'intestazione.
+
+2. Il file principale è l'INDICE della skill: per ogni file di supporto, dice il
+   nome del file e QUANDO aprirlo. Ogni file di supporto compare in
+   quell'indice.
+
+3. Il nome della cartella è il nome che appare sullo schermo. Può avere
+   maiuscole, accenti e spazi — è un nome da mostrare, non un identificatore.
+
+4. Quando la skill viene attivata in un progetto, l'intera cartella è copiata
+   nella cartella delle skill dell'assistente (in Claude Code,
+   .claude/skills/<slug>/): il file principale diventa SKILL.md, il resto va con
+   i nomi che ha.
+
+5. Non scrivere niente fuori dalla cartella.
+
+DOVE LO SALVERÒ
+  User data/Skills/<Nome della skill>/
+
+Dammi il contenuto di ogni file, dicendo il nome di ciascuno. Ciò di cui ho bisogno è alla fine di questo messaggio.
+
+════════ CIÒ DI CUI HO BISOGNO ORA ════════
+Argomento della skill — cosa deve fare:
+

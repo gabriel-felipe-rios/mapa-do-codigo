@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "Which part of the program the group takes care of, two to five words. Empty when the Pedido says the name and summary already exist. Write it in English, whatever the language of the evidence."
+    },
+    "resumo": {
+      "type": "string",
+      "description": "What the group does, in two or three sentences, without file names. Empty when the Pedido says the name and summary already exist. Write it in English, whatever the language of the evidence."
+    },
+    "ligacoes": {
+      "type": "array",
+      "description": "One entry for EACH numbered link, without skipping any and without inventing a number.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "The link's number, exactly as it came in the list."
+          },
+          "frase": {
+            "type": "string",
+            "description": "What this group uses the other one for, at most 20 words. Write it in English, whatever the language of the evidence."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "nome",
+    "resumo",
+    "ligacoes"
+  ],
+  "additionalProperties": false
+}

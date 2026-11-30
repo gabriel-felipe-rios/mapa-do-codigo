@@ -1,0 +1,63 @@
+I need a HOOK for my coding assistant's library — a command that runs by itself at the right moment.
+
+Deliver a FOLDER with this shape:
+
+  <Hook name>/
+    Descrição.md        (required — keep this exact file name)
+    hook.json           (required)
+    <script>            (optional: what the command runs, if it is not a ready-made command)
+
+FORMAT RULES
+
+1. Descrição.md is what the program reads to build the card on screen:
+
+     # <Item name>
+
+     <one sentence saying what it does>
+
+   The FIRST line that does not start with # is the description that appears on
+   screen, and it is cut at 200 characters. Write a single direct sentence.
+
+2. hook.json says WHEN it runs and WHAT it runs, in a neutral format the program
+   translates for each assistant. The key names are fixed and stay exactly as
+   below:
+
+     {
+       "evento": "PostToolUse",
+       "ferramentas": "Edit|Write",
+       "comando": "sh format.sh",
+       "tempo_limite": 30
+     }
+
+   - "evento" (event) is one of these (choose the one that fits):
+       PreToolUse        before using a tool (can refuse the use)
+       PostToolUse       after using a tool
+       UserPromptSubmit  when sending a message (can refuse)
+       Stop              when the answer finishes
+       SessionStart      when the session opens
+       Notification      when asking for attention
+   - "ferramentas" (tools) is optional: the tool names separated by |
+     (Read, Edit, Write, Bash…). Without it, it applies to all of them.
+   - "comando" (command) is what runs. If it calls a script in the folder, write
+     only the file NAME (e.g.: "python block-env.py"): when turning it on, the
+     program copies the script to the project and swaps the name for the right
+     path.
+   - "tempo_limite" (time limit) is optional, in seconds.
+
+3. The command receives, on standard input, a JSON with what the assistant was
+   about to do (for example tool_input.file_path). To REFUSE the use in a
+   PreToolUse, the script exits with code 2 and writes the reason to standard
+   error.
+
+4. The folder name is the name that appears on screen. It can have capitals,
+   accents and spaces. The script name must be lowercase, without accents and
+   without spaces.
+
+WHERE I WILL SAVE IT
+  User data/Hooks/<Hook name>/
+
+Give me the content of each file, saying the name of each one. What I need is at the end of this message.
+
+════════ WHAT I NEED NOW ════════
+What the hook should do:
+

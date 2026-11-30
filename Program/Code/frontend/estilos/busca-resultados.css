@@ -1,0 +1,19 @@
+/* Painel de resultados da busca (Por nome, Por conteúdo e Semântico), igual em todas as abas. */
+.busca-resultados { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 16px; }
+.busca-aviso { padding: 6px 8px 10px; font-size: 12px; color: var(--text-muted); }
+.busca-vazia { padding: 14px 8px; font-size: 13px; color: var(--text-muted); }
+.busca-linha {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 7px 8px; border-radius: 8px; cursor: pointer;
+}
+.busca-linha:hover { background: rgba(var(--white-rgb), 0.07); }
+.busca-icone {
+  flex: none; width: 18px; height: 18px; margin-top: 2px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.busca-icone .icone-svg { width: 16px; height: 16px; display: block; }
+.busca-texto { min-width: 0; flex: 1; }
+.busca-nome { font-size: 13px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.busca-caminho { font-size: 11.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.busca-trecho { font-size: 12px; color: var(--text-muted); white-space: pre-wrap; word-break: break-word; margin-top: 2px; }
+.busca-detalhe { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }

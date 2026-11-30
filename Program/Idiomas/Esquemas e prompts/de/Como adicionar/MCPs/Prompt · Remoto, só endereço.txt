@@ -1,0 +1,81 @@
+Ich brauche einen ENTFERNTEN MCP (nur Adresse) für die Bibliothek meines Code-Assistenten.
+
+Bei diesem Typ (entfernt) läuft KEIN Prozess auf meinem Rechner: der externe
+Assistent spricht direkt mit einer HTTP-Adresse, und der Server steht auf dem
+Computer von jemand anderem. Es ist der einzige der drei Typen, bei dem meine
+Daten den Rechner verlassen.
+
+Liefere einen ORDNER in dieser Form:
+
+  <Name des MCP>/
+    mcp.json         (Pflicht, im Stammverzeichnis)
+    Descrição.md     (behalte genau diesen Dateinamen — wem die Adresse gehört, was sie empfängt, was sie zurückgibt)
+
+FORMATREGELN
+
+1. Die mcp.json hat diese Felder. Die Feldnamen und der Wert von "tipo" sind
+   fest und bleiben genau wie unten:
+
+     "nome"        gleich dem Ordnernamen, Buchstabe für Buchstabe
+     "versao"      freier Text
+     "descricao"   ein Satz, in der Bibliothek angezeigt
+     "tipo"        "remoto"
+     "transporte"  "http" oder "sse" — und nur diese beiden
+     "url"         die Adresse, mit https
+     "headers"     bei jedem Aufruf gesendete Header (optional)
+
+   Beispiel:
+
+     {
+       "nome": "Entfernter Dienst",
+       "versao": "1",
+       "descricao": "Fragt den Firmenkatalog ab. Die Daten verlassen diesen Rechner.",
+       "tipo": "remoto",
+       "transporte": "http",
+       "url": "https://mcp.beispiel.com/v1",
+       "headers": { "Authorization": "Bearer ${MEIN_DIENST_TOKEN}" }
+     }
+
+2. Schreibe nie "command", "args", "type" oder "env" ins Manifest. Das Format
+   der Registrierung wird aus "tipo" abgeleitet. Und "transporte" ist nicht
+   "type": das "type" der Registrierung schreibt das Programm.
+
+3. Nutze https. Eine http-Adresse schickt den Authentifizierungs-Header im
+   Klartext.
+
+4. Passwort und Token NIE ausgeschrieben: das Programm VERWEIGERT, ein
+   entferntes Manifest einzuschalten, wenn der Wert in einem
+   Authentifizierungs-Header steht (Authorization, X-Api-Key, jeder Name mit
+   token, secret, password, api-key…). Schreibe "Bearer ${VARIABLENNAME}" oder
+   "${VARIABLENNAME}" und sage in der Descrição.md, welche Umgebungsvariable ich
+   anlegen muss.
+
+5. Nutze kein ${PASTA}: ein entfernter Server kann einen Pfad meines Rechners
+   nicht nutzen. Und schreibe nie einen Rechnerpfad ins Manifest.
+
+6. Deklariere weder "campos" noch "lista_de_ligadas": ein entfernter Server
+   bekommt keine Befehlszeilenargumente, und die Auswahl käme nirgendwo an.
+   "ferramentas" darf hinein, nur damit der Bildschirm listet, was die Adresse
+   anbietet. Eine Option des Dienstes gehört in die "url" oder in die
+   "headers", fest im Manifest.
+
+7. Ein Dienst, der beide Formen anbietet (npx-Paket und gehostete Adresse), sind
+   hier zwei Elemente: ein "comando" und ein "remoto". Mische die Felder der
+   beiden nicht.
+
+8. Der Schlüssel der Registrierung ist der Ordnername kleingeschrieben, mit
+   Bindestrich und ohne Akzente, und er geht in die Adresse jedes Werkzeugs ein
+   (mcp__<schlüssel>__<werkzeug>). Den Ordner später umzubenennen ändert alle
+   Adressen.
+
+9. Sage in der Descrição.md, wem die Adresse gehört und was diesen Rechner
+   verlässt.
+
+WO ICH ES SPEICHERE
+  User data/MCPs/<Name des MCP>/
+
+Gib mir den Inhalt jeder Datei und nenne jeweils ihren Namen. Was ich brauche, steht am Ende dieser Nachricht.
+
+════════ WAS ICH JETZT BRAUCHE ════════
+Welcher Dienst — die Adresse, wem sie gehört, was sie empfängt und was sie zurückgibt:
+

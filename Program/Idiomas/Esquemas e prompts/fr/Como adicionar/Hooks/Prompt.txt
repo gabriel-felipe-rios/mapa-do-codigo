@@ -1,0 +1,64 @@
+J'ai besoin d'un HOOK pour la bibliothèque de mon assistant de code — une commande qui s'exécute toute seule au bon moment.
+
+Livrez un DOSSIER avec cette forme :
+
+  <Nom du hook>/
+    Descrição.md        (obligatoire — gardez exactement ce nom de fichier)
+    hook.json           (obligatoire)
+    <script>            (facultatif : ce que la commande exécute, si ce n'est pas une commande toute faite)
+
+RÈGLES DU FORMAT
+
+1. Le Descrição.md est ce que le programme lit pour construire la carte à l'écran :
+
+     # <Nom de l'élément>
+
+     <une phrase qui dit ce qu'il fait>
+
+   La PREMIÈRE ligne qui ne commence pas par # est la description qui apparaît à
+   l'écran, et elle est coupée à 200 caractères. Écrivez une seule phrase,
+   directe.
+
+2. Le hook.json dit QUAND il s'exécute et CE QU'il exécute, dans un format
+   neutre que le programme traduit pour chaque assistant. Les noms des clés sont
+   fixes et restent exactement comme ci-dessous :
+
+     {
+       "evento": "PostToolUse",
+       "ferramentas": "Edit|Write",
+       "comando": "sh formater.sh",
+       "tempo_limite": 30
+     }
+
+   - "evento" (événement) est l'un de ceux-ci (choisissez celui qui convient) :
+       PreToolUse        avant d'utiliser un outil (peut refuser l'utilisation)
+       PostToolUse       après avoir utilisé un outil
+       UserPromptSubmit  à l'envoi d'un message (peut refuser)
+       Stop              à la fin de la réponse
+       SessionStart      à l'ouverture de la session
+       Notification      lors d'une demande d'attention
+   - "ferramentas" (outils) est facultatif : les noms des outils séparés par |
+     (Read, Edit, Write, Bash…). Sans lui, cela vaut pour tous.
+   - "comando" (commande) est ce qui s'exécute. S'il appelle un script du
+     dossier, écrivez seulement le NOM du fichier (ex. : "python bloquer-env.py") :
+     à l'activation, le programme copie le script dans le projet et remplace le
+     nom par le bon chemin.
+   - "tempo_limite" (délai maximal) est facultatif, en secondes.
+
+3. La commande reçoit, sur l'entrée standard, un JSON avec ce que l'assistant
+   s'apprêtait à faire (par exemple tool_input.file_path). Pour REFUSER
+   l'utilisation dans un PreToolUse, le script sort avec le code 2 et écrit la
+   raison sur la sortie d'erreur.
+
+4. Le nom du dossier est le nom qui apparaît à l'écran. Il peut avoir des
+   majuscules, des accents et des espaces. Le nom du script doit être en
+   minuscules, sans accents et sans espaces.
+
+OÙ JE VAIS L'ENREGISTRER
+  User data/Hooks/<Nom du hook>/
+
+Donnez-moi le contenu de chaque fichier, en indiquant le nom de chacun. Ce dont j'ai besoin se trouve à la fin de ce message.
+
+════════ CE DONT J'AI BESOIN MAINTENANT ════════
+Ce que le hook doit faire:
+

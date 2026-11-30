@@ -1,0 +1,49 @@
+Necesito una INSTRUCCIÓN BASE para la biblioteca de mi asistente de código.
+
+Una INSTRUCCIÓN BASE es el CLAUDE.md / AGENTS.md que recibe un proyecto nuevo:
+el archivo que el asistente lee primero al abrir el proyecto. Dice cómo
+entender el proyecto sin releerlo todo, y dónde está lo que ya se decidió —
+apunta a las decisiones, no las guarda.
+
+Entregue UN archivo .md, suelto:
+
+  <Nombre de la instrucción base>.md
+
+REGLAS DEL FORMATO
+
+1. Es UN archivo, no una carpeta. En esta categoría el elemento es el propio .md;
+   una carpeta aquí dentro es solo un cajón para organizar, y nunca se convierte
+   en elemento.
+
+2. El nombre del archivo (sin el .md) es el nombre que aparece en la pantalla.
+   Puede tener mayúsculas, tildes y espacios — es un nombre de visualización, no
+   un identificador.
+
+3. No hay Descrição.md al lado. La descripción que aparece en la tarjeta es la
+   PRIMERA línea del propio archivo que no empieza con #, cortada en 200
+   caracteres. Por eso ábralo con un "# Título" y, justo debajo, una frase que
+   diga qué es este archivo.
+
+4. Al activarla en un proyecto, el archivo va a la RAÍZ del proyecto, con el
+   nombre que espera el asistente (CLAUDE.md en Claude Code, AGENTS.md en
+   otros) — el nombre lo decide el asistente del proyecto, no el nombre de su
+   archivo.
+
+5. Una vez copiada, la instrucción base es del proyecto: el usuario la edita
+   allí, y desactivarla no la borra. Escriba un texto que siga siendo correcto
+   cuando el proyecto crezca — cómo entender el proyecto y dónde buscar, no el
+   estado de hoy.
+
+6. El modelo que viene con el programa es User data/Instruções base/Instrução
+   base padrão.md: un párrafo que dice qué es el archivo, las herramientas que
+   el asistente debe consultar antes de recorrer el proyecto, una tabla "Antes
+   de… | Lea" que apunta a las bases de decisión, y qué registrar al terminar.
+
+DÓNDE LO VOY A GUARDAR
+  User data/Instruções base/<Nombre de la instrucción base>.md
+
+Entrégueme el contenido de cada archivo, diciendo el nombre de cada uno. Lo que necesito está al final de este mensaje.
+
+════════ LO QUE NECESITO AHORA ════════
+Qué es el proyecto — el tipo de proyecto, y lo que el asistente necesita saber para trabajar en él:
+

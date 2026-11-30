@@ -1,0 +1,1 @@
+Un documento que enseña al asistente externo a hacer un **tipo de trabajo**. Cada skill es una **carpeta**; activarla en un proyecto copia la carpeta entera, con el **principal** renombrado a `SKILL.md`. El principal lleva la **descripción** en el encabezado — es por ella que el asistente decide cuándo usarla.

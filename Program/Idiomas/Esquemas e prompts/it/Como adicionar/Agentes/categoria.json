@@ -1,0 +1,13 @@
+{
+  "ordem": 7,
+  "nome": "Agenti",
+  "icone": "🤖",
+  "destino": "User data/Agentes/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 Copia prompt di agente",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "Quando è pronto, mettilo in `User data/Agentes/`.",
+  "apoio": null
+}

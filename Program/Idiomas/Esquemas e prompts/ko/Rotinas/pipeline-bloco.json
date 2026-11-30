@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "그룹이 프로그램의 어느 부분을 맡는지, 2~5단어. Pedido가 이름과 요약이 이미 있다고 하면 비움. 근거의 언어와 관계없이 한국어로 작성하세요."
+    },
+    "resumo": {
+      "type": "string",
+      "description": "그룹이 하는 일, 두세 문장, 파일 이름 없이. Pedido가 이름과 요약이 이미 있다고 하면 비움. 근거의 언어와 관계없이 한국어로 작성하세요."
+    },
+    "ligacoes": {
+      "type": "array",
+      "description": "번호가 붙은 「각」 연결마다 항목 하나. 하나도 빠뜨리지 않고, 번호를 지어내지 않음.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "연결의 번호, 목록에 온 그대로."
+          },
+          "frase": {
+            "type": "string",
+            "description": "이 그룹이 다른 그룹을 무엇에 쓰는지, 최대 20단어. 근거의 언어와 관계없이 한국어로 작성하세요."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "nome",
+    "resumo",
+    "ligacoes"
+  ],
+  "additionalProperties": false
+}

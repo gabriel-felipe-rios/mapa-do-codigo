@@ -1,0 +1,48 @@
+I need an AGENT (subagent) for my coding assistant's library.
+
+Deliver ONE loose .md file, with this shape:
+
+  <agent-name>.md
+
+    ---
+    name: <agent-name>
+    description: <what it does and WHEN to use it>
+    tools: <the tools it can use, separated by commas>
+    model: <inherit, or the model>
+    ---
+
+    <the agent's prompt>
+
+FORMAT RULES
+
+1. It is ONE file, not a folder. In this category the item is the .md itself; a
+   subfolder of User data/Agentes/ is just a drawer for organizing, and never
+   becomes an item.
+
+2. There is NO Descrição.md, and there must not be one. The description lives in
+   the header's "description:" — that is the field the external assistant reads
+   to decide on its own whether to call the subagent. Say what it does and WHEN
+   to use it (and, if it is worth it, when NOT to use it).
+
+3. An empty "tools:" does NOT mean "none": it means the agent inherits all the
+   tools. To limit it, list only the ones it needs.
+
+4. "name:" is the same as the file name, without the .md, in lowercase and with
+   hyphens — like the example that comes with the program,
+   User data/Agentes/subagente-1.md.
+
+5. The subfolder where I keep the file (Agentes/Claude/, for example) is
+   organization, not destination: where the agent goes when turned on in a
+   project is decided by the project's assistant.
+
+6. The body, after the header, is the prompt the agent receives: addressed to
+   it, in the imperative — the role, how to work and how to return the result.
+
+WHERE I WILL SAVE IT
+  User data/Agentes/<agent-name>.md
+
+Give me the content of each file, saying the name of each one. What I need is at the end of this message.
+
+════════ WHAT I NEED NOW ════════
+What the agent should do — its role, and when the orchestrator should call it:
+

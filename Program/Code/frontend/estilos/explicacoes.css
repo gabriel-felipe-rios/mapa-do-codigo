@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════════════════ Aba Explicações ══
+   A quinta aba da tela principal (`modulos/explicacoes-template.js`). O
+   desenho é o do preview aceito na discussão «Melhorias gerais do programa».
+   As cores fortes dos passos e das partes (`--cor`) são do desenho aceito: elas
+   distinguem os quatro passos e as cinco partes, não são estado. */
+
+/* Cada sub-aba rola sozinha: `.agentes-subtab-content` é overflow:hidden. */
+.ex-rolagem { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px 50px; }
+.ex-automacao { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.ex-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.ex-hero h2 { font-size: 22px; margin: 0 0 4px; }
+.ex-hero p { margin: 0; font-size: 14px; color: var(--text-muted); max-width: 660px; }
+.ex-tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(var(--blue-rgb),.5); color: var(--blue); }
+.ex-h { font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); margin: 24px 0 10px; }
+.ex-nota { font-size: 12.5px; color: var(--text-muted); margin: 8px 0; }
+
+/* ── Como funciona ── */
+.ex-fluxo { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.ex-fluxo .ex-passo { flex: 1 1 170px; }
+.ex-seta-ligacao { align-self: center; font-size: 28px; font-weight: 800; color: var(--text-muted); line-height: 1; padding: 0 2px; }
+.ex-passo { position: relative; border-radius: 16px; padding: 16px 16px 14px; border: 1px solid var(--cor); background: linear-gradient(160deg, color-mix(in srgb, var(--cor) 22%, transparent), rgba(var(--white-rgb),.02) 70%); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.ex-passo .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 15px; color: #0b0d16; background: var(--cor); margin-bottom: 10px; }
+.ex-passo h3 { font-size: 14.5px; margin: 0 0 6px; color: var(--text); }
+.ex-passo p { margin: 0; font-size: 12.8px; color: var(--text-muted); }
+.ex-passo .fita { position: absolute; right: 12px; top: 12px; font-size: 11px; font-weight: 700; color: var(--cor); }
+.ex-partes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.ex-parte { border-radius: 14px; padding: 14px 15px; border: 1px solid rgba(var(--white-rgb),.1); background: rgba(var(--white-rgb),.03); border-left: 4px solid var(--cor); }
+.ex-parte .ic { font-size: 20px; margin-bottom: 6px; }
+.ex-parte h3 { font-size: 14px; margin: 0 0 4px; }
+.ex-parte p { margin: 0; font-size: 12.8px; color: var(--text-muted); }
+
+/* ── Linguagens ── */
+.ex-cab-linguas { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-lg-chip { font: 600 12.5px system-ui; padding: 5px 11px; border-radius: 99px; background: rgba(var(--white-rgb),.06); border: 1px solid rgba(var(--white-rgb),.12); }
+.ex-heat { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 12.5px; }
+.ex-heat th { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); padding: 4px 2px; text-align: center; vertical-align: bottom; white-space: nowrap; }
+.ex-heat th.lg { text-align: left; text-transform: none; font-size: 13px; color: var(--text); letter-spacing: 0; }
+.ex-heat td { text-align: center; height: 40px; border-radius: 8px; font-weight: 700; font-size: 12px; min-width: 84px; padding: 4px; }
+.ex-heat td.lgc { text-align: left; font-weight: 800; font-size: 13.5px; background: none; color: var(--text); white-space: nowrap; min-width: 130px; padding-right: 10px; }
+.ex-tem { background: rgba(var(--green-rgb),.32); color: var(--green); }
+.ex-parc { background: rgba(var(--amber-rgb),.26); color: var(--amber); }
+.ex-nao { background: rgba(var(--white-rgb),.035); color: var(--text-muted); }
+.ex-leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-muted); margin: 8px 0; }
+.ex-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+.ex-leg-tem { background: rgba(var(--green-rgb),.35); }
+.ex-leg-parc { background: rgba(var(--amber-rgb),.28); }
+.ex-leg-nao { background: rgba(var(--white-rgb),.06); }
+.ex-scroll { overflow-x: auto; padding-bottom: 4px; }
+
+/* ── Cartões de definição (Linguagens e Como adicionar) ── */
+.ex-def { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.ex-def .ex-card { border-radius: 14px; padding: 14px 16px; border: 1px solid rgba(var(--white-rgb),.1); background: rgba(var(--white-rgb),.03); }
+.ex-def h3 { font-size: 15px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.ex-def h3 .sym { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; background: rgba(var(--blue-rgb),.2); color: var(--blue); }
+.ex-def p { margin: 4px 0; font-size: 13px; color: var(--text-muted); }
+.ex-def .ex-cod { font: 12px/1.55 Consolas, "Courier New", monospace; background: rgba(0,0,0,.28); border-radius: 9px; padding: 8px 10px; white-space: pre; overflow-x: auto; margin-top: 6px; color: var(--text); }
+.ex-def .ex-quem { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.ex-def .ex-quem-lg { margin-top: 8px; }
+.ex-def .ex-quem-lg b { color: var(--text); }
+
+/* ── Peças das páginas de texto (discussão «Ícones de arquivo e de pasta», D14) ──
+   Ciclo da Automação, Tratamento e Proteção de arquivo grande, IA local, e o
+   polimento de Como funciona, Linguagens e Não é código. Mesma família visual
+   das de cima: as cores vêm de `--cor` (o preview aprovado) e dos tokens. */
+.ex-sub { margin: -4px 0 10px; font-size: 13px; color: var(--text-muted); max-width: 760px; }
+.ex-rot { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--cor, var(--text-muted)); margin-bottom: 6px; }
+.ex-frase { margin: 10px 0 4px; padding: 10px 14px; border-radius: 12px; font-size: 13.5px; background: rgba(var(--blue-rgb),.08); border: 1px solid rgba(var(--blue-rgb),.25); }
+.ex-exemplo-pergunta { font: 12px/1.5 Consolas, "Courier New", monospace; background: rgba(0,0,0,.28); border-radius: 8px; padding: 6px 9px; margin: 0 0 8px; color: var(--text); }
+.ex-lista { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--text-muted); }
+.ex-lista li { margin: 2px 0; }
+.ex-fala { margin-top: 8px; font-size: 12px; color: var(--text-muted); }
+.ex-fala b { color: var(--text); }
+.ex-parte .ex-rot + h3 { margin-top: 0; }
+.ex-parte p + p { margin-top: 6px; }
+.ex-fila .ex-parte p b { display: block; color: var(--text); margin-bottom: 3px; font-size: 13.5px; }
+
+.ex-aviso { margin: 12px 0; padding: 10px 14px; border-radius: 12px; font-size: 13px; color: var(--text); background: rgba(var(--amber-rgb),.10); border: 1px solid rgba(var(--amber-rgb),.35); }
+.ex-aviso b { color: var(--amber); }
+.ex-cod-bloco { font: 12px/1.6 Consolas, "Courier New", monospace; background: rgba(0,0,0,.28); border-radius: 10px; padding: 10px 12px; white-space: pre; overflow-x: auto; margin: 12px 0 6px; color: var(--text); }
+
+.ex-tabela { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.8px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(var(--white-rgb),.1); }
+.ex-tabela th { text-align: left; padding: 9px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); background: rgba(var(--white-rgb),.04); }
+.ex-tabela td { padding: 9px 14px; border-top: 1px solid rgba(var(--white-rgb),.07); color: var(--text); vertical-align: top; }
+.ex-tabela td:first-child { font-weight: 700; white-space: nowrap; }
+
+/* Tratamento de arquivo grande: a pergunta e os 12 papéis em 3 costuras. */
+.ex-pergunta { display: inline-block; margin: 0 0 10px; padding: 8px 14px; border-radius: 99px; font-weight: 700; font-size: 13.5px; border: 1px dashed rgba(var(--white-rgb),.3); }
+.ex-papeis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.ex-grupo-papeis { --cor: var(--blue); border-radius: 12px; padding: 10px 12px; border: 1px solid rgba(var(--blue-rgb),.35); background: rgba(var(--blue-rgb),.06); }
+.ex-mini { display: flex; gap: 6px; }
+.ex-mini span { width: 30px; height: 36px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: rgba(var(--white-rgb),.08); border: 1px solid rgba(var(--white-rgb),.15); }
+.ex-setas { text-align: center; font-size: 18px; color: var(--text-muted); letter-spacing: 3em; margin: 6px 0; }
+.ex-final { border-color: rgba(var(--green-rgb),.4); background: rgba(var(--green-rgb),.08); }
+.ex-final b { color: var(--green); }
+
+/* Barras de medida (Proteção › tokens; IA local › janela e paralelismo). */
+.ex-medidas { display: grid; gap: 6px; max-width: 760px; }
+.ex-barra-l { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--text-muted); }
+.ex-barra { height: 12px; border-radius: 99px; background: rgba(var(--white-rgb),.06); overflow: hidden; margin-bottom: 6px; }
+.ex-barra i { display: block; height: 100%; border-radius: 99px; }
+
+/* Linguagens e Não é código: números do topo, grupos, como ler, busca. */
+.ex-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0 4px; }
+.ex-kpi { border-radius: 12px; padding: 10px 14px; border: 1px solid rgba(var(--white-rgb),.1); border-left: 4px solid var(--cor); background: rgba(var(--white-rgb),.03); }
+.ex-kpi b { display: block; font-size: 22px; color: var(--cor); }
+.ex-kpi span { font-size: 12.5px; color: var(--text-muted); }
+.ex-conta { font-size: 12px; font-weight: 700; color: var(--cor); margin-left: 4px; }
+.ex-parte .ex-cab-linguas { margin: 6px 0 4px; }
+.ex-como-ler { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 8px 0 10px; font-size: 13px; color: var(--text-muted); }
+.ex-como-ler b { color: var(--text); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+.ex-busca { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px; font-size: 12.5px; color: var(--text-muted); }
+.ex-busca input { width: 280px; max-width: 100%; padding: 6px 10px; border-radius: 8px; font-size: 13px; color: var(--text); background: rgba(var(--white-rgb),.05); border: 1px solid rgba(var(--white-rgb),.15); }
+.ex-heat tr.ex-destaque td.lgc { color: var(--blue); }
+
+/* Não é código › Exemplo do Detector: o trilho de 0 a 1 com o limiar. */
+.ex-trilho { position: relative; height: 10px; border-radius: 99px; margin: 12px 0 4px; background: linear-gradient(90deg, rgba(var(--red-rgb),.35), rgba(var(--green-rgb),.35)); }
+.ex-trilho i { position: absolute; top: -4px; width: 3px; height: 18px; border-radius: 2px; transform: translateX(-50%); }
+.ex-trilho-limiar { background: rgba(var(--white-rgb),.55); }
+.ex-trilho-marca { background: var(--cor); box-shadow: 0 0 0 3px rgba(0,0,0,.35); }
+.ex-escala { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+.ex-veredito { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--cor); }

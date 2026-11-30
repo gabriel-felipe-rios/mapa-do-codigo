@@ -1,0 +1,67 @@
+/* ═══════════════════════════════════ AGENTES — EXECUÇÃO (Rotinas) ══ */
+/* O bloco `.vp-*` da sub-aba Visualizar pipeline saiu daqui para
+   `mapas-pipeline.css`: este arquivo estava em 410 linhas — a
+   faixa em que a AMF manda dividir — e metade era uma tela que não tem nada a
+   ver com Fila nem com Rotinas. */
+
+/* ══════════════════════════════ Selos, filtros e separadores (Rotinas) ══ */
+/* Selos — duas dimensões, mesmo vocabulário dos chips de filtro:
+     COMO é produzido: ⚡ determinístico · 🧠 LLM
+     QUEM consome:     👤 humano · 🖥️ LM Studio · 🤖 assistente externo
+                       ⚙️ o próprio programa
+   A primeira dimensão deixa visível, sem abrir o card, se o resultado é
+   confiável por construção ou se passou por um modelo e pode errar. A segunda
+   já foi só "🤖 para a máquina" — dividiu-se porque "máquina" juntava
+   consumidores com necessidades opostas: o que não cabe na janela do LM Studio
+   é trivial para um assistente externo, e o inverso vale para custo por token.
+   Um agente pode ter mais de um selo em cada dimensão; os `data-tipo` e
+   `data-destino` do card são listas separadas por espaço (ver rotinas.js). */
+.agente-selos { display: inline-flex; gap: 3px; margin-left: 2px; }
+.agente-selo {
+  font-size: 12px; background: rgba(var(--black-rgb),0.3); border-radius: 4px;
+  padding: 1px 5px; cursor: help; line-height: 1.5;
+}
+.ac-selo { font-size: 11.5px; opacity: 0.8; cursor: help; margin-left: 2px; }
+
+.agente-filtros {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 11px 14px; margin-bottom: 16px;
+  background: rgba(var(--black-rgb),0.2); border-radius: 6px;
+}
+.agente-filtros-lbl {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px;
+  color: var(--text-muted); text-transform: uppercase;
+}
+.agente-filtros-sep { width: 1px; height: 18px; background: rgba(var(--white-rgb),0.15); margin: 0 3px; }
+.agente-chip {
+  background: rgba(var(--white-rgb),0.08); border: 1px solid rgba(var(--white-rgb),0.13);
+  border-radius: 14px; color: var(--text-muted); font-size: 12px;
+  padding: 4px 12px; cursor: pointer; font-family: inherit; transition: all var(--t);
+}
+.agente-chip:hover { background: rgba(var(--white-rgb),0.15); color: var(--text); }
+.agente-chip.on { background: rgba(var(--blue-rgb),0.2); border-color: var(--blue); color: var(--text); }
+
+/* Legenda dos selos, logo abaixo dos filtros. Mesma construção da
+   `.vis-legenda-bar` de Visualizar e da `.ac-legenda` de Acionamentos: rótulo
+   em caixa alta à esquerda, pares amostra+explicação em linha, quebrando
+   quando não couber. Os selos são os componentes de verdade (`.agente-badge`),
+   não cópias pintadas à mão — mudar a cor de um estado muda a legenda junto. */
+.agente-legenda-bar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin: -6px 0 18px 2px;
+  font-size: 11.5px; color: var(--text-muted);
+}
+.agente-legenda-lbl {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: rgba(var(--white-rgb),0.32);
+}
+.agente-legenda { display: inline-flex; align-items: center; gap: 6px; }
+.agente-legenda-nota { color: rgba(var(--white-rgb),0.38); }
+
+.agente-sec-title {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
+  color: var(--text-muted); margin: 22px 0 11px; padding-bottom: 7px;
+  border-bottom: 1px solid rgba(var(--white-rgb),0.09);
+}
+.agente-oculto { display: none !important; }
+

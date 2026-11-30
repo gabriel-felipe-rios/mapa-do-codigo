@@ -1,0 +1,23 @@
+/* ══════════════════════════════════ Configurações → Idioma ══
+   A grade de línguas.
+   Desenho: preview «Configurações · Idioma» (discussão «Melhorias gerais do
+   programa»). */
+
+.idi-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.idi-op {
+  display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 8px;
+  border: 1px solid rgba(var(--white-rgb), .1); background: rgba(var(--white-rgb), .03);
+  cursor: pointer; text-align: left; color: inherit; font: inherit;
+}
+.idi-op:hover { background: rgba(var(--white-rgb), .07); }
+.idi-op.ativa { border-color: rgba(var(--blue-rgb), .8); background: rgba(var(--blue-rgb), .12); }
+.idi-cod {
+  font: 700 11px Consolas, monospace; width: 44px; flex-shrink: 0; text-align: center; padding: 3px 0;
+  border-radius: 5px; background: rgba(var(--white-rgb), .08);
+}
+.idi-nome { display: block; font-weight: 600; font-size: 13.5px; }
+.idi-sub { display: block; font-size: 11.5px; opacity: .7; }
+.idi-st { margin-left: auto; font-size: 11px; font-weight: 700; white-space: nowrap; opacity: .6; }
+.idi-st.ok { color: var(--green); opacity: 1; }
+
+

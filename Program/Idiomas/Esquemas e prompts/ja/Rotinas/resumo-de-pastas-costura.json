@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "papel_da_pasta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "フォルダー全体の目的について 1〜2 文。パスは書かない。 根拠の言語にかかわらず、日本語で書いてください。"
+    }
+  },
+  "required": [
+    "papel_da_pasta"
+  ],
+  "additionalProperties": false
+}

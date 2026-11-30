@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "properties": {
+    "sintese": {
+      "type": "string",
+      "description": "Ce qu'est le fichier et pourquoi, 2 à 3 phrases, sans markdown. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+    },
+    "atribuicoes": {
+      "type": "array",
+      "description": "Les responsabilités du fichier, une par élément, en phrase courte.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "autenticacao",
+        "banco-de-dados",
+        "interface",
+        "configuracao",
+        "utilitarios",
+        "rotas",
+        "pagamento",
+        "armazenamento",
+        "comunicacao",
+        "outro"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "servico",
+        "controlador",
+        "utilitario",
+        "configuracao",
+        "modelo",
+        "interface",
+        "rota",
+        "inicializador",
+        "outro"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "De trois à cinq mots-clés.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "termos": {
+      "type": "array",
+      "description": "Termes propres à ce projet qui apparaissent dans le fichier ; vide est normal.",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "sintese",
+    "atribuicoes",
+    "categoria",
+    "tipo",
+    "tags",
+    "termos"
+  ],
+  "additionalProperties": false
+}

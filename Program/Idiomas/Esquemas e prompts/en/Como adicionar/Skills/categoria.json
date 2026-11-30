@@ -1,0 +1,27 @@
+{
+  "ordem": 1,
+  "nome": "Skills",
+  "icone": "📄",
+  "destino": "User data/Skills/",
+  "tabela": {
+    "colunas": [
+      "Shape",
+      "What it looks like"
+    ],
+    "linhas": [
+      {
+        "nome": "A single file",
+        "texto": "the folder has only the main file",
+        "prompt": "Prompt · Um arquivo só.txt"
+      },
+      {
+        "nome": "Main and support",
+        "texto": "the main file is the index: it says when to open each support file that sits with it in the folder",
+        "prompt": "Prompt · Principal e apoio.txt"
+      }
+    ]
+  },
+  "botao": null,
+  "nota": "The main file is the `.md` with the same name as the folder (rule in Settings › Files). When it is ready, put the folder in `User data/Skills/`.",
+  "apoio": null
+}

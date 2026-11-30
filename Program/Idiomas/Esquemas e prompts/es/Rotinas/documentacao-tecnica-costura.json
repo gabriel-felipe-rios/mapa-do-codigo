@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "properties": {
+    "sintese": {
+      "type": "string",
+      "description": "Qué es el archivo y por qué, 2 a 3 frases, sin markdown. Escríbalo en español, sea cual sea el idioma de la evidencia."
+    },
+    "atribuicoes": {
+      "type": "array",
+      "description": "Las responsabilidades del archivo, una por elemento, en frase corta.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "autenticacao",
+        "banco-de-dados",
+        "interface",
+        "configuracao",
+        "utilitarios",
+        "rotas",
+        "pagamento",
+        "armazenamento",
+        "comunicacao",
+        "outro"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "servico",
+        "controlador",
+        "utilitario",
+        "configuracao",
+        "modelo",
+        "interface",
+        "rota",
+        "inicializador",
+        "outro"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "De tres a cinco palabras clave.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "termos": {
+      "type": "array",
+      "description": "Términos propios de este proyecto que aparecen en el archivo; vacío es normal.",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "sintese",
+    "atribuicoes",
+    "categoria",
+    "tipo",
+    "tags",
+    "termos"
+  ],
+  "additionalProperties": false
+}

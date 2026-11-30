@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "papel_da_pasta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "このフォルダーの目的について 1〜2 文。フォルダーのパスは書かない。 根拠の言語にかかわらず、日本語で書いてください。"
+    },
+    "arquivos": {
+      "type": "array",
+      "description": "このフォルダー直下のファイルごとに一つの項目。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "responsabilidade": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "responsabilidade"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "simbolos": {
+      "type": "array",
+      "description": "フォルダーで最も重要なシンボル。カードが何も裏付けないなら空のリスト。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "origem": {
+            "type": "string",
+            "description": "ファイル.ext:行 — 行はファイルのカードにあります。 根拠の言語にかかわらず、日本語で書いてください。"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "origem",
+          "descricao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "conexoes_internas": {
+      "type": "array",
+      "description": "「この」フォルダーのファイル間の依存。項目ごとに一文。",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conexoes_externas": {
+      "type": "array",
+      "description": "このフォルダーのファイルが import する外部のフォルダー/モジュール。項目ごとに一文。",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "papel_da_pasta",
+    "arquivos",
+    "simbolos",
+    "conexoes_internas",
+    "conexoes_externas"
+  ],
+  "additionalProperties": false
+}

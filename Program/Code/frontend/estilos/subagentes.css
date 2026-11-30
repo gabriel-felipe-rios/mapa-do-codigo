@@ -1,0 +1,46 @@
+/* ── Selos de fonte e trava de IA ─────────────────────────────────────────── */
+
+/* ── Legenda e selo de FONTE ─────────────────────────────────────────────
+   Outro eixo, e outra legenda, que a legenda por agente do Log: aquela diz
+   QUEM falou; esta diz O QUE cada um consegue ler. */
+.agente-fonte-legenda {
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid rgba(var(--white-rgb), 0.07);
+  margin-bottom: 4px;
+}
+.agente-fonte-legenda-titulo {
+  font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+}
+.agente-fonte-legenda-tiras {
+  display: flex; flex-wrap: wrap; gap: 6px 18px;
+}
+.agente-fonte-legenda-item {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; color: var(--text-muted); cursor: help;
+}
+.agente-fonte-tira {
+  width: 16px; height: 5px; border-radius: 3px; flex-shrink: 0;
+}
+
+/* Vai junto ao NOME, não na coluna do botão — ali já mora o .chat-agente-selo
+   ("No envio"), que é outra coisa. */
+.agente-fonte-selo {
+  display: inline-block; vertical-align: middle;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.3px;
+  padding: 1px 6px; border-radius: 4px;
+  border: 1px solid; margin-left: 6px; cursor: help;
+}
+
+/* ── Trava de IA: o motivo ao lado do botão desabilitado ───────── */
+.trava-motivo {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.trava-bloqueado {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

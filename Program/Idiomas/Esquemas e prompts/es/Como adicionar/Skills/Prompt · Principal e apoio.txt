@@ -1,0 +1,44 @@
+Necesito una SKILL para la biblioteca de mi asistente de código.
+
+Esta skill tiene PRINCIPAL Y APOYO: el principal es corto y dice cuándo abrir
+cada archivo de apoyo que está junto en la carpeta.
+
+Entregue una CARPETA con esta forma:
+
+  <Nombre de la skill>/
+    <nombre-de-la-skill>.md   (el PRINCIPAL: el mismo nombre de la carpeta, en
+                               minúsculas, sin tildes, guion en lugar de
+                               espacio — es el que se convierte en SKILL.md en
+                               la copia)
+    <apoyo>.md                (los que necesite, con el nombre que quiera)
+    scripts/ …                (opcional — una subcarpeta va junto en la copia)
+
+REGLAS DEL FORMATO
+
+1. El principal tiene un encabezado YAML con "name:" (el mismo slug del nombre de
+   la carpeta) y "description:" (qué hace la skill y CUÁNDO usarla — es por ese
+   campo que el asistente decide por sí solo si la activa). Los archivos de
+   apoyo pueden tener encabezado o no.
+
+2. El principal es el ÍNDICE de la skill: para cada archivo de apoyo, dice el
+   nombre del archivo y CUÁNDO abrirlo. Todo archivo de apoyo aparece en ese
+   índice.
+
+3. El nombre de la carpeta es el nombre que aparece en la pantalla. Puede tener
+   mayúsculas, tildes y espacios — es un nombre de visualización, no un
+   identificador.
+
+4. Al activar la skill en un proyecto, la carpeta entera se copia a la carpeta de
+   skills del asistente (en Claude Code, .claude/skills/<slug>/): el principal
+   se convierte en SKILL.md, el resto va con el nombre que tiene.
+
+5. No escriba nada fuera de la carpeta.
+
+DÓNDE LO VOY A GUARDAR
+  User data/Skills/<Nombre de la skill>/
+
+Entrégueme el contenido de cada archivo, diciendo el nombre de cada uno. Lo que necesito está al final de este mensaje.
+
+════════ LO QUE NECESITO AHORA ════════
+Tema de la skill — lo que debe hacer:
+

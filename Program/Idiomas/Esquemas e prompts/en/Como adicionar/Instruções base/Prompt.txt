@@ -1,0 +1,46 @@
+I need a BASE INSTRUCTION for my coding assistant's library.
+
+A BASE INSTRUCTION is the CLAUDE.md / AGENTS.md a new project receives: the file
+the assistant reads first when it opens the project. It says how to understand
+the project without rereading everything, and where what has already been
+decided is — it points to the decisions, it does not store them.
+
+Deliver ONE loose .md file:
+
+  <Base instruction name>.md
+
+FORMAT RULES
+
+1. It is ONE file, not a folder. In this category the item is the .md itself; a
+   folder in here is just a drawer for organizing, and never becomes an item.
+
+2. The file name (without the .md) is the name that appears on screen. It can
+   have capitals, accents and spaces — it is a display name, not an identifier.
+
+3. There is no Descrição.md beside it. The description that appears on the card
+   is the FIRST line of the file itself that does not start with #, cut at 200
+   characters. So open with a "# Title" and, right below it, a sentence that
+   says what this file is.
+
+4. When turned on in a project, the file goes to the project ROOT, with the
+   name the assistant expects (CLAUDE.md in Claude Code, AGENTS.md in others) —
+   the name is decided by the project's assistant, not by your file's name.
+
+5. Once copied, the base instruction belongs to the project: the user edits it
+   there, and turning it off does not delete it. Write a text that stays right
+   as the project grows — how to understand the project and where to look, not
+   today's state.
+
+6. The template that comes with the program is User data/Instruções base/
+   Instrução base padrão.md: a paragraph saying what the file is, the tools the
+   assistant should consult before sweeping the project, a "Before… | Read"
+   table pointing to the decision bases, and what to record when finishing.
+
+WHERE I WILL SAVE IT
+  User data/Instruções base/<Base instruction name>.md
+
+Give me the content of each file, saying the name of each one. What I need is at the end of this message.
+
+════════ WHAT I NEED NOW ════════
+What the project is — the kind of project, and what the assistant needs to know to work on it:
+

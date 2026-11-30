@@ -1,0 +1,13 @@
+{
+  "ordem": 6,
+  "nome": "基本指示",
+  "icone": "📘",
+  "destino": "User data/Instruções base/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 基本指示のプロンプトをコピー",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "できあがったら `User data/Instruções base/` に置いてください。",
+  "apoio": null
+}

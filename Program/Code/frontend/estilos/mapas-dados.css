@@ -1,0 +1,203 @@
+/* ══════════════════════════════════════ MAPAS: telas de dados (Fase 06) ══
+   Fluxos, Estado do programa, Código sem uso, Hierarquia de classes e
+   Análise › Achados no código. Todas leem o que as rotinas já gravaram.
+   O que é de lista + painel reaproveita `si-*` (Símbolos) e `mp-*` (matrizes);
+   aqui ficam só as classes novas: `fluxo-subabas`, `fl-*`, `est-*`, `hier-*`,
+   `fx-*` (o desenho de Fluxos), `md-*` (a moldura) e as linhas de ícone de arquivo. */
+
+.ico-pacote { width: 16px; height: 16px; flex: 0 0 16px; vertical-align: middle; object-fit: contain; }
+.mp-vazio { font-size: 12px; color: var(--text); opacity: .6; }
+
+/* a linha da lista à esquerda: ícone + nome do arquivo, depois o tipo/contagem + o nome */
+.si-sym-row { display: flex; align-items: center; gap: 0; }
+.si-sym-row .si-sym-arq { display: flex; align-items: center; flex: 0 0 auto; gap: 6px; }
+.si-sym-row .si-sym-file { color: var(--text); margin-left: 3px; }
+.si-sym-row .si-sym-alvo { display: flex; align-items: center; gap: 5px; margin-left: 10px; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
+.si-sym-row .ts-sym-name { overflow: hidden; text-overflow: ellipsis; }
+.si-sym-row .ts-sym-name { color: var(--text); }
+.si-sym-row .si-sym-alvo .si-sym-tipo { font-size: 11px; color: var(--text); opacity: .6; }
+
+/* a fila de botões de tipo / subaba */
+.fluxo-subabas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 8px; }
+
+/* um bloco = uma função, com as linhas que ela escreve ou lê */
+.fl-bloco { margin: 10px 0; border: 1px solid rgba(255,255,255,.10); border-radius: 12px; overflow: hidden; }
+.fl-bloco-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 12px; background: rgba(255,255,255,.04); font-size: 13.5px; }
+.fl-bloco-cab small { color: var(--text-muted); font-size: 12px; }
+.fl-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 7px 12px; border-top: 1px solid rgba(255,255,255,.06); font-size: 13px; }
+.fl-bloco-cab + .fl-linha { border-top: 0; }
+.fl-l { color: var(--text-muted); min-width: 66px; font-size: 12px; }
+.fl-linha code { flex: 1 1 200px; color: var(--text); }
+.fl-linha .fl-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #b6acff; }
+
+/* chips da lista */
+.est-chip { display: inline-block; white-space: nowrap; flex: 0 0 auto; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-left: auto; }
+.est-risco-alto { background: rgba(231,76,60,.25); color: #ffb3a8; }
+.est-risco-medio { background: rgba(243,156,18,.25); color: #ffd991; }
+.est-risco-baixo { background: rgba(46,204,113,.2); color: #b6f5cc; }
+
+/* Hierarquia de classes */
+.hier-lista { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.10); border-radius: 14px; overflow: hidden; margin-top: 12px; }
+.hier-linha { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 14px; }
+.hier-linha:last-child { border-bottom: 0; }
+.hier-seta { color: var(--text-muted); width: 14px; }
+.hier-arq, .hier-pai { font-size: 12.5px; color: var(--text-muted); }
+
+/* o corpo das telas de dados: uma página que rola, com lista + detalhe de altura fixa */
+.dados-pagina { padding: 0; }
+.dados-layout { flex: none; height: 62vh; min-height: 320px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; }
+.dados-layout .si-detail-content { overflow-y: auto; padding: 4px 16px 16px; }
+.dados-layout .si-def-section, .dados-layout .si-usages-section { padding-top: 10px; }
+/* O detalhe é uma coluna flex de altura fixa: sem isto as seções ENCOLHEM para caber e os
+   blocos «função por função» saem cortados. Cada seção fica do tamanho do que tem dentro
+   e quem rola é o painel. */
+.dados-layout .si-detail-content > * { flex: 0 0 auto; }
+.dados-layout .si-usages-section { overflow: visible; }
+.fl-bloco, .si-usage-item { flex-shrink: 0; }
+.dados-layout .si-symbol-list { overscroll-behavior: contain; }
+.dados-layout .si-detail-content { overscroll-behavior: contain; }
+.dados-vazio { padding: 24px; color: var(--text-muted); text-align: center; }
+.analise-pagina { padding: 0; overflow: hidden; flex: 1; min-height: 0; }
+.analise-pagina .dados-layout { height: 100%; border: 0; border-radius: 0; }
+.analise-barra-dados { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 52px; }
+.mp-direita { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+.fluxo-direita { justify-content: flex-end; }
+
+/* A coluna da esquerda de toda tela de dados tem a mesma largura; em Análise, a mesma de Símbolos e Relações. */
+.dados-layout .si-list-panel { width: 340px; flex: 0 0 340px; }
+.analise-pagina .dados-layout .si-list-panel { width: var(--painel-arvore-largo); flex: 0 0 var(--painel-arvore-largo); }
+.dados-layout .si-detail-content { color: var(--text); }
+
+
+.inv-arq { display: inline-flex; align-items: center; gap: 8px; }
+.inv-arq .icone-slot { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: 0 0 18px; }
+.inv-arq .icone-slot img { width: 16px; height: 16px; display: block; }
+
+/* Código sem uso: o detalhe não corta o que é longo. Nome e caminho do arquivo quebram onde
+   faltar espaço, e o trecho de código dobra a linha (antes saía pela borda, sem barra de rolagem). */
+#sem-uso-corpo .si-def-info strong, #sem-uso-corpo .si-def-path { overflow-wrap: anywhere; }
+#sem-uso-corpo .si-def-code .ts-code-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ══ Moldura das telas de dados (discussão «Melhorias gerais do programa», D5, D11, D12) ══
+   A página (`.md-pagina`) é uma coluna: a faixa de cima (`.md-topo`, com «Números ▾» e o ⓘ
+   à direita) e a tela (`.md-tela`) que ocupa o resto. A tela é trilho · lista (com a Barra
+   de busca de árvore em cima, à esquerda) · detalhe · coluna de código. Só tokens do tema. */
+.md-pagina { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 14px 20px 20px; }
+.md-topo { display: flex; align-items: center; gap: 10px; min-height: 34px; margin-bottom: 10px; flex-wrap: wrap; }
+.md-pagina .md-tela { display: flex; flex: 1; height: auto; min-height: 420px; border: 1px solid rgba(var(--white-rgb),.08); border-radius: 12px; overflow: hidden; background: rgba(var(--black-rgb),.08); }
+.md-tela .md-trilho { height: 100%; width: 200px; }
+.md-trilho-rotulo { flex: 1; }
+.md-trilho-n { opacity: .6; font-size: 12px; }
+.md-tela .md-col-lista { width: 340px; flex: 0 0 340px; display: flex; flex-direction: column; border-right: 1px solid rgba(var(--white-rgb),.08); min-height: 0; }
+.md-col-lista .bsa-barra { border-bottom: 1px solid rgba(var(--white-rgb),.06); }
+.md-col-lista .si-symbol-list { flex: 1; overflow-y: auto; min-height: 0; }
+.md-col-det { flex: 1; min-width: 0; }
+.md-col-cod { flex: 0 0 32%; max-width: 32%; border-left: 1px solid rgba(var(--white-rgb),.08); overflow: auto; background: var(--surface-dark); }
+.md-col-cod .ts-code-text { white-space: pre; }
+.md-vazio-cod { padding: 16px; opacity: .6; font-size: 12.5px; }
+.md-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid rgba(var(--white-rgb),.06); }
+.md-chips .mapa-toggle-btn { font-size: 12px; }
+.md-chips-rotulo { font-size: 11.5px; opacity: .7; }
+.md-grupo { display: flex; align-items: center; gap: 6px; padding: 10px 12px 4px; font-size: 11px; font-weight: 700; color: var(--text-muted); opacity: .75; cursor: pointer; }
+.md-grupo .icone-slot { display: inline-flex; width: 18px; height: 18px; flex: 0 0 18px; align-items: center; justify-content: center; }
+.md-grupo .icone-slot img { width: 16px; height: 16px; display: block; }
+.md-grupo-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-grupo-n { margin-left: auto; font-weight: 600; opacity: .8; }
+.md-cab { padding: 14px 0 10px; border-bottom: 1px solid rgba(var(--white-rgb),.06); margin-bottom: 6px; }
+.md-cab-nome { font-size: 19px; font-weight: 700; color: var(--text); font-family: Consolas, monospace; word-break: break-all; }
+.md-cab-linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: 12.5px; opacity: .85; }
+.md-cab .selo-tipo { margin-left: 0; }
+.md-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0 4px; }
+.md-num { background: rgba(var(--white-rgb),.04); border: 1px solid rgba(var(--white-rgb),.07); border-radius: 8px; padding: 8px 10px; }
+.md-num b { display: block; font-size: 20px; color: var(--text); word-break: break-all; }
+.md-num span { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; opacity: .7; }
+.md-num.alerta b { color: var(--coral); }
+.md-selo-azul { color: var(--blue); border-color: var(--blue); background: rgba(var(--blue-rgb),.12); }
+.md-selo-verde { color: var(--green); border-color: var(--green); background: rgba(var(--green-rgb),.12); }
+.md-selo-ambar { color: var(--amber); border-color: var(--amber); background: rgba(var(--amber-rgb),.12); }
+.md-selo-vermelho { color: var(--coral); border-color: var(--coral); background: rgba(var(--red-rgb),.12); }
+.md-selo-cinza { color: var(--cinza); border-color: var(--cinza); background: rgba(var(--cinza-rgb),.12); }
+.md-selo-regra { color: var(--teal); border-color: var(--teal); background: rgba(var(--teal-rgb),.12); }
+.md-selo-instrucao { color: var(--purple); border-color: var(--purple); background: rgba(var(--purple-rgb),.12); }
+.md-tabela { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 4px; }
+.md-tabela th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .4px; opacity: .65; padding: 6px 8px; border-bottom: 1px solid rgba(var(--white-rgb),.08); }
+.md-tabela td { padding: 7px 8px; border-bottom: 1px solid rgba(var(--white-rgb),.05); vertical-align: top; color: var(--text); }
+.md-tabela tr[data-md] { cursor: pointer; }
+.md-tabela tr[data-md]:hover td { background: rgba(var(--white-rgb),.04); }
+.md-clicavel { cursor: pointer; }
+.md-clicavel:hover { border-color: rgba(var(--blue-rgb),.5) !important; }
+.md-marcado { border-color: rgba(var(--blue-rgb),.7) !important; background: rgba(var(--blue-rgb),.08) !important; }
+.md-icone { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: 0 0 18px; vertical-align: middle; }
+.md-icone img { width: 16px; height: 16px; display: block; }
+/* Caminho: uma raia por arquivo, os passos em ordem, de cima para baixo. */
+.md-raias { display: grid; gap: 0; min-width: 100%; }
+.md-raia-cab { position: sticky; top: 0; background: var(--surface-dark); font-size: 11.5px; font-weight: 700; padding: 8px 10px; border-bottom: 1px solid rgba(var(--white-rgb),.1); border-left: 1px solid rgba(var(--white-rgb),.06); z-index: 1; display: flex; align-items: center; gap: 6px; }
+.md-raia-cel { border-left: 1px solid rgba(var(--white-rgb),.06); padding: 8px; min-height: 62px; position: relative; }
+.md-passo { border: 1px solid rgba(var(--white-rgb),.14); border-radius: 8px; padding: 7px 9px; background: var(--surface); font-size: 12px; cursor: pointer; }
+.md-passo code { display: block; margin-top: 4px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.md-passo .n { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(var(--white-rgb),.12); font-size: 10.5px; font-weight: 700; margin-right: 6px; }
+.md-passo-linha { opacity: .6; font-size: 11px; margin-top: 3px; }
+.md-seta { text-align: center; opacity: .5; font-size: 12px; line-height: 1; }
+.md-vistas { margin: 6px 0 6px; }
+.md-codigo-solto { display: inline-block; margin: 0 6px 6px 0; }
+.md-mais { padding: 6px 12px 10px; }
+
+/* ══ Fluxos: o mapa entre arquivos / entre pastas (D46b) ══
+   Lista à esquerda · desenho no meio · detalhe à direita. Verde = sai do acendido
+   (o que ele chama); âmbar = chega nele (quem o chama). */
+.md-tela.fx-tela .fx-col-lista { width: 260px; flex: 0 0 260px; }
+.fx-centro { flex: 1; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid rgba(var(--white-rgb),.08); background: rgba(var(--black-rgb),.10); }
+.fx-desenho { flex: 1; min-height: 0; display: flex; }
+.fx-svg { flex: 1; width: 100%; height: 100%; min-height: 0; cursor: grab; display: block; }
+.fx-svg:active { cursor: grabbing; }
+.fx-det { width: 400px; flex: none; overflow-y: auto; padding: 4px 16px 16px; color: var(--text); }
+.fx-legenda { display: flex; gap: 14px; font-size: 12px; opacity: .85; padding: 6px 10px; align-items: center; color: var(--text); }
+.fx-legenda i { display: inline-block; width: 22px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.fx-cor-sai { background: var(--teal); }
+.fx-cor-entra { background: var(--amber); }
+.fx-zoom { margin-left: auto; display: inline-flex; gap: 4px; }
+.fx-sai { color: var(--teal); }
+.fx-entra { color: var(--amber); }
+.fx-contas { margin-left: auto; justify-content: flex-end; gap: 8px; flex: 0 0 auto; }
+.fx-voltar { margin-top: 10px; }
+.fx-svg text { fill: var(--text); font-size: 12px; font-family: inherit; pointer-events: none; }
+.fx-svg .fx-sub { font-size: 10px; opacity: .6; }
+.fx-grupo-fundo { fill: rgba(var(--white-rgb),.025); stroke: rgba(var(--white-rgb),.10); stroke-dasharray: 4 4; }
+.fx-svg .fx-grupo-nome { font-size: 11px; font-weight: 700; letter-spacing: .06em; opacity: .55; }
+.fx-no { cursor: pointer; }
+.fx-no rect { fill: var(--surface); stroke: rgba(var(--white-rgb),.22); }
+.fx-no:hover rect { stroke: var(--text); }
+.fx-no.sel rect { stroke: var(--blue); stroke-width: 2; fill: rgba(var(--blue-rgb),.22); }
+.fx-lig { cursor: pointer; }
+.fx-traco { fill: none; }
+.fx-lig--sai .fx-traco { stroke: var(--teal); }
+.fx-lig--entra .fx-traco { stroke: var(--amber); }
+.fx-lig--sel .fx-traco { stroke: var(--blue); }
+.fx-lig--apaga .fx-traco { stroke: rgba(var(--white-rgb),.28); opacity: .35; }
+.fx-alvo { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+.fx-svg .fx-peso { font-size: 10.5px; font-weight: 700; paint-order: stroke; stroke: var(--surface-dark); stroke-width: 3px; }
+.fx-lig--apaga .fx-peso { opacity: .35; }
+
+/* ══ Hierarquia de classes: árvore e Diagrama (D38b) ══ */
+.hc-dobra { width: 14px; display: inline-block; opacity: .7; flex: 0 0 14px; }
+.hc-abaixo { margin-left: auto; flex: 0 0 auto; }
+.hc-grupo { text-transform: uppercase; letter-spacing: .5px; cursor: default; }
+.hc-mini-arvore { font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.75; padding: 10px 12px; background: rgba(var(--white-rgb),.03); border-radius: 8px; white-space: pre; overflow-x: auto; color: var(--text); }
+.hc-mini-arvore .eu { color: var(--blue); font-weight: 700; }
+.hc-col-diagrama { display: flex; flex-direction: column; padding: 0; }
+.hc-diagrama { flex: 1; min-height: 0; overflow: auto; padding: 8px; }
+.md-col-cod.hc-col-detalhe { flex: 0 0 36%; max-width: 36%; background: transparent; }
+.hc-col-detalhe .si-detail-content { padding: 4px 14px 14px; overflow-y: auto; height: 100%; }
+.hc-svg text { fill: var(--text); font-size: 12px; font-family: inherit; pointer-events: none; }
+.hc-svg .hc-no-nome { font-weight: 700; }
+.hc-svg .hc-no-met { font-size: 11px; opacity: .85; }
+.hc-svg .hc-no-mais { font-size: 10px; opacity: .6; }
+.hc-svg .hc-fora-txt { opacity: .7; }
+.hc-no { cursor: pointer; }
+.hc-no rect { fill: var(--surface); stroke: rgba(var(--white-rgb),.22); }
+.hc-no:hover rect { stroke: var(--text); }
+.hc-no.sel rect { stroke: var(--blue); stroke-width: 2; fill: rgba(var(--blue-rgb),.22); }
+.hc-no-linha { stroke: rgba(var(--white-rgb),.15); }
+.hc-seta { fill: none; stroke: rgba(var(--white-rgb),.45); stroke-width: 1.5; }
+.hc-ponta { fill: var(--surface-dark); stroke: rgba(var(--white-rgb),.6); }
+.hc-fora { fill: none; stroke: rgba(var(--white-rgb),.3); stroke-dasharray: 4 4; }

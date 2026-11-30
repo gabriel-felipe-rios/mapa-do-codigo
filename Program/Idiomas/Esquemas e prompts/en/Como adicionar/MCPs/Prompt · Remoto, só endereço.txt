@@ -1,0 +1,76 @@
+I need a REMOTE MCP (address only) for my coding assistant's library.
+
+In this type (remote), NO process runs on my machine: the external assistant
+talks directly to an HTTP address, and the server is on someone else's
+computer. It is the only one of the three types in which my data leaves the
+machine.
+
+Deliver a FOLDER with this shape:
+
+  <MCP name>/
+    mcp.json         (required, at the root)
+    Descrição.md     (keep this exact file name — who the address belongs to, what it receives, what it returns)
+
+FORMAT RULES
+
+1. mcp.json has these fields. The field names and the "tipo" value are fixed
+   and stay exactly as below:
+
+     "nome"        equal to the folder name, letter by letter
+     "versao"      free text
+     "descricao"   one sentence, shown in the library
+     "tipo"        "remoto"
+     "transporte"  "http" or "sse" — and only those two
+     "url"         the address, with https
+     "headers"     headers sent on each call (optional)
+
+   Example:
+
+     {
+       "nome": "Remote service",
+       "versao": "1",
+       "descricao": "Queries the company catalog. The data leaves this machine.",
+       "tipo": "remoto",
+       "transporte": "http",
+       "url": "https://mcp.example.com/v1",
+       "headers": { "Authorization": "Bearer ${MY_SERVICE_TOKEN}" }
+     }
+
+2. Never write "command", "args", "type" or "env" in the manifest. The registry
+   format is derived from "tipo". And "transporte" is not "type": the program
+   is the one that writes the registry's "type".
+
+3. Use https. An http address sends the authentication header in plain text.
+
+4. Passwords and tokens NEVER go written out: the program REFUSES to turn on a
+   remote manifest with the value written in an authentication header
+   (Authorization, X-Api-Key, any name with token, secret, password, api-key…).
+   Write "Bearer ${VARIABLE_NAME}" or "${VARIABLE_NAME}", and say, in
+   Descrição.md, which environment variable I need to create.
+
+5. Do not use ${PASTA}: a remote server has no way to use a path on my machine.
+   And never write a machine path in the manifest.
+
+6. Do not declare "campos" or "lista_de_ligadas": a remote server receives no
+   command-line argument, and the choice would go nowhere. "ferramentas" can go,
+   just so the screen lists what the address exposes. A service option goes in
+   the "url" or in the "headers", fixed in the manifest.
+
+7. A service that offers both forms (npx package and hosted address) is two
+   items here: one "comando" and one "remoto". Do not mix the fields of the two.
+
+8. The registry key is the folder name in lowercase, with hyphens and without
+   accents, and it goes into the address of each tool
+   (mcp__<key>__<tool>). Renaming the folder later changes all the addresses.
+
+9. In Descrição.md, say who the address belongs to and what leaves this
+   machine.
+
+WHERE I WILL SAVE IT
+  User data/MCPs/<MCP name>/
+
+Give me the content of each file, saying the name of each one. What I need is at the end of this message.
+
+════════ WHAT I NEED NOW ════════
+Which service — the address, who it belongs to, what it receives and what it returns:
+

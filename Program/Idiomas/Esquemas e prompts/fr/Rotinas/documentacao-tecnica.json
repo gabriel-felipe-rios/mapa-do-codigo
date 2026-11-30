@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "properties": {
+    "sintese": {
+      "type": "string",
+      "description": "Ce qu'est le fichier et pourquoi, 2 à 3 phrases, sans markdown. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+    },
+    "atribuicoes": {
+      "type": "array",
+      "description": "Les responsabilités du fichier, une par élément, en phrase courte.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "autenticacao",
+        "banco-de-dados",
+        "interface",
+        "configuracao",
+        "utilitarios",
+        "rotas",
+        "pagamento",
+        "armazenamento",
+        "comunicacao",
+        "outro"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "servico",
+        "controlador",
+        "utilitario",
+        "configuracao",
+        "modelo",
+        "interface",
+        "rota",
+        "inicializador",
+        "outro"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "De trois à cinq mots-clés.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "termos": {
+      "type": "array",
+      "description": "Les noms que le projet donne à ses choses (écrans, processus, concepts), jamais des identifiants du code ni des mots courants de la langue ; vide est normal.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "frases": {
+      "type": "array",
+      "description": "Une entrée pour CHAQUE numéro de la liste des symboles, sans en sauter aucun et sans inventer de numéro absent de la liste.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "Le numéro du symbole, exactement comme dans la liste."
+          },
+          "nome": {
+            "type": "string",
+            "description": "Le nom du symbole, exactement comme dans la liste, à côté du numéro. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+          },
+          "frase": {
+            "type": "string",
+            "description": "Description du symbole, au maximum 12 mots. Ne répète pas le nom du symbole. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+          }
+        },
+        "required": [
+          "numero",
+          "nome",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sintese",
+    "atribuicoes",
+    "categoria",
+    "tipo",
+    "tags",
+    "termos",
+    "frases"
+  ],
+  "additionalProperties": false
+}

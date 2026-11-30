@@ -1,0 +1,1 @@
+A document that teaches the external assistant to do a **kind of work**. Each skill is a **folder**; turning it on in a project copies the whole folder, with the **main file** renamed to `SKILL.md`. The main file carries the **description** in its header — that is how the assistant decides when to use it.

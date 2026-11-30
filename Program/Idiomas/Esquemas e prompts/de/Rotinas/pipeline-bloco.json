@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "Um welchen Teil des Programms sich die Gruppe kümmert, zwei bis fünf Wörter. Leer, wenn der Pedido sagt, dass Name und Zusammenfassung schon existieren. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+    },
+    "resumo": {
+      "type": "string",
+      "description": "Was die Gruppe tut, in zwei oder drei Sätzen, ohne Dateinamen. Leer, wenn der Pedido sagt, dass Name und Zusammenfassung schon existieren. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+    },
+    "ligacoes": {
+      "type": "array",
+      "description": "Ein Eintrag für JEDE nummerierte Verbindung, ohne eine zu überspringen und ohne eine Nummer zu erfinden.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "Die Nummer der Verbindung, genau wie in der Liste."
+          },
+          "frase": {
+            "type": "string",
+            "description": "Wofür diese Gruppe die andere nutzt, höchstens 20 Wörter. Schreiben Sie es auf Deutsch, unabhängig von der Sprache der Belege."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "nome",
+    "resumo",
+    "ligacoes"
+  ],
+  "additionalProperties": false
+}

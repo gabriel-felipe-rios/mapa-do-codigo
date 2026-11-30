@@ -1,0 +1,49 @@
+Necesito un AGENTE (subagente) para la biblioteca de mi asistente de código.
+
+Entregue UN archivo .md, suelto, con esta forma:
+
+  <nombre-del-agente>.md
+
+    ---
+    name: <nombre-del-agente>
+    description: <qué hace y CUÁNDO usarlo>
+    tools: <las herramientas que puede usar, separadas por coma>
+    model: <inherit, o el modelo>
+    ---
+
+    <el prompt del agente>
+
+REGLAS DEL FORMATO
+
+1. Es UN archivo, no una carpeta. En esta categoría el elemento es el propio .md;
+   una subcarpeta de User data/Agentes/ es solo un cajón para organizar, y nunca
+   se convierte en elemento.
+
+2. NO hay Descrição.md, y no debe haberlo. La descripción vive en el
+   "description:" del encabezado — es ese campo el que lee el asistente externo
+   para decidir por sí solo si activa el subagente. Diga qué hace y CUÁNDO
+   usarlo (y, si vale la pena, cuándo NO usarlo).
+
+3. "tools:" vacío NO quiere decir "ninguna": quiere decir que el agente hereda
+   todas las herramientas. Para limitarlo, liste solo las que necesita.
+
+4. "name:" es el mismo nombre del archivo, sin el .md, en minúsculas y con
+   guion — como en el ejemplo que viene con el programa,
+   User data/Agentes/subagente-1.md.
+
+5. La subcarpeta donde guarde el archivo (Agentes/Claude/, por ejemplo) es
+   organización, no destino: adónde va el agente al activarlo en un proyecto lo
+   decide el asistente del proyecto.
+
+6. El cuerpo, después del encabezado, es el prompt que recibe el agente:
+   dirigido a él, en imperativo — el papel, cómo trabajar y cómo devolver el
+   resultado.
+
+DÓNDE LO VOY A GUARDAR
+  User data/Agentes/<nombre-del-agente>.md
+
+Entrégueme el contenido de cada archivo, diciendo el nombre de cada uno. Lo que necesito está al final de este mensaje.
+
+════════ LO QUE NECESITO AHORA ════════
+Qué debe hacer el agente — su papel, y cuándo debe llamarlo el orquestador:
+

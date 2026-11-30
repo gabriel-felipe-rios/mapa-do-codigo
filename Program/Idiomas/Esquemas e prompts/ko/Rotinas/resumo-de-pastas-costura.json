@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "papel_da_pasta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "폴더 전체의 목적에 대한 한두 문장. 경로는 언급하지 않음. 근거의 언어와 관계없이 한국어로 작성하세요."
+    }
+  },
+  "required": [
+    "papel_da_pasta"
+  ],
+  "additionalProperties": false
+}

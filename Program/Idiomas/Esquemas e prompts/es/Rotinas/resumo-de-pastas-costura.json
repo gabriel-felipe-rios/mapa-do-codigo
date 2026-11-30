@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "papel_da_pasta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Una o dos frases sobre el propósito de la carpeta entera. No cita la ruta. Escríbalo en español, sea cual sea el idioma de la evidencia."
+    }
+  },
+  "required": [
+    "papel_da_pasta"
+  ],
+  "additionalProperties": false
+}

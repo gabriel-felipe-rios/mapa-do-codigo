@@ -1,0 +1,59 @@
+Preciso de um HOOK para a biblioteca do meu assistente de código — um comando que roda sozinho num momento certo.
+
+Entregue uma PASTA com esta forma:
+
+  <Nome do hook>/
+    Descrição.md        (obrigatório)
+    hook.json           (obrigatório)
+    <script>            (opcional: o que o comando roda, se não for um comando pronto)
+
+REGRAS DO FORMATO
+
+1. O Descrição.md é o que o programa lê para montar o cartão na tela:
+
+     # <Nome do item>
+
+     <uma frase dizendo o que ele faz>
+
+   A PRIMEIRA linha que não começa com # é a descrição que aparece na tela, e ela
+   é cortada em 200 caracteres. Escreva uma frase só, direta.
+
+2. O hook.json diz QUANDO roda e O QUE roda, num formato neutro que o programa
+   traduz para cada assistente:
+
+     {
+       "evento": "PostToolUse",
+       "ferramentas": "Edit|Write",
+       "comando": "sh formatar.sh",
+       "tempo_limite": 30
+     }
+
+   - "evento" é um destes (escolha o que serve):
+       PreToolUse        antes de usar uma ferramenta (pode recusar o uso)
+       PostToolUse       depois de usar uma ferramenta
+       UserPromptSubmit  ao enviar uma mensagem (pode recusar)
+       Stop              ao terminar a resposta
+       SessionStart      ao abrir a sessão
+       Notification      ao pedir atenção
+   - "ferramentas" é opcional: os nomes das ferramentas separados por |
+     (Read, Edit, Write, Bash…). Sem ele, vale para todas.
+   - "comando" é o que roda. Se ele chama um script da pasta, escreva só o NOME
+     do arquivo (ex.: "python bloquear-env.py"): ao ligar, o programa copia o
+     script para o projeto e troca o nome pelo caminho certo.
+   - "tempo_limite" é opcional, em segundos.
+
+3. O comando recebe, pela entrada padrão, um JSON com o que o assistente ia
+   fazer (por exemplo tool_input.file_path). Para RECUSAR o uso num PreToolUse,
+   o script sai com código 2 e escreve o motivo na saída de erro.
+
+4. O nome da pasta é o nome que aparece na tela. Pode ter maiúscula, acento e
+   espaço. O nome do script deve ser minúsculo, sem acento e sem espaço.
+
+ONDE VOU SALVAR
+  User data/Hooks/<Nome do hook>/
+
+Me entregue o conteúdo de cada arquivo, dizendo o nome de cada um. O que eu preciso está no fim desta mensagem.
+
+════════ O QUE EU PRECISO AGORA ════════
+O que o hook deve fazer:
+

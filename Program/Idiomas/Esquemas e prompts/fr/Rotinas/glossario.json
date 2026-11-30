@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "definicao": {
+      "type": "string",
+      "description": "Une phrase, au maximum 25 mots, disant ce que le terme signifie dans CE projet. Sans guillemets, sans titre, sans répéter le terme seul. Rédigez-le en français, quelle que soit la langue des éléments fournis."
+    },
+    "topico": {
+      "type": "string",
+      "enum": [
+        "Tela",
+        "Processo",
+        "Peça do código",
+        "Dado",
+        "Estado",
+        "Configuração",
+        "Integração",
+        "Conceito"
+      ],
+      "description": "Le sujet du terme, de la liste fixe."
+    }
+  },
+  "required": [
+    "definicao",
+    "topico"
+  ],
+  "additionalProperties": false
+}

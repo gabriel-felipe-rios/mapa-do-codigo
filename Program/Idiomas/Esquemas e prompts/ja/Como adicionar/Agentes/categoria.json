@@ -1,0 +1,13 @@
+{
+  "ordem": 7,
+  "nome": "エージェント",
+  "icone": "🤖",
+  "destino": "User data/Agentes/",
+  "tabela": null,
+  "botao": {
+    "rotulo": "📋 エージェントのプロンプトをコピー",
+    "prompt": "Prompt.txt"
+  },
+  "nota": "できあがったら `User data/Agentes/` に置いてください。",
+  "apoio": null
+}

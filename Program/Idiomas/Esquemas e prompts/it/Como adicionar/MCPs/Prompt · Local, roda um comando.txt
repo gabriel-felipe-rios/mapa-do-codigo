@@ -1,0 +1,81 @@
+Mi serve un MCP LOCALE CHE ESEGUE UN COMANDO, per la libreria del mio assistente di programmazione.
+
+In questo tipo (comando) la cartella dell'elemento NON ha il server: solo il
+manifesto e la descrizione. Il server è un pacchetto da internet, scaricato ed
+eseguito sul momento da npx, uvx, bunx o docker. Attivarlo copia la cartella e
+registra il server; disattivarlo toglie la registrazione e cancella la copia.
+
+Consegna una CARTELLA con questa forma:
+
+  <Nome dell'MCP>/
+    mcp.json         (obbligatorio, nella radice)
+    Descrição.md     (mantieni esattamente questo nome di file — di chi è il pacchetto, cosa fa e a cosa accede)
+
+REGOLE DI FORMATO
+
+1. Portare qui un MCP da internet significa TRADURRE, non copiare. Il mcp.json
+   ha questi campi. I nomi dei campi e il valore di "tipo" sono fissi e restano
+   esattamente come sotto:
+
+     "nome"               uguale al nome della cartella, lettera per lettera
+     "versao"             usa la versione del pacchetto che hai fissato
+     "descricao"          una frase, mostrata nella libreria
+     "tipo"               "comando"
+     "comando"            l'eseguibile: npx, uvx, bunx, docker, node…
+     "args"               gli argomenti, in ordine (facoltativo)
+     "env"                variabili d'ambiente del processo (facoltativo)
+     "pasta_do_programa"  "" — lo compila il programma, nella copia
+
+   Esempio:
+
+     {
+       "nome": "Filesystem",
+       "versao": "1",
+       "descricao": "Legge e scrive file in una cartella a tua scelta.",
+       "tipo": "comando",
+       "comando": "npx",
+       "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.8.21", "${PASTA}"],
+       "env": {},
+       "pasta_do_programa": ""
+     }
+
+2. Non scrivere mai "command", "url" o "type" nel manifesto — sono i nomi del
+   formato di destinazione, e il programma li scrive a partire da "tipo".
+
+3. FISSA LA VERSIONE del pacchetto negli args. Senza, "npx -y" scarica l'ultima
+   a ogni sessione, e l'MCP cambia comportamento da solo.
+
+4. Il "comando" deve essere nel PATH di questa macchina — all'attivazione il
+   programma lo verifica e dice cosa installare. Non scrivere il percorso
+   completo dell'eseguibile: lega il manifesto a una sola macchina.
+
+5. ${PASTA} diventa il percorso assoluto della copia nel progetto. Qui serve a
+   dire al server in quale cartella può lavorare. Non scrivere mai un percorso
+   della macchina al suo posto.
+
+6. Password e token non vanno MAI nel manifesto, anche se la documentazione del
+   pacchetto mostra la chiave scritta per esteso. Scrivi ${NOME_VARIABILE} e di'
+   nella Descrição.md quale variabile d'ambiente devo creare.
+
+7. NON dichiarare "lista_de_ligadas" (il --enabled): è un'invenzione di questo
+   programma, e un server esterno che lo riceve muore per l'argomento
+   sconosciuto. Solo se il pacchetto ha un argomento proprio per questo, metti
+   il suo nome in "nome". Dichiarare solo "ferramentas" è giusto: lo schermo le
+   elenca, senza caselle.
+
+8. La chiave della registrazione è il nome della cartella in minuscolo, con
+   trattini e senza accenti, ed entra nell'indirizzo di ogni strumento
+   (mcp__<chiave>__<strumento>). Rinominare la cartella dopo cambia tutti gli
+   indirizzi.
+
+9. Di' nella Descrição.md di chi è il pacchetto e cosa legge: è codice altrui
+   che gira con i miei privilegi, senza sandbox.
+
+DOVE LO SALVERÒ
+  User data/MCPs/<Nome dell'MCP>/
+
+Dammi il contenuto di ogni file, dicendo il nome di ciascuno. Ciò di cui ho bisogno è alla fine di questo messaggio.
+
+════════ CIÒ DI CUI HO BISOGNO ORA ════════
+Quale server — il pacchetto (npx, uvx, docker…), di chi è e cosa fa; se c'è, incolla il pezzo di configurazione dalla sua documentazione:
+

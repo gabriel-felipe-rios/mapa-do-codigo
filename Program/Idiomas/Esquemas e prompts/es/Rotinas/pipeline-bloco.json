@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "De qué parte del programa se ocupa el grupo, de dos a cinco palabras. Vacío cuando el Pedido dice que el nombre y el resumen ya existen. Escríbalo en español, sea cual sea el idioma de la evidencia."
+    },
+    "resumo": {
+      "type": "string",
+      "description": "Qué hace el grupo, en dos o tres frases, sin nombres de archivo. Vacío cuando el Pedido dice que el nombre y el resumen ya existen. Escríbalo en español, sea cual sea el idioma de la evidencia."
+    },
+    "ligacoes": {
+      "type": "array",
+      "description": "Una entrada para CADA conexión numerada, sin saltar ninguna y sin inventar números.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "description": "El número de la conexión, exactamente como vino en la lista."
+          },
+          "frase": {
+            "type": "string",
+            "description": "Para qué usa este grupo al otro, como máximo 20 palabras. Escríbalo en español, sea cual sea el idioma de la evidencia."
+          }
+        },
+        "required": [
+          "numero",
+          "frase"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "nome",
+    "resumo",
+    "ligacoes"
+  ],
+  "additionalProperties": false
+}
